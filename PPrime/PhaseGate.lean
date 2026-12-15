@@ -42,7 +42,6 @@ def phaseInvariant (T : (G → ℂ) → ℝ) : Prop :=
 theorem phaseInvariant_l2 : phaseInvariant (G := G) (fun a => l2 a) := by
   intro a u hu
   apply congrArg Real.sqrt
-  unfold l2
   apply Finset.sum_congr rfl
   intro x _
   rw [norm_mul, hu x, one_mul]
