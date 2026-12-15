@@ -22,6 +22,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.l2_ones
 #print axioms PPrime.bucket_id
 #print axioms PPrime.sqrt_lt_of_sq_lt
+#print axioms PPrime.sq_lt_of_sqrt_lt
+#print axioms PPrime.const_chain_iff
 #print axioms PPrime.const_chain_suffices
 #print axioms PPrime.bound_scale_iff
 #print axioms PPrime.dft_sq_eq_conv

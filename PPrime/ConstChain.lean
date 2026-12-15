@@ -80,6 +80,49 @@ theorem const_chain_suffices (C₀ : ℝ) (N : ℕ) (hC : 0 < C₀)
           ring
     _ = 1 / gamma N := by rfl
 
+/-- 根号比较的反向：0≤x、0<y、√x<y ⇒ x<y²。 -/
+lemma sq_lt_of_sqrt_lt {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (h : Real.sqrt x < y) :
+    x < y ^ 2 := by
+  have hs : (Real.sqrt x) ^ 2 = x := Real.sq_sqrt hx
+  have hsn : 0 ≤ Real.sqrt x := Real.sqrt_nonneg x
+  nlinarith [sq_nonneg (y - Real.sqrt x)]
+
+/-- **A2 ⟺ S₅′（充要）**：常数链条件与显式 totient 下界不等式严格等价。
+    ⇒ 方向由 `sqrt_lt_of_sq_lt` 的反向给出；⇐ 方向复用 `const_chain_suffices`。
+    故 S₅ 被无损压成 S₅′，不降目标、不换命题。 -/
+theorem const_chain_iff (C₀ : ℝ) (N : ℕ) (hC : 0 < C₀)
+    (hg : 1 < (Nat.totient N : ℝ)) (hL : 0 < Real.log (N : ℝ)) :
+    (C₀ * hN N < 1 / gamma N) ↔
+      (((467364 : ℝ) / 10000) ^ 2 * C₀ ^ 2 * (Real.log (N : ℝ)) ^ 4 *
+        Real.log (Nat.totient N : ℝ) < (Nat.totient N : ℝ)) := by
+  let g : ℝ := (Nat.totient N : ℝ)
+  let L : ℝ := Real.log (N : ℝ)
+  let K : ℝ := (467364 : ℝ) / 10000
+  have hK : 0 < K := by dsimp [K]; norm_num
+  have hgpos : 0 < g := by dsimp [g]; linarith
+  have hlogg : 0 < Real.log g := by dsimp [g]; exact Real.log_pos hg
+  have hyg : 0 ≤ Real.log g / g := div_nonneg (le_of_lt hlogg) (le_of_lt hgpos)
+  have hA : 0 < C₀ ^ 2 * K ^ 2 * L ^ 4 := by positivity
+  have hAeq : (1 / (C₀ * K * L ^ 2)) ^ 2 = 1 / (C₀ ^ 2 * K ^ 2 * L ^ 4) := by
+    field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL]
+    ring
+  constructor
+  · intro hA2
+    have hsqrt : Real.sqrt (Real.log g / g) < (1 / (K * L ^ 2)) / C₀ := by
+      rw [lt_div_iff₀ hC]
+      dsimp [K, L, g] at hA2 ⊢
+      nlinarith
+    have hsqrt' : Real.sqrt (Real.log g / g) < 1 / (C₀ * K * L ^ 2) := by
+      convert hsqrt using 1 <;> field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL] <;> ring
+    have hy : 0 < 1 / (C₀ * K * L ^ 2) := by positivity
+    have hsq : Real.log g / g < (1 / (C₀ * K * L ^ 2)) ^ 2 :=
+      sq_lt_of_sqrt_lt hyg hy hsqrt'
+    rw [hAeq, div_lt_iff₀ hgpos, one_div, inv_mul_eq_div, lt_div_iff₀ hA] at hsq
+    dsimp [K, L, g] at hsq ⊢
+    convert hsq using 1 <;> ring
+  · intro hsmall
+    exact const_chain_suffices C₀ N hC hg hL hsmall
+
 /-- 正标量缩放不改变不等式：(E) 归一化后左右两端同除 `g>0` 的合法性。
     代入 `s=‖conv a a c‖`、`T=(l2 a)²`、`G₀=g` 即得频域界 ⟺ 时域界。 -/
 theorem bound_scale_iff (G₀ C₀ h T s : ℝ) (hG : 0 < G₀) :
