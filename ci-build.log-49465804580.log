@@ -1,0 +1,233 @@
+⚠ [6784/6794] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6785/6794] Built PPrime.Statement
+⚠ [6786/6794] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6787/6794] Built PPrime.Relation
+⚠ [6788/6794] Built PPrime.Permutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:40:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_sq_sigma':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:73:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6789/6794] Built PPrime.ConstChain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:66:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:72:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:123:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6790/6794] Built PPrime.PhaseGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:42:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_l2':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:52:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_flat_pair':
+  [Fintype G]
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:59:0: automatically included section variable(s) unused in theorem 'PPrime.conv_ones_eq_card':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:64:0: automatically included section variable(s) unused in theorem 'PPrime.l2_ones':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:70:0: automatically included section variable(s) unused in theorem 'PPrime.bucket_id':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [6791/6794] Building PPrime.OrbitSplit
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/OrbitSplit.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/OrbitSplit.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/OrbitSplit.c --json
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:33:20: unknown constant 'Equiv.coe_mk'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:37:4: tactic 'assumption' failed
+case mp
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+c m : G
+h : { toFun := fun m => m⁻¹ * c, invFun := fun m => m⁻¹ * c, left_inv := ⋯, right_inv := ⋯ } m = m
+this : c = m * m
+⊢ m * m = c
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:39:13: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?a * (?a⁻¹ * ?b)
+case mpr
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+c m : G
+h : m * m = c
+⊢ { toFun := fun m_1 => m_1⁻¹ * (m * m), invFun := fun m_1 => m_1⁻¹ * (m * m), left_inv := ⋯, right_inv := ⋯ } m = m
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:45:7: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ?a * ?b⁻¹ * ?b
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+x y : G
+h : x * x = y * y
+this : x * x * y⁻¹ * y⁻¹ = y * y * y⁻¹ * y⁻¹
+⊢ x = y
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:58:39: application type mismatch
+  Eq.trans heq (sigma c).right_inv
+argument
+  (sigma c).right_inv
+has type
+  Function.RightInverse (sigma c).invFun (sigma c).toFun : Prop
+but is expected to have type
+  (sigma c) m = ?m.8156 : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:74:11: tactic 'simp' failed, nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:83:39: unsolved goals
+case h
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+a : G → ℂ
+m : G
+⊢ m⁻¹ = m
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:85:96: unsolved goals
+case h
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+a : G → ℂ
+hfree : freePart 1 = ∅
+m : G
+⊢ m⁻¹ = m
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:82:67: unsolved goals
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+a : G → ℂ
+hfree : freePart 1 = ∅
+hfix : {m | (sigma 1) m = m} = Finset.univ
+⊢ ∑ x, a x * a x⁻¹ = ∑ m, a m * a m
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:99:27: tactic 'rewrite' failed, equality or iff proof expected
+  ?x ∈ Finset.univ
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+a : G → ℂ
+c s : G
+hs : s * s = c
+⊢ s ∈ Finset.univ ∧ (sigma c) s = s
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:110:15: tactic 'introN' failed, insufficient number of binders
+case h.mp
+G : Type u_1
+inst✝² : Fintype G
+inst✝¹ : DecidableEq G
+inst✝ : CommGroup G
+a : G → ℂ
+c s : G
+hs : s * s = c
+hfixmem : s ∈ {m | (sigma c) m = m}
+hfixunique : ∀ m ∈ {m | (sigma c) m = m}, m = s
+hsing : {m | (sigma c) m = m} = {s}
+m : G
+hm : ¬(sigma c) m = m
+⊢ ¬m = s ∧ True
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:111:66: application type mismatch
+  Eq.trans heq (Eq.symm hs)
+argument
+  Eq.symm hs
+has type
+  c = s * s : Prop
+but is expected to have type
+  m = ?m.18584 : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:122:20: unknown constant 'Equiv.coe_mk'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:128:14: function expected at
+  Subtype.mk.injEq ?m.25571 ?m.25572 ?m.25573 ?m.25574
+term has type
+  (⟨?m.25571, ?m.25572⟩ = ⟨?m.25573, ?m.25574⟩) = (?m.25571 = ?m.25573)
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:135:24: unknown constant 'Equiv.coe_mk'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:141:10: invalid field notation, type is not of the form (C ...) where C is a constant
+  Finset.sum_subtype ?m.56560 ?m.56561
+has type
+  ∀ (f : ?m.56066 → ?m.56067), ∑ a ∈ ?m.56560, f a = ∑ a, f ↑a
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:143:38: type mismatch
+  Fintype.sum_bijective e he_bij fun x => ‖a ↑x‖ ^ 2
+has type
+  ∀ (g : { x // x ∈ F } → ℝ), (∀ (x : { x // x ∈ F }), ‖a ↑x‖ ^ 2 = g (e x)) → ∑ x, ‖a ↑x‖ ^ 2 = ∑ x, g x : Prop
+but is expected to have type
+  ∑ x, ‖a ↑(e x)‖ ^ 2 = ∑ x, ‖a ↑x‖ ^ 2 : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:144:32: type mismatch
+  Finset.sum_subtype ?m.68226 ?m.68227
+has type
+  ∀ (f : ?m.67732 → ?m.67733), ∑ a ∈ ?m.68226, f a = ∑ a, f ↑a : Prop
+but is expected to have type
+  ∑ x, ‖a ↑x‖ ^ 2 = ∑ m ∈ F, ‖a m‖ ^ 2 : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:144:51: application type mismatch
+  Finset.sum_subtype fun x => trivial
+argument
+  fun x => trivial
+has type
+  ∀ (x : ?m.67738), True : Prop
+but is expected to have type
+  Finset ?m.67732 : Type ?u.67731
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:153:10: function expected at
+  nlinarith
+term has type
+  Lean.ParserDescr
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:146:4: invalid 'calc' step, left-hand side is
+  ‖∑ m ∈ F, a m * a (m⁻¹ * c) + a s * a s‖ : ℝ
+but is expected to be
+  ‖∑ m ∈ F, a m * a (m⁻¹ * c) + a s * a (s⁻¹ * c)‖ : ℝ
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:154:4: invalid 'calc' step, right-hand side is
+  ∑ m ∈ F, ‖a m‖ ^ 2 - ‖a s‖ ^ 2 : ℝ
+but is expected to be
+  ∑ m, ‖a m‖ ^ 2 - ‖a s‖ ^ 2 : ℝ
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:161:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_bound_le_cs':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:161:55: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:167:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_pair_re':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: Lean exited with code 1
+⚠ [6793/6794] Built PPrime.FourierEquiv
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierEquiv.lean:113:0: automatically included section variable(s) unused in theorem 'PPrime.freq_bound_iff_time_bound':
+  [DecidableEq G]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [DecidableEq K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Some required builds logged failures:
+- PPrime.OrbitSplit
+error: build failed
