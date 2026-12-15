@@ -87,15 +87,14 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.bridge_cannot_separate
 
 #print axioms PPrime.hat_inv_eq
-#print axioms PPrime.absSq_eq_hatSq_of_invariant
 #print axioms PPrime.hat_inv_eq_neg
-#print axioms PPrime.hatSq_ne_absSq_of_invNeg
-#print axioms PPrime.sum_hatSq_char_eq_card_mul_conv
+#print axioms PPrime.absSq_eq_hatSq_of_invariant
+#print axioms PPrime.hatSq_eq_absSq_iff_hat_zero
+#print axioms PPrime.sum_char_eq_card_or_zero
 #print axioms PPrime.sum_char_conj_mul_char_eq
 #print axioms PPrime.addChar_decomp_F
 #print axioms PPrime.norm_addChar_decomp_F
 #print axioms PPrime.B0_eq_total_sq
 #print axioms PPrime.hat_trivial_eq_total
 #print axioms PPrime.norm_gap_factor
-#print axioms PPrime.parseval_k_axis
 #print axioms PPrime.trivial_completion_bound
