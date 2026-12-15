@@ -1,3 +1,4 @@
+import PPrime.PhaseGate
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
