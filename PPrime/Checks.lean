@@ -4,7 +4,7 @@ import PPrime.Relation
 
 `lake env lean PPrime/Checks.lean` 的输出进入 CI 日志：
 若 `#print axioms` 只显示 Mathlib 标准公理（propext / Classical.choice / Quot.sound），
-则各定理不依赖任何自定义公理。零 sorry / 零 axiom 由 workflow 的 grep 步独立检查。
+则各定理不依赖任何自定义公理。零占位证明 / 零自定义公理由 workflow 的 grep 步独立检查。
 -/
 
 #print axioms PPrime.conv_delta

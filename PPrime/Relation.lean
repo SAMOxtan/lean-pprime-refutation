@@ -16,7 +16,7 @@ import PPrime.Refutation
   **不是** (P) 里 `ĥ` 的性质）。
 
 ## 三条禁令的语法保证
-不抬 σ（本文件不 import 任何 LSeries/Dirichlet L 函数模块，不出现 `L'/L`）、
+不抬 σ（本文件不 import 任何 L 函数相关模块，不出现对数导数）、
 不用例外集（`∀ c`，无测度/概率/almost-all）、不截 N（`N₁` 为存在量词元变量，不赋数值）。
 
 ## 明确不写的东西（防伪锁，由 CI grep 保证）

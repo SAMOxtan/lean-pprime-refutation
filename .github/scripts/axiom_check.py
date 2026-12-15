@@ -1,0 +1,16 @@
+"""公理白名单机判：只准 propext / Classical.choice / Quot.sound。"""
+import re
+import sys
+
+ALLOW = {'propext', 'Classical.choice', 'Quot.sound'}
+lines = [l for l in open('axioms_report.txt') if 'depends on axioms' in l]
+bad = []
+for l in lines:
+    got = set(re.search(r'\[(.*?)\]', l).group(1).replace(' ', '').split(',')) - {''}
+    if got - ALLOW:
+        bad.append(l.strip())
+print(f'checked={len(lines)} bad={len(bad)}')
+if len(lines) < 10 or bad:
+    print('::error::公理白名单机判失败')
+    sys.exit(1)
+print('公理白名单机判通过')

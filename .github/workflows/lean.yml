@@ -23,8 +23,12 @@ jobs:
           sh /tmp/elan-init.sh -y --default-toolchain leanprover/lean4:v4.20.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 
-      - name: 拉取 Mathlib olean 缓存
-        run: lake exe cache get || true
+      - name: 拉取 Mathlib olean 缓存（失败显式告警）
+        run: |
+          if ! lake exe cache get > cache.log 2>&1; then
+            echo "::warning::cache get 未成功，将从源码编译依赖"
+            tail -20 cache.log
+          fi
 
       - name: 编译全部 Lean 文件
         run: |
@@ -32,37 +36,46 @@ jobs:
           lean --version
           lake build PPrime.Checks > build.log 2>&1
           RC=$?
-          echo "--- olean 诊断 ---" >> build.log
-          find .lake -path '*PPrime*' -name '*.olean' | head -20 >> build.log
-          find .lake -path '*PPrime*' -name '*.olean' | head -20 >> build.log || true
+          echo "--- olean 数量校验 ---" >> build.log
+          N=$(find .lake/build/lib/lean/PPrime -name '*.olean' | wc -l)
+          echo "olean_count=$N" >> build.log
           cat build.log
+          [ "$N" -ge 5 ] || { echo "::error::olean 数量不足 5"; exit 1; }
           exit $RC
 
-      - name: 检查零 sorry / 零 axiom / 零 admit（承重文件）
+      - name: 检查零占位证明 / 零自定义公理（承重文件）
+        run: |
+          set -e
+          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean PPrime/Checks.lean"
+          if grep -nE '\b(sorry|axiom|admit|opaque|native_decide|sorryAx)\b' $FILES; then
+            echo "::error::承重文件出现占位证明 / 自定义公理 / native_decide"
+            exit 1
+          fi
+          echo "5 个承重文件零占位证明 / 零自定义公理 / 零 native_decide"
+
+      - name: 三条禁令 grep（不抬σ / 不用例外集 / 不截N）
         run: |
           set -e
           FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean"
-          if grep -nE '\b(sorry|axiom|admit|opaque)\b' $FILES; then
-            echo "::error::承重文件出现 sorry / axiom / admit / opaque"
+          if grep -nE '(LSeries|LFunction|∀ᵐ|AlmostEverywhere|ae_of_all|N₁ *:= *[0-9])' $FILES; then
+            echo "::error::承重文件出现 L 函数模块 / 例外集 / N₁ 赋值"
             exit 1
           fi
-          echo "承重文件零 sorry / 零 axiom / 零 admit / 零 opaque"
+          echo "三条禁令语法+grep 保证通过"
 
-      - name: 关系层防伪锁（禁止把 ¬(P′) 误写成 ¬(P)）
+      - name: 关系层防伪锁（跨行压平后匹配伪证签名）
         run: |
           set -e
-          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean"
-          if grep -nE '(¬ *PropPPhi|not *PropPPhi|PropP. *↔ *PropPPhi|abbrev *PropP|theorem *not_P[^r])' $FILES; then
-            echo "::error::出现伪证签名：¬(P′) 不导出 ¬(P)，两形态不等价"
-            exit 1
-          fi
-          echo "防伪锁通过：(P′) 与 (P) 未被别名化，¬(P′) 未导出 ¬(P)"
+          python3 .github/scripts/lock_check.py > lock.log
+          cat lock.log
+          echo "防伪锁通过（含跨行压平与别名/Not/→False 形式）"
 
-      - name: 打印主定理所依赖的公理
+      - name: 打印主定理所依赖的公理并做白名单机判
         run: |
           set -e
           lake env lean PPrime/Checks.lean > axioms_report.txt 2>&1
           cat axioms_report.txt
+          python3 .github/scripts/axiom_check.py
 
       - name: 上传验收报告
         uses: actions/upload-artifact@v4
@@ -70,17 +83,19 @@ jobs:
           name: axioms-report
           path: axioms_report.txt
 
-      - name: 回传日志到 ci-logs 分支（不触发 workflow）
+      - name: 回传日志到 ci-logs 分支（不触发 workflow，校验 HTTP 码）
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for f in build.log axioms_report.txt; do
+          for f in build.log axioms_report.txt lock.log; do
             [ -f "$f" ] || continue
             python3 -c "import json,base64,sys; f=sys.argv[1]; print(json.dumps({'message':'ci log','content':base64.b64encode(open(f,'rb').read()).decode(),'branch':'ci-logs'}))" "$f" > payload.json
-            curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" \
+            CODE=$(curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" \
               -H "Accept: application/vnd.github+json" \
+              -o result.json -w "%{http_code}" \
               "https://api.github.com/repos/${{ github.repository }}/contents/ci-$f-${{ github.run_id }}.log" \
-              --data-binary @payload.json | head -c 200
-            echo
+              --data-binary @payload.json)
+            echo "$f -> HTTP $CODE"
+            [ "$CODE" = "200" ] || [ "$CODE" = "201" ] || { head -c 300 result.json; exit 1; }
           done
