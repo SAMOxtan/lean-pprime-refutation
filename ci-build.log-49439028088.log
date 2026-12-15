@@ -1,0 +1,30 @@
+⚠ [6784/6787] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6785/6787] Built PPrime.Statement
+✖ [6786/6787] Building PPrime.Refutation
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Refutation.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Refutation.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/Refutation.c --json
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:40:8: unsolved goals
+K : ℕ
+hKlog : 1 < ↑K * Real.log 2
+⊢ 2 ^ K = 2 ^ K
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:60:39: unsolved goals
+C₀ : ℝ
+N₁ : ℕ
+_hC₀ : 0 < C₀
+_hEvenN₁ : Even N₁
+hmain :
+  ∀ (N : ℕ) (hNpos : 0 < N),
+    N₁ ≤ N →
+      Even N →
+        (∀ (α β : (ZMod N)ˣ → ℂ) (c : (ZMod N)ˣ), ‖conv α β c‖ ≤ C₀ * l2 α * l2 β * hN N) ∧ C₀ * hN N < 1 / gamma N
+⊢ 0 < Real.log 2
+error: Lean exited with code 1
+Some required builds logged failures:
+- PPrime.Refutation
+error: build failed
