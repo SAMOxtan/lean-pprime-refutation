@@ -62,11 +62,11 @@ theorem const_chain_suffices (C₀ : ℝ) (N : ℕ) (hC : 0 < C₀)
     dsimp [K, L, g]
     exact hsmall
   have hsq : Real.log g / g < (1 / (C₀ * K * L ^ 2)) ^ 2 := by
-    have hden : 0 < C₀ ^ 2 * K ^ 2 * L ^ 4 := by positivity
-    rw [one_div, inv_pow]
-    rw [div_lt_iff₀ hgpos]
-    field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL, ne_of_gt hgpos]
-    nlinarith [hsmall']
+    have hkey : C₀ ^ 2 * K ^ 2 * L ^ 4 * Real.log g < g := by
+      convert hsmall' using 1 <;> ring
+    field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL, ne_of_gt hgpos] <;> try positivity
+    ring_nf
+    nlinarith [hkey]
   have hs := sqrt_lt_of_sq_lt hyg hy hsq
   have hmul := mul_lt_mul_of_pos_left hs hC
   calc
