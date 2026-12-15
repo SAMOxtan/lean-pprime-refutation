@@ -40,7 +40,7 @@ jobs:
           N=$(find .lake/build/lib/lean/PPrime -name '*.olean' | wc -l)
           echo "olean_count=$N" >> build.log
           cat build.log
-          [ "$N" -eq "$(ls PPrime/*.lean | wc -l)" ] || { echo "::error::olean 数量不足 5"; exit 1; }
+          [ "$N" -eq "$(ls PPrime/*.lean | wc -l)" ] || { echo "::error::olean 数量与 PPrime/*.lean 文件数不符"; exit 1; }
           exit $RC
 
       - name: 检查零占位证明 / 零自定义公理（承重文件）
