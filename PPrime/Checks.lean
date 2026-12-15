@@ -12,6 +12,7 @@ import PPrime.ATGDec14
 import PPrime.EquivBridge
 import PPrime.FourierSquareReading
 import PPrime.AddCharDecomp
+import PPrime.CouplingBarrier
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -98,3 +99,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.hat_trivial_eq_total
 #print axioms PPrime.norm_gap_factor
 #print axioms PPrime.trivial_completion_bound
+
+#print axioms PPrime.psi_zero
+#print axioms PPrime.psi_mul_neg
+#print axioms PPrime.psi_conj
+#print axioms PPrime.coupling_survives_mixed_diff
+#print axioms PPrime.coupling_nontrivial
