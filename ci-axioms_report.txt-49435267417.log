@@ -1,0 +1,15 @@
+PPrime/Checks.lean:1:0: error: unknown module prefix 'PPrime'
+
+No directory 'PPrime' or file 'PPrime.olean' in the search path entries:
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean
+/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean
+/home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/lib/lean
+/home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/lib/lean
