@@ -99,9 +99,13 @@ theorem pprime_implies_instance {G : Type*} [Fintype G] [DecidableEq G] [Group G
 theorem delta_tightness {G : Type*} [Fintype G] [DecidableEq G] [Group G] :
     ‖conv (delta (1 : G)) (delta (1 : G)) (1 : G)‖ =
       l2 (delta (1 : G)) * l2 (delta (1 : G)) := by
-  have h1 : (1 : G) * (1 : G) = (1 : G) := by simp
-  rw [← h1, conv_delta_norm, l2_delta, l2_delta]
-  norm_num
+  calc
+    ‖conv (delta (1 : G)) (delta (1 : G)) (1 : G)‖ =
+        ‖conv (delta (1 : G)) (delta (1 : G)) ((1 : G) * (1 : G))‖ := by simp
+    _ = 1 := conv_delta_norm (1 : G) (1 : G)
+    _ = l2 (delta (1 : G)) * l2 (delta (1 : G)) := by
+          rw [l2_delta, l2_delta]
+          norm_num
 
 /-- 反向不可证的正面读数：`not_PropP'` 的证明项不产生任何关于 `PropPPhi` 的结论。
     这里只写恒等命题，避免给出「由 P′ 证否导出实例形态证否」的伪证签名。 -/
