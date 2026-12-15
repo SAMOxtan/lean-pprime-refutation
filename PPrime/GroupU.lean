@@ -74,7 +74,9 @@ theorem estar_orthogonal (a : G → ℝ) (hS : Sg a ≠ 0) :
     (∑ m : G, estar a (Q a 1 / Sg a) m * a (m⁻¹)) = 0 := by
   have h1 : (∑ m : G, a (m⁻¹) * a (m⁻¹)) = Sg a := by
     simpa [Sg] using (sum_inv (fun m : G => a m * a m))
-  have h2 : (∑ m : G, a m * a (m⁻¹ * (1 : G))) = Q a 1 := by rfl
+  have h2 : (∑ m : G, a m * a (m⁻¹)) = Q a 1 := by
+    rw [Q]
+    simp
   have hmul : (∑ m : G, (Q a 1 / Sg a * a (m⁻¹)) * a (m⁻¹)) =
       (Q a 1 / Sg a) * (∑ m : G, a (m⁻¹) * a (m⁻¹)) := by
     rw [Finset.mul_sum]
