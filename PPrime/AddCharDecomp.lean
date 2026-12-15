@@ -138,7 +138,8 @@ theorem B0_eq_total_sq (S : AddCharSystem A K) (w : A → ℂ) :
   have hψ : ∀ n₁ n₂ : A, S.ψ S.k0 (n₁ + n₂) = 1 :=
     fun n₁ n₂ => S.char_k0 (n₁ + n₂)
   simp_rw [hψ, mul_one]
-  exact (Finset.sum_mul_sum).symm
+  simpa [mul_one] using
+    (Finset.sum_mul_sum (Finset.univ : Finset A) (Finset.univ : Finset A) w w).symm
 
 /-- 抽象群版本：`â(χ₀) = T`，故 `â(χ₀)²/g = T²/g`。 -/
 theorem hat_trivial_eq_total (χ₀ : A → ℂ) (hχ₀ : ∀ x : A, χ₀ x = 1) (w : A → ℂ) :
