@@ -1,0 +1,56 @@
+⚠ [6784/6791] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6785/6791] Built PPrime.Statement
+⚠ [6786/6791] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6787/6791] Built PPrime.Relation
+⚠ [6788/6791] Built PPrime.ConstChain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:66:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:72:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6789/6791] Built PPrime.Permutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:40:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_sq_sigma':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:73:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6790/6791] Built PPrime.FourierEquiv
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierEquiv.lean:113:35: unused variable `S`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✖ [6791/6791] Building PPrime.Checks
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Checks.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Checks.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/Checks.c --json
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:8:0: 'PPrime.conv_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:9:0: 'PPrime.conv_delta_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:10:0: 'PPrime.l2_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:11:0: 'PPrime.gamma_gt_one_of_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:12:0: 'PPrime.gap_eq_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:13:0: 'PPrime.not_PropP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:14:0: 'PPrime.pprime_implies_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:15:0: 'PPrime.pprime_implies_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:16:0: 'PPrime.delta_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:17:0: 'PPrime.refutation_is_about_Pprime_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:18:14: unknown constant 'PPrime.phaseInvariant_l2'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:19:14: unknown constant 'PPrime.phaseInvariant_flat_pair'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:20:14: unknown constant 'PPrime.conv_ones_eq_card'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:21:14: unknown constant 'PPrime.l2_ones'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:22:14: unknown constant 'PPrime.bucket_id'
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:23:0: 'PPrime.sqrt_lt_of_sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:24:0: 'PPrime.const_chain_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:25:0: 'PPrime.bound_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:26:0: 'PPrime.dft_sq_eq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:27:0: 'PPrime.freq_bound_iff_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:28:0: 'PPrime.sum_norm_sq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:29:0: 'PPrime.conv_le_l2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:30:0: 'PPrime.gapP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+error: Lean exited with code 1
+Some required builds logged failures:
+- PPrime.Checks
+error: build failed
