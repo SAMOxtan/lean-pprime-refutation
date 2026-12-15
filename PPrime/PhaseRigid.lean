@@ -29,7 +29,10 @@ theorem phase_pair_eq (ψ : G →* ℂˣ) (c m : G) :
     (ψ m * ψ (m⁻¹ * c) : ℂ) = (ψ c : ℂ) := by
   calc
     (ψ m * ψ (m⁻¹ * c) : ℂ) = ((ψ m * ψ (m⁻¹ * c) : ℂˣ) : ℂ) := rfl
-    _ = ((ψ (m * (m⁻¹ * c)) : ℂˣ) : ℂ) := by rw [map_mul]
+    _ = ((ψ (m * (m⁻¹ * c)) : ℂˣ) : ℂ) := by
+        congr 1
+        symm
+        exact map_mul ψ m (m⁻¹ * c)
     _ = (ψ c : ℂ) := by rw [show m * (m⁻¹ * c) = c from mul_inv_cancel_left m c]
 
 /-- N-1′：带同态相位的对合自卷积，取模后等于无相位值乘 |ψ c|。 -/
