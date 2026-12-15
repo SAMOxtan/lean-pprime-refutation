@@ -8,6 +8,7 @@ import PPrime.Alpoge41
 import PPrime.GroupU
 import PPrime.FourierEquiv
 import PPrime.Permutation
+import PPrime.ATGDec14
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -69,3 +70,7 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.GroupU.estar_three_term
 #print axioms PPrime.GroupU.estar_orthogonal
 #print axioms PPrime.GroupU.estar_self_pair
+#print axioms PPrime.beta_phase_invariant
+#print axioms PPrime.sum_norm_mul_unit
+#print axioms PPrime.atg_phase_blind
+#print axioms PPrime.atg_cannot_separate
