@@ -40,7 +40,8 @@ variable {G K : Type*} [Fintype G] [DecidableEq G] [CommGroup G] [Fintype K] [De
 
 /-- 有限交换群上的抽象特征标系统接口。
     `orth` 是特征标正交关系的逐点形式：`Σ_k χ_k(m⁻¹n⁻¹c) = |K|·[mn=c]`。 -/
-structure CharSystem where
+structure CharSystem (G K : Type*) [Fintype G] [DecidableEq G] [CommGroup G]
+    [Fintype K] [DecidableEq K] where
   χ : K → G → ℂ
   mul : ∀ k x y, χ k (x * y) = χ k x * χ k y
   inv : ∀ k x, (χ k x)⁻¹ = χ k x⁻¹
@@ -59,7 +60,7 @@ theorem dft_sq_eq_conv (S : CharSystem G K) (a : G → ℂ) (c : G) :
   classical
   rw [← conv_eq_literal]
   unfold convLiteral dft
-  simp_rw [S.inv]
+  simp only [S.inv]
   have hcombine (k : K) (m n : G) :
       S.χ k m⁻¹ * S.χ k n⁻¹ * S.χ k c = S.χ k (m⁻¹ * n⁻¹ * c) := by
     rw [S.mul k (m⁻¹ * n⁻¹) c, S.mul k m⁻¹ n⁻¹]
