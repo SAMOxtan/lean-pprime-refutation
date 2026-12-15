@@ -64,9 +64,12 @@ theorem const_chain_suffices (C₀ : ℝ) (N : ℕ) (hC : 0 < C₀)
   have hsq : Real.log g / g < (1 / (C₀ * K * L ^ 2)) ^ 2 := by
     have hkey : C₀ ^ 2 * K ^ 2 * L ^ 4 * Real.log g < g := by
       convert hsmall' using 1 <;> ring
-    field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL, ne_of_gt hgpos] <;> try positivity
-    ring_nf
-    nlinarith [hkey]
+    have hA : 0 < C₀ ^ 2 * K ^ 2 * L ^ 4 := by positivity
+    have hAeq : (1 / (C₀ * K * L ^ 2)) ^ 2 = 1 / (C₀ ^ 2 * K ^ 2 * L ^ 4) := by
+      field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL]
+      ring
+    rw [hAeq, div_lt_iff₀ hgpos, one_div, inv_mul_eq_div, lt_div_iff₀ hA]
+    convert hkey using 1 <;> ring
   have hs := sqrt_lt_of_sq_lt hyg hy hsq
   have hmul := mul_lt_mul_of_pos_left hs hC
   calc
