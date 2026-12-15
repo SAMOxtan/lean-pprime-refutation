@@ -37,7 +37,7 @@ lemma nat_le_two_pow (n : ℕ) : n ≤ 2 ^ n := by
 lemma gamma_gt_one_of_pow (K : ℕ) (hKlog : (1 : ℝ) < (K : ℝ) * Real.log 2) :
     1 < gamma (2 ^ K) := by
   have hlogN : Real.log ((2 ^ K : ℕ) : ℝ) = (K : ℝ) * Real.log 2 := by
-    rw [show ((2 ^ K : ℕ) : ℝ) = (2 : ℝ) ^ K by push_cast]
+    rw [show ((2 ^ K : ℕ) : ℝ) = (2 : ℝ) ^ K by simp]
     exact Real.log_pow (2 : ℝ) K
   unfold gamma
   rw [hlogN]
@@ -57,7 +57,7 @@ lemma gap_eq_gamma (Γ : ℝ) (hΓ : Γ ≠ 0) : (1 : ℝ) / (1 / Γ) = Γ := by
 -/
 theorem not_PropP' : ¬ PropP' := by
   rintro ⟨C₀, N₁, _hC₀, _hEvenN₁, hmain⟩
-  have hlog2 : (0 : ℝ) < Real.log 2 := by norm_num
+  have hlog2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
   obtain ⟨K, hK⟩ := exists_nat_gt (max ((N₁ : ℝ) + 2) (1 / Real.log 2 + 1))
   have hKbig : (1 / Real.log 2 + 1 : ℝ) < (K : ℝ) :=
     lt_of_le_of_lt (le_max_right _ _) hK
