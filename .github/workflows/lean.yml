@@ -40,23 +40,23 @@ jobs:
           N=$(find .lake/build/lib/lean/PPrime -name '*.olean' | wc -l)
           echo "olean_count=$N" >> build.log
           cat build.log
-          [ "$N" -ge 9 ] || { echo "::error::olean 数量不足 5"; exit 1; }
+          [ "$N" -eq "$(ls PPrime/*.lean | wc -l)" ] || { echo "::error::olean 数量不足 5"; exit 1; }
           exit $RC
 
       - name: 检查零占位证明 / 零自定义公理（承重文件）
         run: |
           set -e
-          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean PPrime/PhaseGate.lean PPrime/ConstChain.lean PPrime/FourierEquiv.lean PPrime/Permutation.lean PPrime/Checks.lean"
+          FILES="$(ls PPrime/*.lean)"
           if grep -nE '\b(sorry|axiom|admit|opaque|native_decide|sorryAx)\b' $FILES; then
             echo "::error::承重文件出现占位证明 / 自定义公理 / native_decide"
             exit 1
           fi
-          echo "9 个承重文件零占位证明 / 零自定义公理 / 零 native_decide"
+          echo "全部 PPrime/*.lean 零占位证明 / 零自定义公理 / 零 native_decide"
 
       - name: 三条禁令 grep（不抬σ / 不用例外集 / 不截N）
         run: |
           set -e
-          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean PPrime/PhaseGate.lean PPrime/ConstChain.lean PPrime/FourierEquiv.lean PPrime/Permutation.lean"
+          FILES="$(ls PPrime/*.lean)"
           if grep -nE '(LSeries|LFunction|∀ᵐ|AlmostEverywhere|ae_of_all|N₁ *:= *[0-9])' $FILES; then
             echo "::error::承重文件出现 L 函数模块 / 例外集 / N₁ 赋值"
             exit 1
