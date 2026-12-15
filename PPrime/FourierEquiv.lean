@@ -110,7 +110,7 @@ theorem dft_sq_eq_conv (S : CharSystem G K) (a : G → ℂ) (c : G) :
 /-- **(P) 频域界 ⟺ 时域界的归一化元定理**。
     代入 (E1)(E2)：频域左端 = `g·‖conv a a c‖`、频域 ℓ² = `g·(l2 a)²`，
     两端同除 `g>0` 即得当且仅当。与 `PropPPhi` 的时域口径一致。 -/
-theorem freq_bound_iff_time_bound (S : CharSystem G K) (a : G → ℂ) (c : G)
+theorem freq_bound_iff_time_bound (a : G → ℂ)
     (C₀ h : ℝ) (hcard : 0 < (Fintype.card K : ℝ)) :
     ((Fintype.card K : ℝ) * ‖conv a a c‖ ≤
         C₀ * ((Fintype.card K : ℝ) * (l2 a) ^ 2) * h) ↔
