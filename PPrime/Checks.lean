@@ -4,6 +4,7 @@ import PPrime.Energy4
 import PPrime.OffdiagMean
 import PPrime.FourierIdentity
 import PPrime.PhaseRigid
+import PPrime.Alpoge41
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
@@ -57,3 +58,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PhaseRigid.phase_conj_abs
 #print axioms PPrime.PhaseRigid.phase_conj_unit
 #print axioms PPrime.PhaseRigid.chain4_trivial_bound
+#print axioms PPrime.Alpoge41.supp_phase_invariant
+#print axioms PPrime.Alpoge41.suppCard_phase_invariant
+#print axioms PPrime.Alpoge41.conv_phase_response
+#print axioms PPrime.Alpoge41.conv_phase_response_hom
+#print axioms PPrime.Alpoge41.conv_phase_abs_invariant
