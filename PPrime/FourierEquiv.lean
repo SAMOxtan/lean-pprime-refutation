@@ -11,7 +11,7 @@ import PPrime.ConstChain
 
 * `CharSystem`：有限交换群 Fourier 变换所需的最小结构接口
   （特征标同态性、逆相容性、第一正交关系的逐点形式）；
-* `dft_sq_eq_conv`：**(E1) 的零 sorry 证明项**，
+* `dft_sq_eq_conv`：**(E1) 的完整证明项**，
   `∑_k dft(a,k)²·χ_k(c) = |K|·conv a a c`；
 * `freq_bound_iff_time_bound`：**(P) 频域界 ⟺ 时域界的归一化元定理**，
   由 `ConstChain.bound_scale_iff`（两端同除 `g>0` 不改变不等式）直接给出。
@@ -25,7 +25,7 @@ import PPrime.ConstChain
 本文件证明的是：在该接口下 (E1) 与频域/时域等价是**恒等式级**的，不含估计。
 
 ## 归属与禁令
-属「(P) 的证明链：等价转换层」。零 sorry、零自定义公理。
+属「(P) 的证明链：等价转换层」。零占位证明、零自定义公理。
 不抬 σ（不 import L 函数模块、不出现对数导数）、不用例外集（全 `∀`/`∃`、无测度）、
 不截 N（无 N₁ 赋值、无有限验证）。
 -/
