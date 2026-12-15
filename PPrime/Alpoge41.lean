@@ -7,7 +7,7 @@ import PPrime.PhaseRigid
 来源：Rubinstein 页《Alpöge's 41 Lean files described》式(3) `lrad` 只吃支撑集、
 式(26) Ridout 的 p-进乘积因子、式(28) Subspace 的乘积型小值不等式，以及
 "explicit constants leave no room for doubt about what is being claimed" 的陈述层主张。
-该页自述 41 文件全部以 `theorem statement : Statement := sorry` 结尾、未编译、
+该页自述 41 文件全部以「占位证明闭合语句」结尾、未编译、
 多处定义未与标准定义核对；**本文件不引用该档的任何证明（该档无证明）**，
 只把它暴露出的「支撑集／乘积因子不读辐角」结构写成有限群上的可编译恒等式。
 
