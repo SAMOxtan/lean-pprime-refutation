@@ -9,6 +9,7 @@ import PPrime.GroupU
 import PPrime.FourierEquiv
 import PPrime.Permutation
 import PPrime.ATGDec14
+import PPrime.EquivBridge
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -74,3 +75,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.sum_norm_mul_unit
 #print axioms PPrime.atg_phase_blind
 #print axioms PPrime.atg_cannot_separate
+#print axioms PPrime.crossTerm_eq_three_term
+#print axioms PPrime.crossTerm_eq_spec
+#print axioms PPrime.a4star_iff_spec
+#print axioms PPrime.full_change_of_var_eq_reflForm
+#print axioms PPrime.Xr_univ_eq_Qr
+#print axioms PPrime.reflFormC_phase
+#print axioms PPrime.conv_phase
+#print axioms PPrime.bridge_cannot_separate
