@@ -26,8 +26,9 @@ theorem energy4_offdiag_decomp (a : G → ℂ) :
     (∑ c : G, ‖conv a a c‖ ^ 2)
       = ‖∑ m : G, a m * a m⁻¹‖ ^ 2 +
         ∑ c ∈ (Finset.univ.erase 1 : Finset G), ‖conv a a c‖ ^ 2 := by
-  rw [← Finset.sum_erase_add (s := (Finset.univ : Finset G)) (x := (1 : G))
-        (f := fun c => ‖conv a a c‖ ^ 2) (by simp)]
+  classical
+  rw [← Finset.sum_erase_add _ _ (by simp : (1 : G) ∈ (Finset.univ : Finset G))]
+  rw [add_comm]
   congr 1
   rw [orbit_one_inv]
 
@@ -47,7 +48,13 @@ theorem offdiag_le {B : ℝ} (hB : 0 ≤ B)
             have hb := h c hc1
             nlinarith [sq_nonneg (B - ‖conv a a c‖)]
     _ = ((Fintype.card G : ℝ) - 1) * B ^ 2 := by
-            simp [Finset.sum_const, nsmul_eq_mul]
+            rw [Finset.sum_const, nsmul_eq_mul]
+            have hcard : ((Finset.univ.erase (1 : G)) : Finset G).card =
+                Fintype.card G - 1 := by simp
+            rw [hcard]
+            have hle : (1 : ℕ) ≤ Fintype.card G := Nat.succ_le_of_lt Fintype.card_pos
+            rw [Nat.cast_sub hle]
+            norm_num
             ring
 
 /-- 代入 S₄ᵃ 形态的推论（仍单向）：只用于证伪，不充当证明。 -/

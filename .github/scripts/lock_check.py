@@ -1,9 +1,9 @@
+import glob
 """关系层防伪锁：压平换行后匹配伪证签名，跨行拆写同样拦住。"""
 import re
 import sys
 
-FILES = ["PPrime/Basic.lean", "PPrime/Statement.lean",
-         "PPrime/Refutation.lean", "PPrime/Relation.lean", "PPrime/PhaseGate.lean", "PPrime/ConstChain.lean", "PPrime/FourierEquiv.lean", "PPrime/Permutation.lean"]
+FILES = sorted(glob.glob('PPrime/*.lean'))
 PAT = re.compile(
     r'(?:¬|not|Not)\s*\(?\s*PropPPhi'
     r'|PropPPhi[^\n]{0,80}→\s*False'
