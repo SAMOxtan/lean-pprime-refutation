@@ -25,7 +25,7 @@ import PPrime.PhaseRigid
 
 namespace PPrime
 
-namespace Alpoeg41
+namespace Alpoge41
 
 open scoped BigOperators
 
@@ -92,5 +92,7 @@ theorem conv_phase_abs_invariant (a : G → ℂ) (ψ : G →* ℂˣ)
   rw [conv_phase_response_hom, norm_mul, hψ c, one_mul]
 
 end
+
+end Alpoge41
 
 end PPrime
