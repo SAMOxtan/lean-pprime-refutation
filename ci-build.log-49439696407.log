@@ -1,0 +1,27 @@
+⚠ [6784/6787] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6785/6787] Built PPrime.Statement
+⚠ [6786/6787] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [6787/6787] Built PPrime.Checks
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:10:0: 'PPrime.conv_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:11:0: 'PPrime.conv_delta_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:12:0: 'PPrime.l2_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:13:0: 'PPrime.gamma_gt_one_of_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:14:0: 'PPrime.gap_eq_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:15:0: 'PPrime.not_PropP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+--- olean 诊断 ---
+.lake/build/lib/lean/PPrime/Statement.olean
+.lake/build/lib/lean/PPrime/Basic.olean
+.lake/build/lib/lean/PPrime/Checks.olean
+.lake/build/lib/lean/PPrime/Refutation.olean
+.lake/build/lib/lean/PPrime/Statement.olean
+.lake/build/lib/lean/PPrime/Basic.olean
+.lake/build/lib/lean/PPrime/Checks.olean
+.lake/build/lib/lean/PPrime/Refutation.olean
