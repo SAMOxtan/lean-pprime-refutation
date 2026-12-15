@@ -1,0 +1,7 @@
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/lakefile.lean:5:13: type mismatch
+  "0.1.0"
+has type
+  String : Type
+but is expected to have type
+  StdVer : Type
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/lakefile.lean: package configuration has errors
