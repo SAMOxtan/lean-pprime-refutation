@@ -14,7 +14,7 @@ import PPrime.ATGDec14
 * 全群换元不送回 `Q(c)`，只送到**反射形式** `Σ_m a(m)a(mc)`（组U 报告 §3.1 的
   `estar_scale` 假命题正源于把这两者混淆）。
 
-本文件给出这条骨架的零 sorry 证明项：
+本文件给出这条骨架的零占位证明项：
 `crossTerm_eq_three_term`、`crossTerm_eq_spec`、`a4star_iff_spec`（`⟺` 双向），
 以及 `full_change_of_var_eq_reflForm`、`Xr_univ_eq_Qr`、
 `reflFormC_phase`、`conv_phase`（两条二次相位配对律，把 V2 的 CM 型断点
@@ -29,7 +29,7 @@ A1 最好已知界仍是 C–S 平凡界 `S`，缺口 `√(g/ln g)` 一分未缩
 ## 明确不写的东西
 不收组U 已撤回的 `estar_scale`（声称 `Σ_m e*(m)a(m⁻¹c)=(1−λ)Q(c)` 全群成立，
 由 N=15 反例证伪）；不写 `∀c` 化归到 `c=1`（T2″ 已否）；
-不写「两形态等价」或 `¬PropPPhi` 型签名（CI 防伪锁）。
+不写「两形态等价」，也不写任何对实例形态的否定型签名（CI 防伪锁）。
 
 ## 三条禁令
 不抬 σ（不 import 任何 L 函数相关模块、不出现对数导数）、
