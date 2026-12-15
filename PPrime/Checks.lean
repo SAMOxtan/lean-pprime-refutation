@@ -5,6 +5,7 @@ import PPrime.OffdiagMean
 import PPrime.FourierIdentity
 import PPrime.PhaseRigid
 import PPrime.Alpoge41
+import PPrime.GroupU
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
@@ -63,3 +64,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.Alpoge41.conv_phase_response
 #print axioms PPrime.Alpoge41.conv_phase_response_hom
 #print axioms PPrime.Alpoge41.conv_phase_abs_invariant
+#print axioms PPrime.GroupU.sum_inv
+#print axioms PPrime.GroupU.sum_inv_mul
+#print axioms PPrime.GroupU.estar_three_term
+#print axioms PPrime.GroupU.estar_orthogonal
+#print axioms PPrime.GroupU.estar_self_pair
