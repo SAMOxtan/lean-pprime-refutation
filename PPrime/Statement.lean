@@ -29,7 +29,8 @@ noncomputable def hN (N : ℕ) : ℝ :=
     且 C₀·h(N) < 1/Γ(N)。 -/
 def PropP' : Prop :=
   ∃ (C₀ : ℝ) (N₁ : ℕ), 0 < C₀ ∧ Even N₁ ∧
-    ∀ (N : ℕ), N₁ ≤ N → Even N →
+    ∀ (N : ℕ), 0 < N → N₁ ≤ N → Even N →
+      letI : NeZero N := ⟨Nat.ne_of_gt (by assumption)⟩
       (∀ (α β : (ZMod N)ˣ → ℂ) (c : (ZMod N)ˣ),
         ‖conv α β c‖ ≤ C₀ * l2 α * l2 β * hN N) ∧
       (C₀ * hN N < 1 / gamma N)

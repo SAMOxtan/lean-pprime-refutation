@@ -81,7 +81,8 @@ theorem not_PropP' : ¬ PropP' := by
   have hΓ : 1 < gamma N := by
     dsimp [N]
     exact gamma_gt_one_of_pow K hKlog
-  rcases hmain N hNge hNeven with ⟨hfirst, hsecond⟩
+  have hNpos : 0 < N := by dsimp [N]; positivity
+  rcases hmain N hNpos hNge hNeven with ⟨hfirst, hsecond⟩
   let α : (ZMod N)ˣ → ℂ := delta (1 : (ZMod N)ˣ)
   have h1 := hfirst α α (1 : (ZMod N)ˣ)
   have hconv : ‖conv α α (1 : (ZMod N)ˣ)‖ = 1 := by
