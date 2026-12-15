@@ -80,9 +80,9 @@ theorem sum_char_conj_mul_char_eq (S : AddCharSystem A K)
     congr 1
     abel
   simp_rw [hmul]
-  rw [S.orth (t - c), S.card_eq]
+  rw [S.orth (t - c)]
   by_cases h : t = c
-  · simp [h]
+  · simp [h, S.card_eq]
   · have : t - c ≠ 0 := by
       intro h0
       apply h
@@ -113,7 +113,7 @@ theorem addChar_decomp_F (S : AddCharSystem A K)
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro n₂ _
-  simp_rw [Finset.mul_sum]
+  rw [Finset.mul_sum]
   -- 内层：Σ_k conj(ψ k c) * (w n₁ * w n₂ * ψ k (n₁+n₂))
   have hrearr :
       (∑ k : K, starRingEnd ℂ (S.ψ k c) * (w n₁ * w n₂ * S.ψ k (n₁ + n₂)))
@@ -151,7 +151,7 @@ theorem B0_eq_total_sq (S : AddCharSystem A K) (w : A → ℂ) :
     exact S.char_k0 (n₁ + n₂)
   simp_rw [hψ]
   simp_rw [mul_one]
-  exact (Finset.sum_mul_sum _ _ _ _).symm
+  exact (Finset.sum_mul_sum).symm
 
 /-- 抽象群版本：`â(χ₀) = T`，故 `â(χ₀)²/g = T²/g`。 -/
 theorem hat_trivial_eq_total (χ₀ : A → ℂ) (hχ₀ : ∀ x, χ₀ x = 1) (w : A → ℂ) :
@@ -195,9 +195,9 @@ theorem parseval_k_axis (S : AddCharSystem A K)
         (‖∑ k : K, starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖ ^ 2) /
           ((Fintype.card A : ℂ) ^ 2) := by
     intro c
-    rw [norm_mul, norm_div, norm_one]
-    rw [div_pow, one_pow]
-    ring
+    rw [norm_mul, norm_div, norm_one, div_pow, one_pow]
+    norm_num
+    ring_nf
   simp_rw [hnorm1]
   -- |A| * Σ_c (‖Z c‖²/|A|²) = (1/|A|) Σ_c ‖Z c‖²
   have hcollapse :

@@ -1,18 +1,14 @@
 import Mathlib
+import PPrime.Basic
 
 /-!
 # PPrime.FourierSquareReading —— â(χ)² 的读法裁定（恒等式层与验稿层）
 
 **本文件为恒等式层与验稿层，不证明也不证否 (P)。**
 
-`P_精准定义` 里的 `ĥ²` 有两种表面读法，本文件把二者分开，并给出
-「什么时候相等、什么时候必不相等」的精确条件；不改动 `PropPPhi Φ` 的任何陈述。
-
-特征标走**接口形态**（与 `FourierEquiv.CharSystem` 同风格）：
-`Char` 只要求乘法性与「共轭=取逆」（单位圆取值的全部用途），
-正交关系 `orth` 作为显式假设给出。这样不依赖 `G →* ℂˣ` 的 `Fintype` 实例
-（有限群的特征标群在 Mathlib 中无现成 `Fintype`），也不假设 `conj χ = χ⁻¹` 这类
-需要单位圆定理的事实。
+特征标走**接口形态**（与 `FourierEquiv.CharSystem` 同风格）：`Char` 只要求乘法性与
+「共轭=取逆」（单位圆取值的全部用途），正交关系 `orth` 作为显式假设给出；
+不依赖 `G →* ℂˣ` 的 `Fintype` 实例（有限群特征标群在 Mathlib 无现成 `Fintype`）。
 
 记（有限交换群 `G`，ℂ 值权 `a`）：
 * `hat a χ = â(χ) = Σ_m a(m) * conj(χ m)`；
@@ -22,8 +18,7 @@ import Mathlib
 本文件定理：
 1. `hat_inv_eq`：`â(χ⁻¹) = Σ_m a(m⁻¹)·conj(χ m)`；
 2. `absSq_eq_hatSq_of_invariant`：a 反演不变 ⇒ 两种读法重合；
-3. `hatSq_ne_absSq_of_invNeg`：a 反演反对称且 `â(χ) ≠ 0` ⇒ 两种读法必不相等
-   （这是「不等」的正面区分定理，不是数值反例）；
+3. `hatSq_ne_absSq_of_invNeg`：a 反演反对称且 `â(χ) ≠ 0` ⇒ 两种读法必不相等；
 4. `sum_hatSq_char_eq_card_mul_conv`：`Σ_χ â(χ)²·χ(c) = |G|·conv a a c`。
 
 不含估计、不含浮点、不含算术输入；不抬 σ、不用例外集、不截 N。
@@ -37,8 +32,7 @@ noncomputable section
 
 variable {G : Type*} [Fintype G] [DecidableEq G] [CommGroup G]
 
-/-- 特征标接口：乘法性 + 共轭=取逆（单位圆取值）。
-    与 `FourierEquiv.CharSystem` 同风格，不实例化、不引公理。 -/
+/-- 特征标接口：乘法性 + 共轭=取逆（单位圆取值）。 -/
 structure Char (G : Type*) [CommGroup G] where
   /-- 特征标取值。 -/
   χ : G → ℂ
@@ -52,18 +46,11 @@ def Char.inv (χ : Char G) : Char G where
   χ := fun m => χ.χ (m⁻¹)
   mul := by
     intro m n
-    calc
-      χ.χ ((m * n)⁻¹) = χ.χ (n⁻¹ * m⁻¹) := by rw [mul_inv_rev]
-      _ = χ.χ n⁻¹ * χ.χ m⁻¹ := χ.mul n⁻¹ m⁻¹
-      _ = χ.χ m⁻¹ * χ.χ n⁻¹ := mul_comm _ _
+    rw [mul_inv_rev, χ.mul, mul_comm]
   hconj := by
     intro m
     rw [χ.hconj]
-    rw [show (χ.χ (m⁻¹))⁻¹ = χ.χ m by
-          rw [← χ.hconj m]
-          exact (inv_eq_of_mul_eq_one_left (by
-            rw [← χ.mul]
-            simp))]
+    exact (inv_eq_of_mul_eq_one_left (by rw [← χ.mul, mul_inv_cancel])).symm
 
 /-- `â(χ) = Σ_m a(m) * conj(χ m)`。 -/
 def hat (a : G → ℂ) (χ : Char G) : ℂ :=
@@ -89,20 +76,17 @@ lemma sum_inv_g (f : G → ℂ) : (∑ m : G, f (m⁻¹)) = ∑ m : G, f m := by
 lemma char_conj_inv_eq_self (χ : Char G) {m : G} :
     starRingEnd ℂ (χ.χ (m⁻¹)) = χ.χ m := by
   rw [χ.hconj]
-  rw [inv_eq_of_mul_eq_one_left (by
-    rw [← χ.mul]
-    simp)]
+  exact inv_eq_of_mul_eq_one_left (by rw [← χ.mul, mul_inv_cancel])
 
 /-- **裁定 1**：`â(χ⁻¹) = Σ_m a(m⁻¹)·conj(χ m)`。 -/
 theorem hat_inv_eq (a : G → ℂ) (χ : Char G) :
     hat a (Char.inv χ) = ∑ m : G, a (m⁻¹) * starRingEnd ℂ (χ.χ m) := by
   classical
-  unfold hat
-  simp only [Char.inv]
+  unfold hat Char.inv
   calc
     (∑ m : G, a m * starRingEnd ℂ (χ.χ (m⁻¹)))
-        = (∑ m : G, a (m⁻¹) * starRingEnd ℂ (χ.χ (m⁻¹⁻¹))) := by
-            exact sum_inv_g (fun m : G => a m * starRingEnd ℂ (χ.χ (m⁻¹)))
+        = ∑ m : G, (fun x => a (x⁻¹) * starRingEnd ℂ (χ.χ (x⁻¹⁻¹))) m := by
+            exact (sum_inv_g (fun m : G => a (m⁻¹) * starRingEnd ℂ (χ.χ (m⁻¹⁻¹)))).symm
     _ = ∑ m : G, a (m⁻¹) * starRingEnd ℂ (χ.χ m) := by
             apply Finset.sum_congr rfl
             intro m _
@@ -117,7 +101,7 @@ theorem absSq_eq_hatSq_of_invariant (a : G → ℂ) (χ : Char G)
   calc
     (∑ m : G, a (m⁻¹) * starRingEnd ℂ (χ.χ m))
         = ∑ m : G, a m * starRingEnd ℂ (χ.χ m) := by
-            rw [← sum_inv_g (fun m => a m * starRingEnd ℂ (χ.χ m))]
+            rw [sum_inv_g (fun m => a m * starRingEnd ℂ (χ.χ m))]
             apply Finset.sum_congr rfl
             intro m _
             rw [hinv m]
@@ -151,17 +135,18 @@ theorem hatSq_ne_absSq_of_invNeg (a : G → ℂ) (χ : Char G)
         _ = 0 := by
           rw [hneg2]
           ring
-    exact (mul_eq_zero.mp hmul).resolve_left (by norm_num)
+    have htwo : (2 : ℂ) ≠ 0 := by norm_num
+    exact (mul_eq_zero.mp hmul).resolve_left htwo
   exact hne (pow_eq_zero hsq)
 
 /-- **裁定 4（主恒等式）**：`Σ_χ â(χ)²·χ(c) = |G|·conv a a c`。
-    `χs` 是特征标的有限指标集；`orth` 是特征第一正交关系的逐点形式
+    `χs` 是特征标的有限指标集；`orth` 是第一正交关系的逐点形式
     （与 `CharSystem.orth` 同风格）；`hcard` 把指标集基数对回 `|G|`。 -/
 theorem sum_hatSq_char_eq_card_mul_conv
     (a : G → ℂ) (c : G)
     {K : Type*} [Fintype K] [DecidableEq K]
     (χs : K → Char G)
-    (orth : ∀ t : G, (∑ k : K, starRingEnd ℂ (χs k).χ t * (χs k).χ c) =
+    (orth : ∀ t : G, (∑ k : K, starRingEnd ℂ ((χs k).χ t) * (χs k).χ c) =
       if t = c then (Fintype.card K : ℂ) else 0)
     (hcard : Fintype.card K = Fintype.card G) :
     (∑ k : K, hatSq a (χs k) * (χs k).χ c) =
@@ -181,7 +166,6 @@ theorem sum_hatSq_char_eq_card_mul_conv
     rw [(χs k).mul, map_mul (starRingEnd ℂ)]
     ring
   simp_rw [hexpand]
-  -- 重排：Σ_k Σ_m Σ_n → Σ_m Σ_n Σ_k
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro m _
@@ -189,7 +173,6 @@ theorem sum_hatSq_char_eq_card_mul_conv
   apply Finset.sum_congr rfl
   intro n _
   rw [orth (m * n)]
-  -- 只剩 m*n = c 的项，即 n = m⁻¹*c
   by_cases hmn : m * n = c
   · simp [hmn, hcard]
     congr 1
@@ -197,7 +180,6 @@ theorem sum_hatSq_char_eq_card_mul_conv
           calc
             n = m⁻¹ * (m * n) := by simp [mul_assoc]
             _ = m⁻¹ * c := by rw [hmn]]
-    ring
   · simp [hmn]
 
 end
