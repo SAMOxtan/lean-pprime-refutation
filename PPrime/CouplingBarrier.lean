@@ -63,7 +63,8 @@ theorem psi_zero (S : PhaseSystem A) : S.ψ (0 : A) = 1 := by
   have h' := S.ψ_add (0 : A) (0 : A)
   rw [zero_add] at h'
   have h'' : S.ψ (0 : A) * 1 = S.ψ (0 : A) * S.ψ (0 : A) := by
-    rw [mul_one, h']
+    rw [mul_one]
+    exact h'
   exact (mul_left_cancel₀ hne h'').symm
 
 /-- `ψ x · ψ (-x) = 1`。 -/
