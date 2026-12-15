@@ -4,7 +4,7 @@ import sys
 
 ALLOW = {'propext', 'Classical.choice', 'Quot.sound'}
 lines = [l for l in open('axioms_report.txt') if 'depends on axioms' in l]
-expected = sum(1 for l in open('PPrime/Checks.lean') if '#print axioms' in l)
+expected = sum(1 for l in open('PPrime/Checks.lean') if l.strip().startswith('#print axioms'))
 bad = []
 for l in lines:
     got = set(re.search(r'\[(.*?)\]', l).group(1).replace(' ', '').split(',')) - {''}
