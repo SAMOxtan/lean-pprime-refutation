@@ -22,20 +22,23 @@ open scoped BigOperators
 
 namespace PhaseRigid
 
-variable {G : Type*} [CommGroup G] [Fintype G]
+variable {G : Type*} [CommGroup G] [Fintype G] [DecidableEq G]
 
 /-- N-1：ψ(m)·ψ(m⁻¹c) = ψ(c)。纯群论，无分析、无选择。 -/
 theorem phase_pair_eq (ψ : G →* ℂˣ) (c m : G) :
     (ψ m * ψ (m⁻¹ * c) : ℂ) = (ψ c : ℂ) := by
-  rw [← map_mul]
-  rw [show m * (m⁻¹ * c) = c from mul_inv_cancel_left m c]
+  calc
+    (ψ m * ψ (m⁻¹ * c) : ℂ) = ((ψ m * ψ (m⁻¹ * c) : ℂˣ) : ℂ) := rfl
+    _ = ((ψ (m * (m⁻¹ * c)) : ℂˣ) : ℂ) := by rw [map_mul]
+    _ = (ψ c : ℂ) := by rw [show m * (m⁻¹ * c) = c from mul_inv_cancel_left m c]
 
 /-- N-1′：带同态相位的对合自卷积，取模后等于无相位值乘 |ψ c|。 -/
 theorem phase_conj_abs (ψ : G →* ℂˣ) (w : G → ℂ) (c : G) :
     ‖∑ m : G, w m * w (m⁻¹ * c) * (ψ m * ψ (m⁻¹ * c) : ℂ)‖
       = ‖(ψ c : ℂ)‖ * ‖∑ m : G, w m * w (m⁻¹ * c)‖ := by
   simp_rw [phase_pair_eq ψ c]
-  rw [Finset.mul_sum, Complex.norm_mul]
+  rw [← Finset.sum_mul, norm_mul]
+  ring
 
 /-- 幺正特征情形：相位对 X(c) 的增益恒为 1（零相消）。 -/
 theorem phase_conj_unit {ψ : G →* ℂˣ} (hψ : ∀ x : G, ‖(ψ x : ℂ)‖ = 1)
