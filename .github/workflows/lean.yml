@@ -35,17 +35,6 @@ jobs:
           cat build.log
           exit $RC
 
-      - name: 回传编译日志（ci-logs 分支，不触发 workflow）
-        if: always()
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python3 -c "import json,base64; print(json.dumps({'message':'ci build log','content':base64.b64encode(open('build.log','rb').read()).decode(),'branch':'ci-logs'}))" > payload.json || true
-          curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            "https://api.github.com/repos/${{ github.repository }}/contents/ci-build-${{ github.run_id }}.log" \
-            --data-binary @payload.json | head -c 400 || true
-
       - name: 检查零 sorry / 零 axiom / 零 admit（承重文件）
         run: |
           set -e
@@ -59,7 +48,7 @@ jobs:
       - name: 打印主定理所依赖的公理
         run: |
           set -e
-          lake env lean PPrime/Checks.lean > axioms_report.txt
+          lake env lean PPrime/Checks.lean > axioms_report.txt 2>&1
           cat axioms_report.txt
 
       - name: 上传验收报告
@@ -67,3 +56,18 @@ jobs:
         with:
           name: axioms-report
           path: axioms_report.txt
+
+      - name: 回传日志到 ci-logs 分支（不触发 workflow）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for f in build.log axioms_report.txt; do
+            [ -f "$f" ] || continue
+            python3 -c "import json,base64,sys; f=sys.argv[1]; print(json.dumps({'message':'ci log','content':base64.b64encode(open(f,'rb').read()).decode(),'branch':'ci-logs'}))" "$f" > payload.json
+            curl -sS -X PUT -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "https://api.github.com/repos/${{ github.repository }}/contents/ci-$f-${{ github.run_id }}.log" \
+              --data-binary @payload.json | head -c 200
+            echo
+          done
