@@ -61,7 +61,18 @@ def delta (a : G) : G → ℂ := fun x => if x = a then 1 else 0
 /-- 两个点质量的卷积在 `c = a*b` 处取 1：`δ_a ⋆ δ_b` 仍是点质量。 -/
 lemma conv_delta (a b : G) : conv (delta a) (delta b) (a * b) = 1 := by
   classical
-  simp [conv, delta]
+  have hiff (x : G) : x⁻¹ * (a * b) = b ↔ x = a := by
+    constructor
+    · intro h
+      have h1 : a * b = x * b := by
+        calc
+          a * b = x * (x⁻¹ * (a * b)) := by simp
+          _ = x * b := by rw [h]
+      exact (mul_right_cancel h1).symm
+    · intro h
+      rw [h]
+      simp
+  simp [conv, delta, hiff]
 
 /-- 逐字双重和形式下同一条恒等式。 -/
 lemma convLiteral_delta (a b : G) : convLiteral (delta a) (delta b) (a * b) = 1 := by
@@ -75,7 +86,12 @@ lemma conv_delta_norm (a b : G) : ‖conv (delta a) (delta b) (a * b)‖ = 1 := 
 /-- 点质量的 ℓ² 范数为 1。 -/
 lemma l2_delta (a : G) : l2 (delta a) = 1 := by
   classical
-  simp [l2, delta]
+  simp only [l2, delta]
+  rw [Finset.sum_eq_single a]
+  · norm_num
+  · intro x _ hx
+    simp [hx]
+  · simp
 
 end
 
