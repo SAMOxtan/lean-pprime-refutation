@@ -34,11 +34,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.conv_le_l2_sq
 #print axioms PPrime.gapP_le_one
 #print axioms PPrime.sigma_fixed_iff
-#print axioms PPrime.sq_injective
 #print axioms PPrime.mem_freePart_iff
 #print axioms PPrime.sigma_maps_freePart
 #print axioms PPrime.conv_orbit_split
-#print axioms PPrime.orbit_one
+#print axioms PPrime.orbit_one_inv
 #print axioms PPrime.conv_orbit_bound
 #print axioms PPrime.orbit_bound_le_cs
 #print axioms PPrime.orbit_pair_re
