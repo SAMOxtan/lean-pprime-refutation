@@ -108,10 +108,11 @@ theorem const_chain_iff (C₀ : ℝ) (N : ℕ) (hC : 0 < C₀)
     ring
   constructor
   · intro hA2
+    have hA2' : C₀ * Real.sqrt (Real.log g / g) < 1 / (K * L ^ 2) := by
+      simpa [hN, gamma, K, L, g] using hA2
     have hsqrt : Real.sqrt (Real.log g / g) < (1 / (K * L ^ 2)) / C₀ := by
       rw [lt_div_iff₀ hC]
-      dsimp [K, L, g] at hA2 ⊢
-      nlinarith
+      simpa [mul_comm, mul_left_comm, mul_assoc] using hA2'
     have hsqrt' : Real.sqrt (Real.log g / g) < 1 / (C₀ * K * L ^ 2) := by
       convert hsqrt using 1 <;> field_simp [ne_of_gt hC, ne_of_gt hK, ne_of_gt hL] <;> ring
     have hy : 0 < 1 / (C₀ * K * L ^ 2) := by positivity
