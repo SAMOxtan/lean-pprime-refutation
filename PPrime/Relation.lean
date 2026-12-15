@@ -4,13 +4,13 @@ import PPrime.Refutation
 # PPrime.Relation —— (P′) 与 (P) 的关系层
 
 `Statement.lean` 的 `PropP'` 是**全称形态**：内层量词 `∀ α β : (ZMod N)ˣ → ℂ`。
-`Refutation.lean` 已用点质量 `δ₁` 在零 sorry、零自定义公理下证否它。
+`Refutation.lean` 已用点质量 `δ₁` 在零占位证明、零自定义公理下证否它。
 
 本文件给出**实例形态 (P)** 的 Lean 定义 `PropPPhi Φ` 与关系层主定理：
 
 * `PropPPhi Φ`：α=β 被 `ΛΦ` 截断锁死的单个向量（时域写法 `alphaHat`），
   量词只剩 `∃ C₀>0 ∃ 偶 N₁ ∀ 偶 N≥N₁ ∀ c∈(ZMod N)ˣ`；
-* `pprime_implies_P`：`PropP' → PropPPhi Φ`，纯特化，零 sorry；
+* `pprime_implies_P`：`PropP' → PropPPhi Φ`，纯特化，零占位证明；
 * `pprime_implies_instance`：类型无关的特化骨架；
 * `delta_tightness`：点质量在 ℓ² 界上取等（构造性，说明 `δ₁` 是 (P′) 反例的取等点，
   **不是** (P) 里 `ĥ` 的性质）。
@@ -23,7 +23,7 @@ import PPrime.Refutation
 * 不写「由全称形态的否定推出实例形态否定」的定理：该蕴含不是逻辑有效式；
 * 不写「两形态双向等价」的定理：「两形态等价」已撤回；
 * 不写「实例形态为假」的定理：(P) 与 D_min 仍开放；
-* 不写 `axiom hiface` / `axiom grh`：零自定义公理验收；Φ 走函数参数，不写 `axiom Phi_smooth`。
+* 不写 `hiface`、`grh`、Φ 光滑性的公理声明：零自定义公理验收；Φ 走函数参数。
 
 (P) 的逐字频域式 `Σ_{χ} ĥ(χ)²χ(c)` 与时域 `conv (alphaHat Φ N) (alphaHat Φ N) c`
 由有限阿贝尔群正交关系（恒等式 (E)）等价；`ĥ(χ) := Σ_{1≤n<N} Λ(n)Φ(n/N)χ̄(n)`，
