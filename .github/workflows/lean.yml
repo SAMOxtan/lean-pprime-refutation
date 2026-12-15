@@ -1,0 +1,49 @@
+name: Lean 4 编译与零公理验收
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装 Lean 4（按 lean-toolchain）
+        uses: lean-actions/setup-lean@v1
+        with:
+          use-mathlib-cache: true
+
+      - name: 拉取 Mathlib olean 缓存
+        run: lake exe cache get || true
+
+      - name: 编译全部 Lean 文件
+        run: lake build
+
+      - name: 检查零 sorry / 零 axiom / 零 admit（承重文件）
+        run: |
+          set -e
+          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean"
+          if grep -nE '\b(sorry|axiom|admit|opaque)\b' $FILES; then
+            echo "::error::承重文件出现 sorry / axiom / admit / opaque"
+            exit 1
+          fi
+          echo "承重文件零 sorry / 零 axiom / 零 admit / 零 opaque"
+
+      - name: 打印主定理所依赖的公理
+        run: |
+          set -e
+          lake env lean PPrime/Checks.lean > axioms_report.txt
+          cat axioms_report.txt
+          if grep -qE '(sorryAx|axiom [A-Za-z])' axioms_report.txt; then
+            echo "::warning::请人工复核 #print axioms 输出"
+          fi
+
+      - name: 上传验收报告
+        uses: actions/upload-artifact@v4
+        with:
+          name: axioms-report
+          path: axioms_report.txt
