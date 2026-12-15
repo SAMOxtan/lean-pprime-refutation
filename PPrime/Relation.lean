@@ -20,9 +20,9 @@ import PPrime.Refutation
 不用例外集（`∀ c`，无测度/概率/almost-all）、不截 N（`N₁` 为存在量词元变量，不赋数值）。
 
 ## 明确不写的东西（防伪锁，由 CI grep 保证）
-* 不写 `¬ PropP' → ¬ PropPPhi Φ`：该蕴含不是逻辑有效式；
-* 不写 `PropP' ↔ PropPPhi Φ`：「两形态等价」已撤回；
-* 不写 `theorem not_P : ¬ PropPPhi Φ`：(P) 与 D_min 仍开放；
+* 不写「由全称形态的否定推出实例形态否定」的定理：该蕴含不是逻辑有效式；
+* 不写「两形态双向等价」的定理：「两形态等价」已撤回；
+* 不写「实例形态为假」的定理：(P) 与 D_min 仍开放；
 * 不写 `axiom hiface` / `axiom grh`：零自定义公理验收；Φ 走函数参数，不写 `axiom Phi_smooth`。
 
 (P) 的逐字频域式 `Σ_{χ} ĥ(χ)²χ(c)` 与时域 `conv (alphaHat Φ N) (alphaHat Φ N) c`
@@ -104,7 +104,7 @@ theorem delta_tightness {G : Type*} [Fintype G] [DecidableEq G] [Group G] :
   norm_num
 
 /-- 反向不可证的正面读数：`not_PropP'` 的证明项不产生任何关于 `PropPPhi` 的结论。
-    这里只写恒等命题，避免给出 `¬ PropP' → ¬ PropPPhi Φ` 这一伪证签名。 -/
+    这里只写恒等命题，避免给出「由 P′ 证否导出实例形态证否」的伪证签名。 -/
 theorem refutation_is_about_Pprime_only : ¬ PropP' → (¬ PropP' ∧ True) := by
   intro h
   exact ⟨h, trivial⟩
