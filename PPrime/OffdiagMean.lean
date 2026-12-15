@@ -36,19 +36,17 @@ theorem sum_conv_all (a : G → ℂ) :
     (∑ c : G, conv a a c) = (∑ m : G, a m) ^ 2 := by
   classical
   unfold conv
-  simp_rw [Finset.sum_mul]
   rw [← Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro m _
-  have h : (∑ c : G, a (m⁻¹ * c)) = ∑ x : G, a x := by
+  have h : ∀ m : G, (∑ c : G, a (m⁻¹ * c)) = ∑ x : G, a x := by
+    intro m
     refine Finset.sum_bij (fun x _ => m⁻¹ * x) (fun _ _ => Finset.mem_univ _)
       (fun _ _ => rfl) ?_ ?_
     · intro x _ y _ hxy
       simpa [mul_assoc] using congrArg (fun z : G => m * z) hxy
     · intro x _
       exact ⟨m * x, Finset.mem_univ _, by simp [mul_assoc]⟩
-  rw [h]
-  ring
+  simp_rw [← Finset.mul_sum, h]
+  rw [← Finset.sum_mul, pow_two]
 
 /-- **H2**：‖Q(1)‖ ≤ S。直接复用 `conv_le_l2_sq`，不重证 C–S。 -/
 theorem conv_one_le_l2_I (a : G → ℂ) :
@@ -103,7 +101,8 @@ theorem a1_a2_contradicts_lower (g N : ℕ) (C₀ S K : ℝ)
     (hA2 : C₀ * Real.sqrt (Real.log (g : ℝ) / (g : ℝ)) <
       1 / (K * Real.log (N : ℝ) ^ 2))
     (hLower : S / (K * Real.log (N : ℝ) ^ 2) ≤ (1 : ℝ)) : False :=
-  lt_irrefl (1 : ℝ) (lt_of_le_of_lt hLower (a1_a2_narrow g N C₀ S K hg hS hK hA1 hA2))
+  lt_irrefl (1 : ℝ)
+    (lt_of_lt_of_le (a1_a2_narrow g N C₀ S K hg hS hK hA1 hA2) hLower)
 
 end
 
