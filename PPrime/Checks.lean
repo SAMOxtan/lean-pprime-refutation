@@ -1,4 +1,6 @@
 import PPrime.PhaseGate
+import PPrime.OrbitSplit
+import PPrime.Energy4
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
@@ -31,3 +33,15 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.sum_norm_sq_sigma
 #print axioms PPrime.conv_le_l2_sq
 #print axioms PPrime.gapP_le_one
+#print axioms PPrime.sigma_fixed_iff
+#print axioms PPrime.sq_injective
+#print axioms PPrime.mem_freePart_iff
+#print axioms PPrime.sigma_maps_freePart
+#print axioms PPrime.conv_orbit_split
+#print axioms PPrime.orbit_one
+#print axioms PPrime.conv_orbit_bound
+#print axioms PPrime.orbit_bound_le_cs
+#print axioms PPrime.orbit_pair_re
+#print axioms PPrime.energy4_offdiag_decomp
+#print axioms PPrime.offdiag_le
+#print axioms PPrime.offdiag_le_of_S4a
