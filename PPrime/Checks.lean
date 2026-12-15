@@ -1,4 +1,4 @@
-import PPrime.Relation
+import PPrime.PhaseGate
 
 /-! # PPrime.Checks —— 验收输出
 
@@ -17,3 +17,8 @@ import PPrime.Relation
 #print axioms PPrime.pprime_implies_instance
 #print axioms PPrime.delta_tightness
 #print axioms PPrime.refutation_is_about_Pprime_only
+#print axioms PPrime.phaseInvariant_l2
+#print axioms PPrime.phaseInvariant_flat_pair
+#print axioms PPrime.conv_ones_eq_card
+#print axioms PPrime.l2_ones
+#print axioms PPrime.bucket_id

@@ -3,7 +3,7 @@ import re
 import sys
 
 FILES = ["PPrime/Basic.lean", "PPrime/Statement.lean",
-         "PPrime/Refutation.lean", "PPrime/Relation.lean"]
+         "PPrime/Refutation.lean", "PPrime/Relation.lean", "PPrime/PhaseGate.lean"]
 PAT = re.compile(
     r'(?:¬|not|Not)\s*\(?\s*PropPPhi'
     r'|PropPPhi[^\n]{0,80}→\s*False'

@@ -10,7 +10,7 @@ for l in lines:
     if got - ALLOW:
         bad.append(l.strip())
 print(f'checked={len(lines)} bad={len(bad)}')
-if len(lines) < 10 or bad:
+if len(lines) < 15 or bad:
     print('::error::公理白名单机判失败')
     sys.exit(1)
 print('公理白名单机判通过')
