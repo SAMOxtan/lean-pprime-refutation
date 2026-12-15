@@ -39,12 +39,12 @@ theorem sum_conv_all (a : G → ℂ) :
   rw [← Finset.sum_comm]
   have h : ∀ m : G, (∑ c : G, a (m⁻¹ * c)) = ∑ x : G, a x := by
     intro m
-    refine Finset.sum_bij (fun x _ => m⁻¹ * x) (fun _ _ => Finset.mem_univ _)
-      (fun _ _ => rfl) ?_ ?_
-    · intro x _ y _ hxy
-      simpa [mul_assoc] using congrArg (fun z : G => m * z) hxy
-    · intro x _
-      exact ⟨m * x, Finset.mem_univ _, by simp [mul_assoc]⟩
+    let e : G ≃ G :=
+      { toFun := fun x => m⁻¹ * x
+        invFun := fun x => m * x
+        left_inv := by intro x; simp [mul_assoc]
+        right_inv := by intro x; simp [mul_assoc] }
+    simpa [e] using (Equiv.sum_comp e a)
   simp_rw [← Finset.mul_sum, h]
   rw [← Finset.sum_mul, pow_two]
 
