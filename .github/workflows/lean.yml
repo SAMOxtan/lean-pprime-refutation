@@ -41,12 +41,22 @@ jobs:
       - name: 检查零 sorry / 零 axiom / 零 admit（承重文件）
         run: |
           set -e
-          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean"
+          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean"
           if grep -nE '\b(sorry|axiom|admit|opaque)\b' $FILES; then
             echo "::error::承重文件出现 sorry / axiom / admit / opaque"
             exit 1
           fi
           echo "承重文件零 sorry / 零 axiom / 零 admit / 零 opaque"
+
+      - name: 关系层防伪锁（禁止把 ¬(P′) 误写成 ¬(P)）
+        run: |
+          set -e
+          FILES="PPrime/Basic.lean PPrime/Statement.lean PPrime/Refutation.lean PPrime/Relation.lean"
+          if grep -nE '(¬ *PropPPhi|not *PropPPhi|PropP. *↔ *PropPPhi|abbrev *PropP|theorem *not_P[^r])' $FILES; then
+            echo "::error::出现伪证签名：¬(P′) 不导出 ¬(P)，两形态不等价"
+            exit 1
+          fi
+          echo "防伪锁通过：(P′) 与 (P) 未被别名化，¬(P′) 未导出 ¬(P)"
 
       - name: 打印主定理所依赖的公理
         run: |
