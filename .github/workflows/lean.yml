@@ -30,7 +30,7 @@ jobs:
         run: |
           lake --version
           lean --version
-          lake build PPrime.Checks > build.log 2>&1
+          lake build > build.log 2>&1
           RC=$?
           find .lake -path '*PPrime*' -name '*.olean' | head -20 >> build.log || true
           cat build.log

@@ -22,17 +22,16 @@ namespace PPrime
 
 open scoped BigOperators
 
+noncomputable section
+
 /-- 初等：`n ≤ 2^n`，用于保证取的 2 的幂不小于反设给出的 N₁。 -/
 lemma nat_le_two_pow (n : ℕ) : n ≤ 2 ^ n := by
   induction n with
   | zero => simp
   | succ n ih =>
-      calc
-        n + 1 ≤ 2 ^ n + 1 := by omega
-        _ ≤ 2 ^ n + 2 ^ n := by
-              have hp : (0 : ℕ) < 2 ^ n := by positivity
-              omega
-        _ = 2 ^ (n + 1) := by rw [pow_succ]; omega
+      rw [pow_succ]
+      have hp : (0 : ℕ) < 2 ^ n := by positivity
+      omega
 
 /-- Γ(N) 在足够大的 2 的幂上大于 1（只用 log 2 > 0 与 log_pow）。 -/
 lemma gamma_gt_one_of_pow (K : ℕ) (hKlog : (1 : ℝ) < (K : ℝ) * Real.log 2) :
@@ -96,5 +95,7 @@ theorem not_PropP' : ¬ PropP' := by
     rw [div_lt_iff₀ hΓpos]
     nlinarith
   linarith
+
+end
 
 end PPrime

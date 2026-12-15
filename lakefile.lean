@@ -8,3 +8,4 @@ require mathlib from git
 
 lean_lib PPrime where
   roots := #[`PPrime]
+  globs := #[.submodules `PPrime]

@@ -15,11 +15,13 @@ namespace PPrime
 
 open scoped BigOperators
 
+noncomputable section
+
 /-- Γ(N) = 46.7364 (ln N)²，原样写成有理常数 467364/10000。 -/
-def gamma (N : ℕ) : ℝ := (467364 / 10000 : ℝ) * (Real.log (N : ℝ)) ^ 2
+noncomputable def gamma (N : ℕ) : ℝ := (467364 / 10000 : ℝ) * (Real.log (N : ℝ)) ^ 2
 
 /-- h(N) = √(ln g / g)，g = φ(N)（Nat.totient 逐字）。 -/
-def hN (N : ℕ) : ℝ :=
+noncomputable def hN (N : ℕ) : ℝ :=
   Real.sqrt (Real.log (Nat.totient N : ℝ) / (Nat.totient N : ℝ))
 
 /-- (P′)：存在绝对常数 C₀>0 与 N₁，使得对一切偶 N≥N₁，
@@ -31,5 +33,7 @@ def PropP' : Prop :=
       (∀ (α β : (ZMod N)ˣ → ℂ) (c : (ZMod N)ˣ),
         ‖conv α β c‖ ≤ C₀ * l2 α * l2 β * hN N) ∧
       (C₀ * hN N < 1 / gamma N)
+
+end
 
 end PPrime
