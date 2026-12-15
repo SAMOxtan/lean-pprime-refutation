@@ -1,0 +1,45 @@
+⚠ [6784/6791] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6785/6791] Built PPrime.Statement
+⚠ [6786/6791] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6787/6791] Built PPrime.Relation
+⚠ [6788/6791] Built PPrime.Permutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:40:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_sq_sigma':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:73:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✖ [6789/6791] Building PPrime.ConstChain
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/ConstChain.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/ConstChain.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/ConstChain.c --json
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:69:4: linarith failed to find a contradiction
+case h
+C₀ : ℝ
+N : ℕ
+hC : 0 < C₀
+hg : 1 < ↑N.totient
+hL : 0 < Real.log ↑N
+hsmall : (467364 / 10000) ^ 2 * C₀ ^ 2 * Real.log ↑N ^ 4 * Real.log ↑N.totient < ↑N.totient
+g : ℝ := ↑N.totient
+L : ℝ := Real.log ↑N
+K : ℝ := 467364 / 10000
+hK : 0 < K
+hgpos : 0 < g
+hlogg : 0 < Real.log g
+hyg : 0 ≤ Real.log g / g
+hy : 0 < 1 / (C₀ * K * L ^ 2)
+hsmall' : K ^ 2 * C₀ ^ 2 * L ^ 4 * Real.log g < g
+hden : 0 < C₀ ^ 2 * K ^ 2 * L ^ 4
+a✝ : Real.log g ≥ g / (C₀ * K * L ^ 2) ^ 2
+⊢ False failed
+error: Lean exited with code 1
+Some required builds logged failures:
+- PPrime.ConstChain
+error: build failed
