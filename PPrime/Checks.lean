@@ -1,6 +1,7 @@
 import PPrime.PhaseGate
 import PPrime.OrbitSplit
 import PPrime.Energy4
+import PPrime.OffdiagMean
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
@@ -44,3 +45,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.energy4_offdiag_decomp
 #print axioms PPrime.offdiag_le
 #print axioms PPrime.offdiag_le_of_S4a
+#print axioms PPrime.sum_conv_all
+#print axioms PPrime.conv_one_le_l2_I
+#print axioms PPrime.sum_offdiag_eq
+#print axioms PPrime.a1_a2_narrow
+#print axioms PPrime.a1_a2_contradicts_lower
