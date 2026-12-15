@@ -55,7 +55,6 @@ theorem offdiag_le {B : ℝ} (hB : 0 ≤ B)
             have hle : (1 : ℕ) ≤ Fintype.card G := Nat.succ_le_of_lt Fintype.card_pos
             rw [Nat.cast_sub hle]
             norm_num
-            ring
 
 /-- 代入 S₄ᵃ 形态的推论（仍单向）：只用于证伪，不充当证明。 -/
 theorem offdiag_le_of_S4a (a : G → ℂ) (C₀ : ℝ) (hC : 0 ≤ C₀)
