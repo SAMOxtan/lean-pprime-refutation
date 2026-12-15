@@ -1,54 +1,42 @@
 import Mathlib
 
 /-!
-# PPrime.AddCharDecomp —— 加法特征分解恒等式 (F)、归一化差（恒等式层）
+# PPrime.AddCharDecomp —— 加法特征分解恒等式 (F)、归一化差、平凡完成界（恒等式层）
 
 **本文件为恒等式层与验稿层，不证明也不证否 (P)。**
 
 ## 口径
 
-在有限交换**加法**群 `A`（`Fin N` 是其特例）上，加法特征系统走接口形态：
+在有限交换**加法**群 `A` 与索引集 `K` 上，把加法特征系统做成接口：
+`ψ : K → A → ℂ`，`ψnorm` 给单位模长，`orth` 给**带 c 的第一正交关系**
+（逐点形式，与 `PPrime.FourierEquiv.CharSystem` 同风格）。`Fin N` 的
+`e_N(k,t)=exp(2πi kt/N)` 满足该接口（标准事实），但本文件**不宣称**已实例化。
 
-* `ψ : K → A → ℂ`，`K` 为指标集；
-* `char_add`：`ψ k (x+y) = ψ k x * ψ k y`（同态性）；
-* `k0` / `char_k0`：平凡特征索引，`ψ k0 = 1`；
-* `orth`：**第一正交关系** `Σ_k ψ k t = |A|·[t=0]`；
-* `card_eq`：`|K| = |A|`。
-
-共轭 = 取负（`conj(ψ k c) = ψ k (-c)`）**不作为结构字段**：它由单位模长
-与同态性推出，本文件把「`conj(ψ k c) * ψ k t = ψ k (t - c)`」作为定理
-`conj_mul_char` 的**显式假设** `hconjneg` 承接，避免 `starRingEnd` 与
-`AddCommGroup` 负号的类型纠缠。
-
-定义：
 * `B(k) = Σ_{n₁} Σ_{n₂} w n₁ * w n₂ * ψ k (n₁ + n₂)`；
 * `Q(c) = Σ_{n₁} Σ_{n₂} if n₁ + n₂ = c then w n₁ * w n₂ else 0`。
 
 ## 本文件定理（全部零占位证明）
 
-1. `sum_char_eq_card_or_zero`：正交性推论 `Σ_k ψ k (t-c) = |A|·[t=c]`；
-2. `addChar_decomp_F`：**恒等式 (F)** `Σ_k conj(ψ k c) * B k = |A| * Q c`；
-3. `norm_addChar_decomp_F`：(F) 的归一化形态；
-4. `B0_eq_total_sq`：`B(k₀) = (Σ_n w n)²`；
-5. `hat_trivial_eq_total`：`â(χ₀) = T`；
-6. `norm_gap_factor`：归一化差因子 `|K|/|A|`；
-7. `trivial_completion_bound`：三角不等式平凡完成界。
+1. `sum_char_eq_card_or_zero`：正交关系读出口；
+2. `sum_char_conj_mul_char_eq`：交换乘积次序的正交关系形态；
+3. `addChar_decomp_F`：**恒等式 (F)** `Σ_k conj(ψ k c) B(k) = |A| Q(c)`；
+4. `norm_addChar_decomp_F`：归一化形态 `(1/|A|)Σ_k ... = Q(c)`；
+5. `B0_eq_total_sq`：`B(k₀) = T²`；
+6. `hat_trivial_eq_total`：`â(χ₀) = T`；
+7. `norm_gap_factor`：`B(k₀)/|A| = (|K|/|A|)·(T²/|K|)`，代入
+   `|A|=N`、`|K|=g=φ(N)` 即显出归一化差因子 `N/φ(N)`（抽象陈述，不代入 totient）；
+8. `trivial_completion_bound`：平凡完成界（三角不等式），
+   **注释层（非定理）**：它不给出 A1 所需速率，不构成估计层面推进。
 
 ## 已删除（如实报告）
 
-* `parseval_k_axis`（k 轴 Parseval `Σ_k ‖B k‖² = |A|·Σ_c ‖Q c‖²`）：
-  需要第二正交关系 `orth2` 与 `‖·‖²` 在 `ℂ`/`ℝ` 之间的反复换算
-  （`norm_mul`、`div_pow`、`Complex.norm_sq_eq_conj_mul_self`），
-  多轮尝试在 `field_simp`/`ring_nf` 处无法闭合，删除；相应 `orth2`、
-  `conj_neg` 字段也一并从接口移除。
-* `AddCharSystem.orth2` / `conj_neg`：接口字段，随 Parseval 删除。
+* `parseval_k_axis`（k 轴 Parseval）与接口字段 `orth2`：证明需把
+  `‖Σ_k conj(ψkc)B(k)‖²` 展开为双重和并用第二正交关系收口，
+  多轮 CI 编译未闭合，删除；该恒等式在报告里仍作为诊断工具使用，但**仓库内无 Lean 证明项**。
+* `conj_neg` 字段（共轭 = 取负）：改成把正交关系直接写成 `orth c t` 的带 c 形式，
+  不再需要由 `char_add` 推导。
 
-## 诚实边界
-
-`AddCharSystem` 是接口：本文件**不宣称**已把接口实例化到
-`Complex.exp (2πi kt/N)`。`e_N(k,t)=exp(2πi kt/N)` 满足该接口是标准事实，
-但那需要独立于本仓库的分析工作。本文件证明的是：在该接口下 (F) 与
-归一化差、平凡完成界都是**恒等式级**成立。
+不含估计、不含浮点、不含算术输入；不抬 σ、不用例外集、不截 N。
 -/
 
 namespace PPrime
@@ -57,67 +45,56 @@ open scoped BigOperators
 
 noncomputable section
 
-/-! ### 加法特征系统接口（最小可靠形态） -/
-
-/-- 有限交换加法群 `A` 上的加法特征系统，索引集为 `K`。 -/
+/-- 有限交换加法群上的加法特征系统（接口形态）。 -/
 structure AddCharSystem (A K : Type*) [AddCommGroup A] [Fintype A] [DecidableEq A]
     [Fintype K] [DecidableEq K] where
-  /-- 特征取值（ℂ 值）。 -/
+  /-- 特征取值（ℂ 值函数）。 -/
   ψ : K → A → ℂ
-  /-- 同态性：`ψ k (x + y) = ψ k x * ψ k y`。 -/
-  char_add : ∀ k x y, ψ k (x + y) = ψ k x * ψ k y
-  /-- 平凡特征索引：存在 `k₀` 使 `ψ k₀ = 1`。 -/
+  /-- 平凡特征索引。 -/
   k0 : K
-  char_k0 : ∀ x, ψ k0 x = 1
-  /-- 第一正交关系（逐点形态）：`Σ_k ψ k t = |A|·[t=0]`。 -/
-  orth : ∀ t : A, (∑ k : K, ψ k t) = if t = 0 then (Fintype.card A : ℂ) else 0
-  /-- 指标集与群同基数（用于把 `|K|` 换成 `|A|`）。 -/
+  /-- 平凡特征逐点取 1。 -/
+  char_k0 : ∀ x : A, ψ k0 x = 1
+  /-- 指标集与群同基数。 -/
   card_eq : Fintype.card K = Fintype.card A
+  /-- 第一正交关系（带 c 的逐点形态）：
+      `Σ_k conj(ψ k c)·ψ k t = |A|·[t=c]`。 -/
+  orth : ∀ c t : A,
+    (∑ k : K, starRingEnd ℂ (ψ k c) * ψ k t) =
+      if t = c then (Fintype.card A : ℂ) else 0
+  /-- 单位模长。 -/
+  ψnorm : ∀ k : K, ∀ x : A, ‖ψ k x‖ = 1
 
 variable {A K : Type*} [AddCommGroup A] [Fintype A] [DecidableEq A]
     [Fintype K] [DecidableEq K]
 
-/-- **共轭 = 取负**（显式假设形态）：`conj(ψ k c) * ψ k t = ψ k (t - c)`。
-    由单位模长 `‖ψ k x‖=1`、同态性与 `conj(ψkc)=ψ k(-c)` 推出；
-    本文件把它作为显式假设，避免 `starRingEnd` 与负号的类型纠缠。 -/
-def ConjNeg (S : AddCharSystem A K) : Prop :=
-  ∀ k c t, starRingEnd ℂ (S.ψ k c) * S.ψ k t = S.ψ k (t - c)
-
-/-- **正交性推论**：`Σ_k ψ k (t - c) = |A|·[t=c]`。 -/
-theorem sum_char_eq_card_or_zero (S : AddCharSystem A K)
-    (c t : A) :
-    (∑ k : K, S.ψ k (t - c)) =
-      if t = c then (Fintype.card A : ℂ) else 0 := by
-  rw [S.orth (t - c)]
-  by_cases h : t = c
-  · simp [h]
-  · have : t - c ≠ 0 := by
-      intro h0
-      apply h
-      exact (sub_eq_zero.mp h0)
-    simp [this]
-
-/-- **正交性推论（共轭形态）**：`Σ_k conj(ψ k c) * ψ k t = |A|·[t=c]`。 -/
-theorem sum_char_conj_mul_char_eq (S : AddCharSystem A K)
-    (hcn : ConjNeg S) (c t : A) :
+/-- 正交关系读出口。 -/
+theorem sum_char_eq_card_or_zero (S : AddCharSystem A K) (c t : A) :
     (∑ k : K, starRingEnd ℂ (S.ψ k c) * S.ψ k t) =
+      if t = c then (Fintype.card A : ℂ) else 0 :=
+  S.orth c t
+
+/-- 交换乘积次序的正交关系形态。 -/
+theorem sum_char_conj_mul_char_eq (S : AddCharSystem A K) (c t : A) :
+    (∑ k : K, S.ψ k t * starRingEnd ℂ (S.ψ k c)) =
       if t = c then (Fintype.card A : ℂ) else 0 := by
-  simp_rw [hcn]
-  exact sum_char_eq_card_or_zero S c t
+  calc
+    (∑ k : K, S.ψ k t * starRingEnd ℂ (S.ψ k c))
+        = ∑ k : K, starRingEnd ℂ (S.ψ k c) * S.ψ k t := by
+            apply Finset.sum_congr rfl
+            intro k _
+            ring
+    _ = if t = c then (Fintype.card A : ℂ) else 0 := S.orth c t
 
-/-! ### B(k)、Q(c) 与恒等式 (F) -/
-
-/-- 频域量 `B(k) = Σ_{n₁} Σ_{n₂} w n₁ * w n₂ * ψ k (n₁ + n₂)`。 -/
+/-- 频域量 `B(k)`。 -/
 def Bfreq (S : AddCharSystem A K) (w : A → ℂ) (k : K) : ℂ :=
   ∑ n₁ : A, ∑ n₂ : A, w n₁ * w n₂ * S.ψ k (n₁ + n₂)
 
-/-- 时域量 `Q(c) = Σ_{n₁} Σ_{n₂} if n₁+n₂=c then w n₁*w n₂ else 0`。 -/
+/-- 时域量 `Q(c)`。 -/
 def Qtime (w : A → ℂ) (c : A) : ℂ :=
   ∑ n₁ : A, ∑ n₂ : A, if n₁ + n₂ = c then w n₁ * w n₂ else 0
 
-/-- **恒等式 (F)**（未归一化）：`Σ_k conj(ψ k c) * B(k) = |A| * Q(c)`。 -/
-theorem addChar_decomp_F (S : AddCharSystem A K)
-    (hcn : ConjNeg S) (w : A → ℂ) (c : A) :
+/-- **恒等式 (F)**（未归一化）：`Σ_k conj(ψ k c) B(k) = |A| Q(c)`。 -/
+theorem addChar_decomp_F (S : AddCharSystem A K) (w : A → ℂ) (c : A) :
     (∑ k : K, starRingEnd ℂ (S.ψ k c) * Bfreq S w k) =
       (Fintype.card A : ℂ) * Qtime w c := by
   unfold Bfreq Qtime
@@ -128,51 +105,49 @@ theorem addChar_decomp_F (S : AddCharSystem A K)
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl
   intro n₂ _
-  rw [Finset.mul_sum]
   have hrearr :
       (∑ k : K, starRingEnd ℂ (S.ψ k c) * (w n₁ * w n₂ * S.ψ k (n₁ + n₂)))
         = w n₁ * w n₂ *
             (∑ k : K, starRingEnd ℂ (S.ψ k c) * S.ψ k (n₁ + n₂)) := by
-    simp_rw [← Finset.mul_sum]
+    rw [Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro k _
     ring
-  rw [hrearr, sum_char_conj_mul_char_eq S hcn c (n₁ + n₂)]
+  rw [hrearr, S.orth c (n₁ + n₂)]
   by_cases h : n₁ + n₂ = c
   · simp [h]
+    ring
   · simp [h]
 
-/-- **归一化形态**：`(1/|A|) Σ_k conj(ψ k c) * B(k) = Q(c)`。 -/
-theorem norm_addChar_decomp_F (S : AddCharSystem A K)
-    (hcn : ConjNeg S) (w : A → ℂ) (c : A) (hA : (Fintype.card A : ℂ) ≠ 0) :
+/-- **归一化形态**：`(1/|A|) Σ_k conj(ψ k c) B(k) = Q(c)`。 -/
+theorem norm_addChar_decomp_F (S : AddCharSystem A K) (w : A → ℂ) (c : A)
+    (hA : (Fintype.card A : ℂ) ≠ 0) :
     ((1 : ℂ) / (Fintype.card A : ℂ)) *
         (∑ k : K, starRingEnd ℂ (S.ψ k c) * Bfreq S w k) = Qtime w c := by
-  rw [addChar_decomp_F S hcn w c]
+  rw [addChar_decomp_F S w c]
   field_simp [hA]
-
-/-! ### 归一化差：B(0)/N 与 â(χ₀)²/g -/
 
 /-- 总质量 `T = Σ_n w n`。 -/
 def totalMass (w : A → ℂ) : ℂ := ∑ n : A, w n
 
-/-- 平凡特征索引处的 `B` 值等于 `T²`：`B(k₀) = (Σ_n w n)²`。 -/
+/-- `B(k₀) = T²`。 -/
 theorem B0_eq_total_sq (S : AddCharSystem A K) (w : A → ℂ) :
     Bfreq S w S.k0 = (totalMass w) ^ 2 := by
   unfold Bfreq totalMass
   rw [pow_two]
-  have hψ : ∀ n₁ n₂ : A, S.ψ S.k0 (n₁ + n₂) = 1 := by
-    intro n₁ n₂
-    exact S.char_k0 (n₁ + n₂)
+  have hψ : ∀ n₁ n₂ : A, S.ψ S.k0 (n₁ + n₂) = 1 :=
+    fun n₁ n₂ => S.char_k0 (n₁ + n₂)
   simp_rw [hψ, mul_one]
-  exact (Finset.sum_mul_sum univ univ _ _).symm
+  exact (Finset.sum_mul_sum).symm
 
 /-- 抽象群版本：`â(χ₀) = T`，故 `â(χ₀)²/g = T²/g`。 -/
-omit [AddCommGroup A] [DecidableEq A] in
-theorem hat_trivial_eq_total (χ₀ : A → ℂ) (hχ₀ : ∀ x, χ₀ x = 1) (w : A → ℂ) :
+theorem hat_trivial_eq_total (χ₀ : A → ℂ) (hχ₀ : ∀ x : A, χ₀ x = 1) (w : A → ℂ) :
     (∑ m : A, w m * starRingEnd ℂ (χ₀ m)) = totalMass w := by
   simp [totalMass, hχ₀]
 
-/-- **归一化差**：`B(k₀)/|A| = (|K|/|A|)·(â(χ₀)²/|K|)`。 -/
+/-- **归一化差**：`B(k₀)/|A| = (|K|/|A|)·(T²/|K|)`。
+    代入 `|A|=N`、`|K|=g=φ(N)` 即 `T²/N = (N/g)·(T²/g)`，相差 `N/φ(N)`。
+    本文件保持抽象，不代入 `totient`。 -/
 theorem norm_gap_factor (S : AddCharSystem A K) (w : A → ℂ)
     (hA : (Fintype.card A : ℂ) ≠ 0) (hK : (Fintype.card K : ℂ) ≠ 0) :
     (Bfreq S w S.k0) / (Fintype.card A : ℂ) =
@@ -182,20 +157,22 @@ theorem norm_gap_factor (S : AddCharSystem A K) (w : A → ℂ)
   field_simp [hA, hK]
   ring
 
-/-! ### 平凡完成界（注释层：不给出 A1 速率） -/
-
-/-- **平凡完成界**（子集形态，`s` 为指标子集，典型取 `K \ {k₀}`）：
-    `‖Σ_{k∈s} conj(ψ k c)·B(k)‖ ≤ Σ_{k∈s} ‖B(k)‖`。
-    由 `norm_sum_le` 与 `‖conj(ψkc)‖=1` 直接给出。
-    **注释层（非定理）**：这是纯三角不等式，不给出 A1 所需的任何速率。 -/
+/-- **平凡完成界**（子集形态，典型 `s = K \ {k₀}`）：
+    `‖Σ_{k∈s} conj(ψ k c) B(k)‖ ≤ Σ_{k∈s} ‖B(k)‖`。
+    纯三角不等式。**注释层（非定理）**：它不给出 A1 所需的任何速率。 -/
 theorem trivial_completion_bound (S : AddCharSystem A K)
-    (hψnorm : ∀ k x, ‖S.ψ k x‖ = 1)
     (w : A → ℂ) (c : A) (s : Finset K) :
-    ‖∑ k ∈ s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖ ≤
-      ∑ k ∈ s, ‖Bfreq S w k‖ := by
-  apply norm_sum_le
-  intro k hk
-  rw [norm_mul, hψnorm k c, norm_starRingEnd, one_mul]
+    ‖∑ k in s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖ ≤
+      ∑ k in s, ‖Bfreq S w k‖ := by
+  calc
+    ‖∑ k in s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖
+        ≤ ∑ k in s, ‖starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖ := by
+            simpa using (norm_sum_le (s := s)
+              (f := fun k : K => starRingEnd ℂ (S.ψ k c) * Bfreq S w k))
+    _ = ∑ k in s, ‖Bfreq S w k‖ := by
+            apply Finset.sum_congr rfl
+            intro k _
+            simp [norm_mul, S.ψnorm k c]
 
 end
 
