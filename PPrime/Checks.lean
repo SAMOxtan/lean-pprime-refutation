@@ -2,6 +2,8 @@ import PPrime.PhaseGate
 import PPrime.OrbitSplit
 import PPrime.Energy4
 import PPrime.OffdiagMean
+import PPrime.FourierIdentity
+import PPrime.PhaseRigid
 import PPrime.FourierEquiv
 import PPrime.Permutation
 
@@ -50,3 +52,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.sum_offdiag_eq
 #print axioms PPrime.a1_a2_narrow
 #print axioms PPrime.a1_a2_contradicts_lower
+#print axioms PPrime.sum_convolution_char_eq_sq
+#print axioms PPrime.PhaseRigid.phase_pair_eq
+#print axioms PPrime.PhaseRigid.phase_conj_abs
+#print axioms PPrime.PhaseRigid.phase_conj_unit
+#print axioms PPrime.PhaseRigid.chain4_trivial_bound
