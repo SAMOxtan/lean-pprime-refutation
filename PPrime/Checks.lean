@@ -10,6 +10,8 @@ import PPrime.FourierEquiv
 import PPrime.Permutation
 import PPrime.ATGDec14
 import PPrime.EquivBridge
+import PPrime.FourierSquareReading
+import PPrime.AddCharDecomp
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -83,3 +85,17 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.reflFormC_phase
 #print axioms PPrime.conv_phase
 #print axioms PPrime.bridge_cannot_separate
+
+#print axioms PPrime.hat_inv_eq
+#print axioms PPrime.absSq_eq_hatSq_of_invariant
+#print axioms PPrime.hat_inv_eq_neg
+#print axioms PPrime.hatSq_ne_absSq_of_invNeg
+#print axioms PPrime.sum_hatSq_char_eq_card_mul_conv
+#print axioms PPrime.sum_char_conj_mul_char_eq
+#print axioms PPrime.addChar_decomp_F
+#print axioms PPrime.norm_addChar_decomp_F
+#print axioms PPrime.B0_eq_total_sq
+#print axioms PPrime.hat_trivial_eq_total
+#print axioms PPrime.norm_gap_factor
+#print axioms PPrime.parseval_k_axis
+#print axioms PPrime.trivial_completion_bound
