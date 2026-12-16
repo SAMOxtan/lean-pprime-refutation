@@ -87,7 +87,6 @@ theorem exists_linf_sq_ge_mean (a : G → ℝ) (hg : 1 < Fintype.card G)
   dsimp [K] at hsum_lt
   have hpos : 0 < (Fintype.card G : ℝ) := by exact_mod_cast (by omega : 0 < Fintype.card G)
   field_simp [ne_of_gt hpos] at hsum_lt
-  linarith
 
 end
 
