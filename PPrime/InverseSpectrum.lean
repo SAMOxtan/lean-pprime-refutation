@@ -78,7 +78,7 @@ theorem invSpec_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
       ring
     _ = (w ξ)⁻¹ := by
       simp_rw [horthK]
-      field_simp [hg]
+      simp [hg, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
 
 /-- `Σ_d b(d)·K(ξ,d) = w(ξ)`：即 b̂=w，(AF1) 的配对形态。 -/
 theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
@@ -102,7 +102,7 @@ theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
       ring
     _ = w ξ := by
       simp_rw [horthK]
-      field_simp [hg]
+      simp [hg, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
 
 /-! ### 二、(AF4) 精确恒等式：θ̂ = g·(Q ⋆ h) -/
 
