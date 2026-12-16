@@ -61,7 +61,7 @@ theorem weil_identity_double_sum (θ : κ → ℝ) (ψ : ι → ℝ) (K : κ →
     (∑ ξ : κ, ((1 / p) * ∑ i : ι, ψ i * K ξ i) * K ξ j)
         = ∑ ξ : κ, ∑ i : ι, (1 / p) * (ψ i * (K ξ i * K ξ j)) := by
       apply Finset.sum_congr rfl; intro ξ _
-      rw [Finset.sum_mul, Finset.sum_mul]
+      rw [Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl; intro i _
       ring
     _ = ∑ i : ι, (1 / p) * ψ i * (∑ ξ : κ, K ξ i * K ξ j) := by
@@ -92,6 +92,7 @@ theorem weil_point_implies_all_moments (U : κ → ℝ) (g R B : ℝ) (k : ℕ)
   have hpoint : ∀ a : κ, (U a) ^ 2 ≤ B ^ 2 * R ^ 2 := by
     intro a
     have hle : |U a| ≤ B * R := hB a
+    have ha : 0 ≤ |U a| := abs_nonneg _
     have hs : |U a| ^ 2 ≤ (B * R) ^ 2 := by
       nlinarith [sq_nonneg (B * R - |U a|)]
     simpa [sq_abs, mul_pow] using hs
