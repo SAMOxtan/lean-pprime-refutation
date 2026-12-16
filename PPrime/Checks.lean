@@ -27,6 +27,7 @@ import PPrime.MovingEndpoint
 import PPrime.BridgeGate
 import PPrime.CoreReduction
 import PPrime.CoreAttack
+import PPrime.WeakInput
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -196,3 +197,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CoreReduction.weak_input_contradicts
 #print axioms PPrime.CoreAttack.D4_eq
 #print axioms PPrime.CoreAttack.exists_linf_sq_ge_mean
+
+-- 弱算术输入：hE 升定理级 + WAP 缺口接口（显式前提型，不接入实例形态）
+#print axioms PPrime.WeakInput.lambdaPhi_le
+#print axioms PPrime.WeakInput.hE_of_lambdaPhi_bound
+#print axioms PPrime.WeakInput.participation_ge_of_bound
+#print axioms PPrime.WeakInput.hthr_of_relax
+#print axioms PPrime.WeakInput.hLower_of_WAP
+#print axioms PPrime.WeakInput.WAP_contradicts
