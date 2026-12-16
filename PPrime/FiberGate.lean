@@ -40,7 +40,7 @@ lemma fiberPart_eq_sum_ite (f : ι → κ) (w : ι → ℝ) (k : κ) :
 theorem sum_fiberPart (f : ι → κ) (w : ι → ℝ) :
     (∑ k, fiberPart f w k) = ∑ i, w i := by
   simp_rw [fiberPart_eq_sum_ite]
-  rw [Fintype.sum_prod_type]
+  rw [Finset.sum_comm]
   simp
 
 /-- **残差恰是其余纤维之和**：`Δ = 全和 − 单桶 = Σ_{u'≠u} 桶`。 -/
