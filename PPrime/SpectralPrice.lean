@@ -82,8 +82,11 @@ theorem one_step_price_sq
     mul_nonneg hB (Finset.sum_nonneg (fun _ _ => abs_nonneg _))
   have hsq : (∑ i, h i * F i * G i) ^ 2
       ≤ (B * ∑ i, |F i * G i|) ^ 2 := by
-    have := sq_le_sq₀ (abs_nonneg _) hchain
-    simpa [sq_abs] using this
+    have hprod : 0 ≤ ((B * ∑ i, |F i * G i|) - |∑ i, h i * F i * G i|) *
+                   ((B * ∑ i, |F i * G i|) + |∑ i, h i * F i * G i|) :=
+      mul_nonneg (sub_nonneg.mpr hchain)
+        (add_nonneg hnon (abs_nonneg _))
+    nlinarith [sq_abs (∑ i, h i * F i * G i)]
   have hCS' : (B * ∑ i, |F i * G i|) ^ 2
       ≤ B ^ 2 * ((∑ i, (F i) ^ 2) * (∑ i, (G i) ^ 2)) := by
     calc
@@ -101,8 +104,7 @@ theorem one_step_price_sq
   have hgc2 : 0 < gc ^ 2 := sq_pos_of_pos hgc
   rw [show ((1 / gc) * ∑ i, h i * F i * G i) ^ 2
         = (∑ i, h i * F i * G i) ^ 2 / gc ^ 2 by
-      field_simp [hgc.ne']
-      ring]
+      ring_nf]
   rw [div_le_iff₀ hgc2]
   simpa [pow_two, mul_assoc, mul_left_comm, mul_comm] using hmain
 
@@ -138,8 +140,12 @@ theorem two_step_price_sq
   have hBB : 0 ≤ B' * B := mul_nonneg hB' hB
   have hsq : (∑ i, W i * C i) ^ 2
       ≤ ((B' * B) * ∑ i, |F i * G i|) ^ 2 := by
-    have := sq_le_sq₀ (abs_nonneg _) hchain
-    simpa [sq_abs] using this
+    have hprod : 0 ≤ (((B' * B) * ∑ i, |F i * G i|) - |∑ i, W i * C i|) *
+                   (((B' * B) * ∑ i, |F i * G i|) + |∑ i, W i * C i|) :=
+      mul_nonneg (sub_nonneg.mpr hchain)
+        (add_nonneg (mul_nonneg hBB (Finset.sum_nonneg (fun _ _ => abs_nonneg _)))
+          (abs_nonneg _))
+    nlinarith [sq_abs (∑ i, W i * C i)]
   have hCS' : ((B' * B) * ∑ i, |F i * G i|) ^ 2
       ≤ (B' * B) ^ 2 * ((∑ i, (F i) ^ 2) * (∑ i, (G i) ^ 2)) := by
     calc
@@ -158,15 +164,14 @@ theorem two_step_price_sq
   have hp2 : 0 < p ^ 2 := sq_pos_of_pos hp
   rw [show (((1 / p) * (1 / gc)) * ∑ i, W i * C i) ^ 2
         = (∑ i, W i * C i) ^ 2 / (p ^ 2 * gc ^ 2) by
-      field_simp [hp.ne', hgc.ne']
-      ring]
+      ring_nf]
   rw [div_le_iff₀ (mul_pos hp2 hgc2)]
   calc
     (∑ i, W i * C i) ^ 2
         ≤ (B' * B) ^ 2 * (gc ^ 2) * (∑ r, (f r) ^ 2) * (∑ r, (g r) ^ 2) := hmain
     _ = (B * B' / p) ^ 2 * (∑ r, (f r) ^ 2) * (∑ r, (g r) ^ 2) * (p ^ 2 * gc ^ 2) := by
       field_simp [hp.ne']
-      ring
+      ring_nf
 
 /-- **Gauss 定价取单位常数**：`B·B' ≤ p`（即两次 √p 被 `1/p` 吃掉）⇒
     净常数 ≤1，得 `|Q_II(c)|² ≤ ‖α‖₂²‖β‖₂²`。 -/
@@ -188,13 +193,15 @@ theorem unit_price_of_gauss
   have hratio : (B * B' / p) ^ 2 ≤ 1 := by
     have hdiv : B * B' / p ≤ 1 := (div_le_one hp).2 hunit
     have hnon2 : 0 ≤ B * B' / p := div_nonneg (mul_nonneg hB hB') (le_of_lt hp)
-    have := sq_le_sq₀ hnon2 hdiv
-    simpa using this
+    have hprod : 0 ≤ (1 - B * B' / p) * (1 + B * B' / p) :=
+      mul_nonneg (sub_nonneg.mpr hdiv) (by nlinarith)
+    nlinarith
   calc
     (((1 / p) * (1 / gc)) * ∑ i, W i * C i) ^ 2
         ≤ (B * B' / p) ^ 2 * (∑ r, (f r) ^ 2) * (∑ r, (g r) ^ 2) := h
     _ ≤ 1 * ((∑ r, (f r) ^ 2) * (∑ r, (g r) ^ 2)) :=
-      mul_le_mul_of_nonneg_right hratio hnon
+      by simpa [mul_assoc, mul_left_comm, mul_comm] using
+        (mul_le_mul_of_nonneg_right hratio hnon)
     _ = (∑ r, (f r) ^ 2) * (∑ r, (g r) ^ 2) := by simp
 
 /-- **与 CouplingBarrier 相容**：谱一致有界**不要求任何谱值为零**——
