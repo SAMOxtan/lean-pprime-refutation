@@ -97,8 +97,6 @@ theorem increment_eq_zero_of_cost_zero (S : IncrementSystem α) (x : α)
   have hhi := hbound x
   linarith
 
-end
-
 end BridgeGate
 
 end PPrime
