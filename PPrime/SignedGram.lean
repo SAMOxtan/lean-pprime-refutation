@@ -141,8 +141,8 @@ theorem orbitCross_phase_sensitive :
 theorem participation_gap (s K rho : ℝ) (hs : 0 < s)
     (hlo : 1 / s ≤ rho) (hhi : rho < K / s ^ 2) : s < K := by
   have hs2 : 0 < s ^ 2 := sq_pos_of_pos hs
-  have h1 : 1 / s ≤ K / s ^ 2 := le_trans hlo (le_of_lt hhi)
-  have h2 := mul_le_mul_of_nonneg_right h1 (le_of_lt hs2)
+  have h1 : 1 / s < K / s ^ 2 := lt_of_le_of_lt hlo hhi
+  have h2 := mul_lt_mul_of_pos_right h1 hs2
   have h3 : (1 / s) * s ^ 2 = s := by
     field_simp [hs.ne']
     ring
