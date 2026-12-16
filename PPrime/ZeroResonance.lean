@@ -196,7 +196,9 @@ theorem sq_sum_le_card_mul_sum_sq {ι : Type*} [Fintype ι] (f : ι → ℝ) :
           have h2faS : 2 * f a * (∑ i ∈ s, f i)
               ≤ (s.card : ℝ) * (f a) ^ 2 + ∑ i ∈ s, (f i) ^ 2 :=
             (mul_le_mul_left hnpos).mp hmul
-          nlinarith
+          have hcard1 : (↑(s.card + 1) : ℝ) = (s.card : ℝ) + 1 := by norm_num
+          rw [hcard1]
+          nlinarith [h2faS, ih]
   simpa using haux (Finset.univ)
 
 /-! ### 五、(AR8) sup 端与矩阶链 -/
