@@ -113,7 +113,7 @@ theorem hLower_of_weak_input (a : G → ℝ) (C0 h B : ℝ)
     链上除 `hE`/`hthr` 两个算术输入接口外全部零占位；
     与 `DCFloor.dcFloor_contradicts_lower` 同构，但把 `hLower` 的前提压到
     「`S≤B·A₁` + 一条门槛」，可由素数计数下界与 Φ 子区间正下界供给。
-    **不是** `¬ PropPPhi Φ` 形态，不改 (P) 真值状态判定。 -/
+    **不是**实例形态的否定定理，不改 (P) 真值状态判定。 -/
 theorem weak_input_contradicts (a : G → ℝ) (C0 h B : ℝ)
     (hg : 1 < Fintype.card G)
     (hS : 0 < DCFloor.energy a) (hM : 0 < DCFloor.mass a) (hB : 0 < B)
