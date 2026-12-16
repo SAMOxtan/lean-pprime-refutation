@@ -39,6 +39,7 @@ import PPrime.PhaseSum
 import PPrime.IntermediateBridge
 import PPrime.MomentOrder
 import PPrime.CorrelationFourth
+import PPrime.WeilPointGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -300,3 +301,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CorrelationFourth.ip_upper
 #print axioms PPrime.CorrelationFourth.spike_of_ip_one
 #print axioms PPrime.CorrelationFourth.T4_bounded_by_sup
+
+-- 点态Weil界→全阶矩→靶子；AB1正交消元核；平坦谱A1归约
+#print axioms PPrime.WeilPointGate.weil_identity_double_sum
+#print axioms PPrime.WeilPointGate.weil_point_implies_all_moments
+#print axioms PPrime.WeilPointGate.weil_moment_is_subgaussian
+#print axioms PPrime.WeilPointGate.weil_point_closes_target
+#print axioms PPrime.WeilPointGate.flat_spectrum_A1_reduction
