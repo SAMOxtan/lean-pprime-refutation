@@ -171,12 +171,57 @@ theorem W_holds_for_modulated (thetaHat : ι → ℂ) (B R C₀ lam : ℝ)
 
 /-! ### 四、`AK` 要求的机器化：r̂ 实 ⇒ r 侧无复相位 -/
 
-/-- **(AI8)/(AK) 机器化**：若 `w>0`、`S>0`，则 `r̂=w⁻¹−S⁻¹` 作为 ℂ 数**虚部为 0**。
-    即 r 的 Fourier 系数无复辐角自由度，r 只能是实系数轨道加权平均。
-    真证：`Complex.ofReal` 的 `inv` 与 `im`。 -/
+/-- 模型内的 ε 与 r̂（真定义，标量版）。 -/
+noncomputable def modEps (w S : ℝ) : ℝ := w / S - 1
+noncomputable def modRhat (w S : ℝ) : ℝ := w⁻¹ - S⁻¹
+
+/-- **(AI8)/(AK) 机器化（真证、真消费前提）**：`w>0`、`S>0` ⇒
+    `r̂ = −ε/(S(1+ε))`（即 `AI` (AI2) 的标量实装），且 `r̂` 作为 ℂ 数虚部为 0。
+    第一条用 `field_simp [hw.ne',hS.ne']` 真证，故 `ε` 实 ⇒ `r̂` 实 ⇒
+    r 的 Fourier 系数无复辐角自由度，r 只能是实系数轨道加权平均。 -/
 theorem rhat_is_real (w S : ℝ) (hw : 0 < w) (hS : 0 < S) :
-    (((w⁻¹ - S⁻¹ : ℝ) : ℂ)).im = 0 := by
-  simp
+    modRhat w S = - modEps w S / (S * (1 + modEps w S)) ∧
+      (((modRhat w S : ℝ) : ℂ)).im = 0 := by
+  constructor
+  · unfold modRhat modEps
+    rw [show 1 + (w / S - 1) = w / S by ring]
+    field_simp [hw.ne', hS.ne']
+    ring
+  · simp
+
+/-! ### 五、(W) 的真正组合证明：消费前三条定理，非 `hW` 壳 -/
+
+/-- **(W) 由「逐项 Weil 界 + 系数几何 ℓ¹ 可和 + 常数层」推出**：
+    `‖Σ_j c_j v_j‖ ≤ C₀·lam·R`。
+    真消费 `orbit_weil_bound`（逐项三角）、`geometric_l1`（ℓ¹ 可和）、
+    `hscale`（`C/(1−t) ≤ B·R`，抽象 `α=g/p` 与 `C=2√p` 的换算）、`hBC`。
+    **不需要任何反相相位**——这就是 §五「第三条结果」的 Lean 承载。 -/
+theorem W_holds_for_modulated (g : ℕ) (c v : Fin g → ℂ)
+    (t C R B C₀ lam : ℝ)
+    (ht0 : 0 ≤ t) (ht1 : t < 1) (hC : 0 ≤ C) (hR : 0 ≤ R)
+    (hc : ∀ j : Fin g, ‖c j‖ ≤ t ^ (j : ℕ))
+    (hv : ∀ j : Fin g, ‖v j‖ ≤ C)
+    (hscale : C / (1 - t) ≤ B * R)
+    (hBC : B ≤ C₀ * lam) :
+    ‖∑ j : Fin g, c j * v j‖ ≤ C₀ * lam * R := by
+  have h0 := orbit_weil_bound c v C hC hv
+  have hl1 : (∑ j : Fin g, ‖c j‖) ≤ 1 / (1 - t) := by
+    calc
+      (∑ j : Fin g, ‖c j‖) ≤ ∑ j : Fin g, t ^ (j : ℕ) := by
+        apply Finset.sum_le_sum; intro j _
+        exact hc j
+      _ = ∑ j ∈ Finset.range g, t ^ j := by
+        simp [Finset.sum_fin_eq_sum_range]
+      _ ≤ 1 / (1 - t) := geometric_l1 t g ht0 ht1
+  have hsum : (∑ j : Fin g, ‖c j‖) * C ≤ C / (1 - t) := by
+    have hpos : 0 ≤ 1 - t := by linarith
+    have := mul_le_mul_of_nonneg_right hl1 hC
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
+  calc
+    ‖∑ j : Fin g, c j * v j‖ ≤ (∑ j : Fin g, ‖c j‖) * C := h0
+    _ ≤ C / (1 - t) := hsum
+    _ ≤ B * R := hscale
+    _ ≤ C₀ * lam * R := by gcongr
 
 end ModulatedModel
 
