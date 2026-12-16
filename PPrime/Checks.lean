@@ -33,6 +33,7 @@ import PPrime.InstanceBridge
 import PPrime.ChebWindow
 import PPrime.SignedGram
 import PPrime.MinorantBridge
+import PPrime.SpectralPrice
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -244,3 +245,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SignedGram.sqNorm_neg
 #print axioms PPrime.SignedGram.orbitCross_phase_sensitive
 #print axioms PPrime.SignedGram.participation_gap
+
+-- 两步谱定价（N=p 最小模型：给耦合定价而非拆耦合）
+#print axioms PPrime.SpectralPrice.one_step_price_sq
+#print axioms PPrime.SpectralPrice.two_step_price_sq
+#print axioms PPrime.SpectralPrice.unit_price_of_gauss
+#print axioms PPrime.SpectralPrice.coupling_survives_spectral_price
