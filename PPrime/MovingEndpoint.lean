@@ -98,9 +98,10 @@ theorem uniform_endpoint_control (a : G → ℝ) (F : G → G → ℝ) (B : ℝ)
       (Fintype.card G : ℝ) * B := by
   classical
   rw [sum_partial_eq_total_sub_tail]
-  have h1 : |(DCFloor.mass a) ^ 2 -
-        ((DCFloor.mass a) ^ 2 - ∑ c : G, tailConv a F c)|
-      = |∑ c : G, tailConv a F c| := by ring_nf
+  have h1 : |(DCFloor.mass a) ^ 2 - (∑ c : G, tailConv a F c) -
+        (DCFloor.mass a) ^ 2| = |∑ c : G, tailConv a F c| := by
+    rw [show (DCFloor.mass a) ^ 2 - (∑ c : G, tailConv a F c) -
+        (DCFloor.mass a) ^ 2 = -(∑ c : G, tailConv a F c) by ring, abs_neg]
   rw [h1]
   calc
     |∑ c : G, tailConv a F c| ≤ ∑ c : G, |tailConv a F c| := by
@@ -145,15 +146,18 @@ theorem endpoint_only_not_enough (hg : 1 < Fintype.card G) :
       intro c
       unfold tailConv
       by_cases hc : c = (1 : G) <;> simp [a, F, hc]
-    have hpos : 0 < ∑ c : G, tailConv a F c := by
-      apply Finset.sum_pos
-      · intro c _
-        rw [htail c]
-        split <;> positivity
-      · refine ⟨c0, by simp, ?_⟩
-        rw [htail c0, if_neg hc0]
-        exact hcardpos
+    have hnonneg : ∀ c : G, 0 ≤ tailConv a F c := by
+      intro c
+      rw [htail c]
+      split <;> positivity
+    have hle : tailConv a F c0 ≤ ∑ c : G, tailConv a F c := by
+      have hadd := Finset.sum_erase_add (s := (Finset.univ : Finset G)) (a := c0)
+        (f := fun c => tailConv a F c) (by simp)
+      rw [← hadd]
+      exact le_add_of_nonneg_left (Finset.sum_nonneg (fun c _ => hnonneg c))
+    rw [htail c0, if_neg hc0] at hle
     intro hzero
+    rw [hzero] at hle
     linarith
 
 end
