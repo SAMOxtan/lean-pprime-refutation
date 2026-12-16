@@ -55,8 +55,6 @@ theorem mellin_fubini {I J : Type*} [Fintype I] [Fintype J]
   rw [Finset.sum_comm]
   apply Finset.sum_congr rfl; intro j _
   rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl; intro i _
-  ring
 
 /-! ### 二、(AO5)/(AO7) 高斯式范数平方 = 零点对相对相位求和 -/
 
@@ -107,7 +105,7 @@ theorem Q_pair_expansion {K R : Type*} [Fintype K] [Fintype R]
 theorem dc_term_from_pole {ι : Type*} [Fintype ι] (A1 g : ℝ)
     (hg : (Fintype.card ι : ℝ) = g) (hg0 : g ≠ 0) :
     (∑ _c : ι, A1 ^ 2 / g) = A1 ^ 2 := by
-  rw [Finset.sum_const, nsmul_eq_mul, hg]
+  rw [Finset.sum_const, nsmul_eq_mul, Finset.card_univ, hg]
   field_simp [hg0]
 
 /-! ### 四、(AO6)/(AO8) 特征约束的正交 δ 消元核 -/
@@ -140,12 +138,12 @@ theorem theta_is_phase_of_pair (z : ℂ) (hw : z * star z ≠ 0) :
     (z ^ 2 / (z * star z)) * (z * star z) = z ^ 2 ∧
     z ^ 2 / (z * star z) = z / star z := by
   constructor
-  · field_simp [hw]
+  · field_simp [hw] <;> ring
   · have hz : z ≠ 0 := by
       intro h
       rw [h, zero_mul] at hw
       exact hw rfl
-    field_simp [hw, hz]
+    field_simp [hw, hz] <;> ring
 
 end ExplicitFormula
 
