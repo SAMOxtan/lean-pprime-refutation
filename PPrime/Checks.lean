@@ -42,6 +42,7 @@ import PPrime.CorrelationFourth
 import PPrime.WeilPointGate
 import PPrime.InverseSpectrum
 import PPrime.ResolventSplit
+import PPrime.ModulatedModel
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -331,3 +332,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ResolventSplit.sign_preserved_by_positive_multiplier
 #print axioms PPrime.ResolventSplit.positive_multiplier_preserves_phase
 #print axioms PPrime.ResolventSplit.theta_hat_phase_carrier
+
+-- 欧拉高斯调制模型：有限几何积/单位根/(AL3)代数核/ℓ¹可和/Weil叠加/B常数/(W)/r̂实
+#print axioms PPrime.ModulatedModel.geom_sum_mul
+#print axioms PPrime.ModulatedModel.unit_root_geom
+#print axioms PPrime.ModulatedModel.geometric_l1
+#print axioms PPrime.ModulatedModel.phase_ratio_eq
+#print axioms PPrime.ModulatedModel.orbit_weil_bound
+#print axioms PPrime.ModulatedModel.B_is_constant
+#print axioms PPrime.ModulatedModel.W_holds_for_modulated
+#print axioms PPrime.ModulatedModel.rhat_is_real
