@@ -21,7 +21,7 @@ Q(c) = (1/g) Σ_χ w(χ) θ(χ) χ(c)                 (Q1)
 (P) ⇔ (b)  sup_a |Σ_χ θ(χ) χ(a)| ≤ K √(g ln g)   (平凡界 g，恰好缺 √(g/ln g))
 ```
 
-一般 `w=S+w′` 时用对偶 Fourier 展开得 (Q3)，Cauchy–Schwarz 处理 `Σ_d|ŵ′(d)|`
+一般 `w=S+w′` 时用对偶 Fourier 展开得 (Q3)，Cauchy–Schwarz 处理 `Σ_d|wD′(d)|`
 **丢 √g**，要求 `Σ_χ w′² ≤ εS²`（谱近精确平坦），比 A1 的必要条件强 ln g 倍。
 
 ## 本文件真证的内容（ℝ 化，聚焦代数核）
@@ -61,7 +61,7 @@ theorem decomp_sq_sum (w : ι → ℝ) (S : ℝ)
     _ = (∑ i, (w i) ^ 2) - 2 * S * (∑ i, w i) + (Fintype.card ι : ℝ) * S ^ 2 := by
       simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
         Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      ring
+      ring_nf
     _ = (∑ i, (w i) ^ 2) - (Fintype.card ι : ℝ) * S ^ 2 := by
       rw [hS]
       ring
@@ -88,7 +88,9 @@ theorem a1_implies_spectrum (w : ι → ℝ) (Q : κ → ℝ) (gr R : ℝ)
     (∑ i, (w i) ^ 2) ≤ gr * (Fintype.card κ : ℝ) * R ^ 2 := by
   have hsq : ∀ c, (Q c) ^ 2 ≤ R ^ 2 := by
     intro c
-    have := hsup c
+    have h1 : 0 ≤ R - |Q c| := sub_nonneg.mpr (hsup c)
+    have h2 : 0 ≤ R + |Q c| := by nlinarith [abs_nonneg (Q c)]
+    have hprod : 0 ≤ (R - |Q c|) * (R + |Q c|) := mul_nonneg h1 h2
     nlinarith [sq_abs (Q c)]
   have hsum : (∑ c, (Q c) ^ 2) ≤ (Fintype.card κ : ℝ) * R ^ 2 := by
     calc
@@ -98,7 +100,6 @@ theorem a1_implies_spectrum (w : ι → ℝ) (Q : κ → ℝ) (gr R : ℝ)
   calc
     (∑ i, (w i) ^ 2) = gr * ((1 / gr) * ∑ i, (w i) ^ 2) := by
       field_simp [hgr.ne']
-      ring
     _ ≤ gr * ((Fintype.card κ : ℝ) * R ^ 2) :=
       mul_le_mul_of_nonneg_left hsum (le_of_lt hgr)
     _ = gr * (Fintype.card κ : ℝ) * R ^ 2 := by ring
@@ -109,19 +110,19 @@ theorem a1_implies_spectrum (w : ι → ℝ) (Q : κ → ℝ) (gr R : ℝ)
 
 前件逐字：`hexpand` 是对偶 Fourier 逆变换展开式（ℝ 化）、
 `T` 是 (b) 的**平移一致版**上界 `|Σ_i t_i K(i,d)K(i,c)|≤T`（即 `θ̂` 在所有平移上无离群点）、
-`L` 是 `Σ_d|ŵ(d)|` 的上界（由对偶 Parseval + C–S 供给：`L = gr√Σ_χ w′²`）。
+`L` 是 `Σ_d|wD(d)|` 的上界（由对偶 Parseval + C–S 供给：`L = gr√Σ_χ w′²`）。
 
 结论 `|Q(c)| ≤ (S/gr + L/gr²)·T`，∀c —— **所有 √g 损失都集中在 L 里**。 -/
 theorem flat_spectrum_reduce
-    (w : ι → ℝ) (ŵ : κ → ℝ) (t : ι → ℝ) (K : ι → κ → ℝ) (Q : κ → ℝ)
+    (w : ι → ℝ) (wD : κ → ℝ) (t : ι → ℝ) (K : ι → κ → ℝ) (Q : κ → ℝ)
     (gr S T L : ℝ)
     (hgr : 0 < gr) (hS : 0 ≤ S) (hT : 0 ≤ T) (hL : 0 ≤ L)
     (hexpand : ∀ c, Q c =
         (S / gr) * (∑ i, t i * K i c)
-          + (1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c))
+          + (1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c))
     (hphase : ∀ d c, |∑ i, t i * K i d * K i c| ≤ T)
     (hmain : ∀ c, |∑ i, t i * K i c| ≤ T)
-    (hLbound : (∑ d, |ŵ d|) ≤ L) :
+    (hLbound : (∑ d, |wD d|) ≤ L) :
     ∀ c, |Q c| ≤ (S / gr + L / gr ^ 2) * T := by
   intro c
   rw [hexpand c]
@@ -131,36 +132,36 @@ theorem flat_spectrum_reduce
       |(S / gr) * (∑ i, t i * K i c)| = (S / gr) * |∑ i, t i * K i c| := by
         rw [abs_mul, abs_of_nonneg hs]
       _ ≤ (S / gr) * T := mul_le_mul_of_nonneg_left (hmain c) hs
-  have hterm : ∀ d, |ŵ d * (∑ i, t i * K i d * K i c)| ≤ |ŵ d| * T := by
+  have hterm : ∀ d, |wD d * (∑ i, t i * K i d * K i c)| ≤ |wD d| * T := by
     intro d
     calc
-      |ŵ d * (∑ i, t i * K i d * K i c)| = |ŵ d| * |∑ i, t i * K i d * K i c| := by
+      |wD d * (∑ i, t i * K i d * K i c)| = |wD d| * |∑ i, t i * K i d * K i c| := by
         rw [abs_mul]
-      _ ≤ |ŵ d| * T := mul_le_mul_of_nonneg_left (hphase d c) (abs_nonneg _)
-  have hsum : (∑ d, |ŵ d * (∑ i, t i * K i d * K i c)|) ≤ L * T := by
+      _ ≤ |wD d| * T := mul_le_mul_of_nonneg_left (hphase d c) (abs_nonneg _)
+  have hsum : (∑ d, |wD d * (∑ i, t i * K i d * K i c)|) ≤ L * T := by
     calc
-      (∑ d, |ŵ d * (∑ i, t i * K i d * K i c)|) ≤ ∑ d, |ŵ d| * T :=
+      (∑ d, |wD d * (∑ i, t i * K i d * K i c)|) ≤ ∑ d, |wD d| * T :=
         Finset.sum_le_sum (fun d _ => hterm d)
-      _ = (∑ d, |ŵ d|) * T := by rw [Finset.sum_mul]
+      _ = (∑ d, |wD d|) * T := by rw [Finset.sum_mul]
       _ ≤ L * T := mul_le_mul_of_nonneg_right hLbound hT
-  have h2 : |(1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c)| ≤ (L / gr ^ 2) * T := by
+  have h2 : |(1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c)| ≤ (L / gr ^ 2) * T := by
     have hg2 : 0 ≤ 1 / gr ^ 2 := by positivity
     calc
-      |(1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c)|
-          ≤ |(1 / gr ^ 2)| * |∑ d, ŵ d * (∑ i, t i * K i d * K i c)| := by
+      |(1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c)|
+          ≤ |(1 / gr ^ 2)| * |∑ d, wD d * (∑ i, t i * K i d * K i c)| := by
             rw [abs_mul]
-      _ ≤ (1 / gr ^ 2) * (∑ d, |ŵ d * (∑ i, t i * K i d * K i c)|) := by
+      _ ≤ (1 / gr ^ 2) * (∑ d, |wD d * (∑ i, t i * K i d * K i c)|) := by
             rw [abs_of_nonneg hg2]
             exact mul_le_mul_of_nonneg_left
               (Finset.abs_sum_le_sum_abs (s := Finset.univ)
-                (f := fun d => ŵ d * (∑ i, t i * K i d * K i c))) hg2
+                (f := fun d => wD d * (∑ i, t i * K i d * K i c))) hg2
       _ ≤ (1 / gr ^ 2) * (L * T) := mul_le_mul_of_nonneg_left hsum hg2
       _ = (L / gr ^ 2) * T := by field_simp [hgr.ne']; ring
   calc
     |(S / gr) * (∑ i, t i * K i c) +
-        (1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c)|
+        (1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c)|
         ≤ |(S / gr) * (∑ i, t i * K i c)| +
-            |(1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c)| := abs_add _ _
+            |(1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c)| := abs_add _ _
     _ ≤ (S / gr) * T + (L / gr ^ 2) * T := add_le_add h1 h2
     _ = (S / gr + L / gr ^ 2) * T := by ring
 
@@ -170,7 +171,7 @@ theorem flat_spectrum_reduce
     `L² ≤ gr²·ε·S²`（谱涨落受控），则 `|Q(c)|² ≤ 2K²(1+ε)S²λ/gr·2`：
     即预算 `S√(λ/gr)` 乘常数 —— **归约闭合**。 -/
 theorem reduce_to_budget
-    (w : ι → ℝ) (ŵ : κ → ℝ) (t : ι → ℝ) (K : ι → κ → ℝ) (Q : κ → ℝ)
+    (w : ι → ℝ) (wD : κ → ℝ) (t : ι → ℝ) (K : ι → κ → ℝ) (Q : κ → ℝ)
     (gr S T L Kc lam eps : ℝ)
     (hgr : 0 < gr) (hS : 0 ≤ S) (hT : 0 ≤ T) (hL : 0 ≤ L)
     (hKc : 0 ≤ Kc) (hlam : 0 ≤ lam) (heps : 0 ≤ eps)
@@ -178,13 +179,13 @@ theorem reduce_to_budget
     (hLb : L ^ 2 ≤ gr ^ 2 * eps * S ^ 2)
     (hexpand : ∀ c, Q c =
         (S / gr) * (∑ i, t i * K i c)
-          + (1 / gr ^ 2) * ∑ d, ŵ d * (∑ i, t i * K i d * K i c))
+          + (1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c))
     (hphase : ∀ d c, |∑ i, t i * K i d * K i c| ≤ T)
     (hmain : ∀ c, |∑ i, t i * K i c| ≤ T)
-    (hLbound : (∑ d, |ŵ d|) ≤ L) :
+    (hLbound : (∑ d, |wD d|) ≤ L) :
     ∀ c, (Q c) ^ 2 ≤ 4 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by
   intro c
-  have hred := flat_spectrum_reduce w ŵ t K Q gr S T L hgr hS hT hL
+  have hred := flat_spectrum_reduce w wD t K Q gr S T L hgr hS hT hL
     hexpand hphase hmain hLbound c
   have hpos : 0 ≤ (S / gr + L / gr ^ 2) * T := by positivity
   have hsq : (Q c) ^ 2 ≤ ((S / gr + L / gr ^ 2) * T) ^ 2 := by
@@ -220,7 +221,9 @@ theorem global_twist_sq
     ∀ c, (1 / gr) * ∑ i, w i * (u * t i) * K i c = u * Q c := by
   intro c
   rw [hQ c]
-  rw [← Finset.mul_sum]
+  rw [Finset.mul_sum, Finset.mul_sum]
+  apply Finset.sum_congr rfl
+  intro i _
   ring
 
 end PhaseSum
