@@ -12,6 +12,8 @@ import Mathlib
 本版据实改为 `mulC_comm`，并在报告中撤回「非对易结构」的措辞。
 -/
 
+namespace PPrime
+
 namespace StructureLift
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
@@ -118,3 +120,5 @@ theorem presentation_bound_transport
 
 end
 end StructureLift
+
+end PPrime
