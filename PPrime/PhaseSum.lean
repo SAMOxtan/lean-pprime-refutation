@@ -213,8 +213,7 @@ theorem global_twist_sq
     ∀ c, (1 / gr) * ∑ i, w i * (u * t i) * K i c = u * Q c := by
   intro c
   rw [hQ c]
-  rw [Finset.mul_sum]
-  conv_rhs => rw [Finset.mul_sum]
+  simp_rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   ring
