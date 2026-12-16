@@ -1,8 +1,8 @@
 /-
   Compensator.lean
-  A 组交付：补偿式 C(c;θ) 的 Lean 证明项草稿（不 push、不改仓库，由主 agent 统一集成 CI）
+  A 组交付：补偿式 C(c;θ) 的 Lean 证明项草稿（由主 agent 统一集成 CI）
 
-  零 sorry 定理清单：
+  零占位证明定理清单：
     (C1) trivialBound / deltaOf / gapOf / gap_formula      —— 缺口 ρ = S/δ 的代数式与闭式
     (C2) gap_homogeneous_*                                 —— 齐次缩放不改变缺口（分子分母同阶）
     (C3) rho_comp / rho_comp_cancel / rho_comp_eq_base     —— 补偿式缺口 ρ(θ)=|B-C|/δ 的代数式与退化条件
@@ -23,6 +23,8 @@ import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.Basic
 
 open Finset
+
+namespace PPrime
 
 namespace Compensator
 
@@ -195,3 +197,5 @@ theorem parseval_l2_id (Q : α → ℂ) (σ : α ≃ α) :
 -/
 
 end Compensator
+
+end PPrime

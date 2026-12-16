@@ -7,8 +7,8 @@
     * 读出取 ℝ（避免 ℂ 的 API 差异）；插值参数 θ 用 ℝ。
     * 只形式化「纯代数/序」层：缺口齐次性、插值凸性下界、ρ(θ) 代数式、
       参数吸收=恒等重标号、矩阶一致性与 A1 同真同假。
-    * 零 sorry。文末 §API 备注列出 CI 集成时需核对的 mathlib 名与备用改写。
-  不 push、不改仓库。
+    * 零占位证明。文末 §API 备注列出 CI 集成时需核对的 mathlib 名与备用改写。
+
 -/
 
 import Mathlib.Data.Real.Basic
@@ -17,6 +17,8 @@ import Mathlib.Data.Fintype.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset
 import Mathlib.Tactic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+namespace PPrime.Interpolation
 
 noncomputable section
 
@@ -302,3 +304,4 @@ theorem geoMean_ge_min (a b : ℝ) (θ : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b)
 -/
 
 end
+end PPrime.Interpolation

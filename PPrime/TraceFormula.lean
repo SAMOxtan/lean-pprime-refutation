@@ -1,8 +1,8 @@
 /-
   TraceFormula.lean
-  D 组交付：PGL2 共轭类 + 迹公式方向的 Lean 证明项草稿（不 push、不改仓库）
+  D 组交付：PGL2 共轭类 + 迹公式方向的 Lean 证明项草稿
 
-  零 sorry 定理清单：
+  零占位证明定理清单：
     (T1) phaseBlind_classAverage / classAverage_of_classFunction / modulusBlind
          —— 共轭类平均型、模长型读出是相位盲
     (T2) trace_conj_invariant / trace_family_const / traceMinusOne_implies_classFunction_const
@@ -24,6 +24,8 @@ import Mathlib.Algebra.BigOperators.Group.Finset
 import Mathlib.Data.Real.Basic
 
 open Finset
+
+namespace PPrime
 
 namespace PGL2Trace
 
@@ -222,3 +224,5 @@ theorem classAverage_le_of_classFunction (R : G → ℝ) (hR : IsClassFunction R
 -/
 
 end PGL2Trace
+
+end PPrime

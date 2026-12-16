@@ -5,7 +5,7 @@
   Scope:
   * No ZMod, matrix, eigenvalue, character API.
   * Only abstract finite type, Finset.univ, Real/Complex.
-  * No `sorry`. No repository modification.
+  * Zero placeholder proofs. No repository modification.
 
   API-name uncertainty is marked in the §API section. The development uses only
   very stable names, and avoids nonlinear spectral calculus. The theorems are
@@ -16,6 +16,8 @@
 
 import Mathlib
 open Finset Complex
+
+namespace PPrime
 
 namespace StructureLift
 
@@ -222,3 +224,5 @@ theorem presentation_bound_transport
 
 end
 end StructureLift
+
+end PPrime
