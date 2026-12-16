@@ -23,7 +23,7 @@ Parseval + Riemann–von Mangoldt **不是**「强制零点相位和自带 √ln
 10 条零占位真证：`sum_product_split`、`diag_is_modulus_layer`、
 `pair_delta_internal`、`group_cancel_right`、`T4_offdiag_small_bound`、
 `structural_IP_lower`、`sq_sum_le_card_mul_sum_sq`、`zeros_sup_le_moment`、
-`offdiag_mean_zero_implies_diag_equality`、
+`diag_of_off_zero`、
 `moment_to_target_chain`（**真消费** `PPrime.MomentOrder.moment_closes_target`，形成闭环）。
 
 **如实登记未落 Lean**：Riemann–von Mangoldt Stieltjes 形式、Montgomery 对关联
@@ -233,7 +233,7 @@ theorem moment_to_target_chain {κ : Type*} [Fintype κ]
     则 `Σ_χ z_χ = Σ_χ diag_χ`，即 χ 平均上**对角项完全承载质量**。
     把 (AO5) 从「强制相消」订正为「认证对角主导 / 交叉项 χ 平均消失」的
     精确恒等式形态（与 Montgomery diagonal term 恒等式级对接）。 -/
-theorem offdiag_mean_zero_implies_diag_equality {K : Type*} [Fintype K]
+theorem diag_of_off_zero {K : Type*} [Fintype K]
     (z d o : K → ℝ) (hsplit : ∀ χ : K, z χ = d χ + o χ)
     (ho : ∑ χ : K, o χ = 0) :
     (∑ χ : K, z χ) = ∑ χ : K, d χ := by

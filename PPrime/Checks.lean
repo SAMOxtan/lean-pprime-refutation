@@ -364,4 +364,4 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ZeroResonance.sq_sum_le_card_mul_sum_sq
 #print axioms PPrime.ZeroResonance.zeros_sup_le_moment
 #print axioms PPrime.ZeroResonance.moment_to_target_chain
-#print axioms PPrime.ZeroResonance.offdiag_mean_zero_implies_diag_equality
+#print axioms PPrime.ZeroResonance.diag_of_off_zero
