@@ -15,6 +15,10 @@ import PPrime.AddCharDecomp
 import PPrime.CouplingBarrier
 import PPrime.SparkGate
 import PPrime.FiberGate
+import PPrime.Compensator
+import PPrime.Interpolation
+import PPrime.StructureLift
+import PPrime.TraceFormula
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -123,13 +127,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.quad_roots_le_two
 
 -- 本轮：参数/式子构造的四组机器化判据（不证明也不证否 (P)）
-#print axioms PPrime.Compensator.gap_formula
-#print axioms PPrime.Compensator.gap_homogeneous_scale
-#print axioms PPrime.Compensator.unitary_compensator_no_gain
-#print axioms PPrime.Interpolation.rho_theta_indep
-#print axioms PPrime.Interpolation.absorb_gap_invariant
-#print axioms PPrime.Interpolation.theta_star_lt_one_is_relaxation
-#print axioms PPrime.StructureLift.phaseBlind_cannot_resolve_NF1
-#print axioms PPrime.StructureLift.gap_homogeneous_scale
-#print axioms PPrime.PGL2Trace.oneStepDeath_classAverage
-#print axioms PPrime.PGL2Trace.a1_iff_localized_when_classFunction
+#print axioms Compensator.gap_formula
+#print axioms Compensator.gap_homogeneous_scale
+#print axioms Compensator.unitary_compensator_no_gain
+#print axioms rho_theta_indep
+#print axioms absorb_gap_invariant
+#print axioms theta_star_lt_one_is_relaxation
+#print axioms StructureLift.phaseBlind_cannot_resolve_NF1
+#print axioms StructureLift.gap_homogeneous_scale
+#print axioms PGL2Trace.oneStepDeath_classAverage
+#print axioms PGL2Trace.a1_iff_localized_when_classFunction
