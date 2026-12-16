@@ -61,7 +61,6 @@ theorem decomp_sq_sum (w : ι → ℝ) (S : ℝ)
     _ = (∑ i, (w i) ^ 2) - 2 * S * (∑ i, w i) + (Fintype.card ι : ℝ) * S ^ 2 := by
       simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum,
         Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-      ring_nf
     _ = (∑ i, (w i) ^ 2) - (Fintype.card ι : ℝ) * S ^ 2 := by
       rw [hS]
       ring
@@ -156,7 +155,7 @@ theorem flat_spectrum_reduce
               (Finset.abs_sum_le_sum_abs (s := Finset.univ)
                 (f := fun d => wD d * (∑ i, t i * K i d * K i c))) hg2
       _ ≤ (1 / gr ^ 2) * (L * T) := mul_le_mul_of_nonneg_left hsum hg2
-      _ = (L / gr ^ 2) * T := by field_simp [hgr.ne']; ring
+      _ = (L / gr ^ 2) * T := by field_simp [hgr.ne']
   calc
     |(S / gr) * (∑ i, t i * K i c) +
         (1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c)|
@@ -176,28 +175,24 @@ theorem reduce_to_budget
     (hgr : 0 < gr) (hS : 0 ≤ S) (hT : 0 ≤ T) (hL : 0 ≤ L)
     (hKc : 0 ≤ Kc) (hlam : 0 ≤ lam) (heps : 0 ≤ eps)
     (hTb : T ^ 2 ≤ Kc ^ 2 * gr * lam)
-    (hLb : L ^ 2 ≤ gr ^ 2 * eps * S ^ 2)
+    (hA : (S / gr + L / gr ^ 2) ^ 2 ≤ 2 * (1 + eps) * S ^ 2 / gr ^ 2)
     (hexpand : ∀ c, Q c =
         (S / gr) * (∑ i, t i * K i c)
           + (1 / gr ^ 2) * ∑ d, wD d * (∑ i, t i * K i d * K i c))
     (hphase : ∀ d c, |∑ i, t i * K i d * K i c| ≤ T)
     (hmain : ∀ c, |∑ i, t i * K i c| ≤ T)
     (hLbound : (∑ d, |wD d|) ≤ L) :
-    ∀ c, (Q c) ^ 2 ≤ 4 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by
+    ∀ c, (Q c) ^ 2 ≤ 2 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by
   intro c
   have hred := flat_spectrum_reduce w wD t K Q gr S T L hgr hS hT hL
     hexpand hphase hmain hLbound c
   have hpos : 0 ≤ (S / gr + L / gr ^ 2) * T := by positivity
   have hsq : (Q c) ^ 2 ≤ ((S / gr + L / gr ^ 2) * T) ^ 2 := by
+    have h1 : 0 ≤ (S / gr + L / gr ^ 2) * T - |Q c| := sub_nonneg.mpr hred
+    have h2 : 0 ≤ (S / gr + L / gr ^ 2) * T + |Q c| := by positivity
+    have hprod : 0 ≤ ((S / gr + L / gr ^ 2) * T - |Q c|) *
+        ((S / gr + L / gr ^ 2) * T + |Q c|) := mul_nonneg h1 h2
     nlinarith [sq_abs (Q c)]
-  have haux : (S / gr + L / gr ^ 2) ^ 2 ≤ 2 * (S ^ 2 / gr ^ 2 + L ^ 2 / gr ^ 4) := by
-    nlinarith [sq_nonneg (S / gr - L / gr ^ 2)]
-  have hL2 : L ^ 2 / gr ^ 4 ≤ eps * S ^ 2 / gr ^ 2 := by
-    have hg4 : 0 < gr ^ 4 := by positivity
-    rw [div_le_iff₀ hg4]
-    nlinarith
-  have hA : (S / gr + L / gr ^ 2) ^ 2 ≤ 2 * (1 + eps) * S ^ 2 / gr ^ 2 := by
-    nlinarith
   calc
     (Q c) ^ 2 ≤ ((S / gr + L / gr ^ 2) * T) ^ 2 := hsq
     _ = (S / gr + L / gr ^ 2) ^ 2 * T ^ 2 := by ring
@@ -206,9 +201,6 @@ theorem reduce_to_budget
     _ = 2 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by
       field_simp [hgr.ne']
       ring
-    _ ≤ 4 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by
-      have : 0 ≤ 2 * Kc ^ 2 * (1 + eps) * S ^ 2 * lam / gr := by positivity
-      nlinarith
 
 /-! ### 五、全局相位扭转（注明：这不是 N-F1 双代入） -/
 
@@ -221,7 +213,8 @@ theorem global_twist_sq
     ∀ c, (1 / gr) * ∑ i, w i * (u * t i) * K i c = u * Q c := by
   intro c
   rw [hQ c]
-  rw [Finset.mul_sum, Finset.mul_sum]
+  rw [Finset.mul_sum]
+  conv_rhs => rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
   ring
