@@ -62,7 +62,6 @@ theorem gap_homogeneous_scale (c0 plog lam : ℝ)
   unfold gapRatio
   have h2 : lam ^ 2 ≠ 0 := pow_ne_zero 2 hlam
   field_simp [hc0, hplog, h2]
-  ring
 
 /-- 相位盲读出：只吃逐点模长。抽象 |â|、能量、支撑、类平均、赋值型读出。 -/
 def PhaseBlind (R : (α → ℂ) → ℝ) : Prop :=

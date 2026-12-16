@@ -42,7 +42,7 @@ def PhaseBlind (R : Signal α → ℝ) : Prop :=
 def NF1Pair (x y : Signal α) : Prop :=
   (∀ a, ‖x a‖ = ‖y a‖) ∧ ∃ a, x a ≠ y a
 
-theorem mass_readout_phaseBlind : PhaseBlind mass := by
+theorem mass_readout_phaseBlind : PhaseBlind (mass (α := α)) := by
   intro x y h
   unfold mass
   apply Finset.sum_congr rfl
@@ -71,7 +71,6 @@ theorem gap_homogeneous_scale (c0 plog lam : ℝ)
   unfold gapRatio
   have h2 : lam ^ 2 ≠ 0 := pow_ne_zero 2 hlam
   field_simp [hc0, hplog, h2]
-  ring
 
 /-- 参数吸收不变（与 Interpolation 版本互相独立）。 -/
 theorem absorb_gap_invariant (c0 plog t : ℝ)
