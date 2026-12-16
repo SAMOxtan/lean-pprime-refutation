@@ -183,9 +183,20 @@ theorem sq_sum_le_card_mul_sum_sq {ι : Type*} [Fintype ι] (f : ι → ℝ) :
         rw [Finset.sum_insert ha, Finset.sum_insert ha,
           Finset.card_insert_of_notMem ha]
         have hn : 0 ≤ (s.card : ℝ) := by positivity
-        have hT : 0 ≤ ∑ i ∈ s, (f i) ^ 2 := by positivity
         have hsq : 0 ≤ ((s.card : ℝ) * f a - ∑ i ∈ s, f i) ^ 2 := sq_nonneg _
-        nlinarith
+        by_cases hn0 : (s.card : ℝ) = 0
+        · have hs_empty : s = ∅ := by
+            exact Finset.card_eq_zero.mp (by exact_mod_cast hn0)
+          subst s
+          simp
+        · have hnpos : 0 < (s.card : ℝ) := lt_of_le_of_ne hn (Ne.symm hn0)
+          have hmul : (s.card : ℝ) * (2 * f a * (∑ i ∈ s, f i))
+              ≤ (s.card : ℝ) * ((s.card : ℝ) * (f a) ^ 2 + ∑ i ∈ s, (f i) ^ 2) := by
+            nlinarith
+          have h2faS : 2 * f a * (∑ i ∈ s, f i)
+              ≤ (s.card : ℝ) * (f a) ^ 2 + ∑ i ∈ s, (f i) ^ 2 :=
+            (mul_le_mul_left hnpos).mp hmul
+          nlinarith
   simpa using haux (Finset.univ)
 
 /-! ### 五、(AR8) sup 端与矩阶链 -/
