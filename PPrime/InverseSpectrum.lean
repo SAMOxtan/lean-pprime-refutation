@@ -67,7 +67,7 @@ theorem invSpec_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
     (∑ d : ι, ((1 / g) * ∑ η : κ, (w η)⁻¹ * K η d) * K ξ d)
         = ∑ d : ι, ∑ η : κ, (1 / g) * ((w η)⁻¹ * (K η d * K ξ d)) := by
       apply Finset.sum_congr rfl; intro d _
-      rw [Finset.mul_sum]
+      rw [Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl; intro η _
       ring
     _ = ∑ η : κ, (1 / g) * (w η)⁻¹ * (∑ d : ι, K η d * K ξ d) := by
@@ -78,7 +78,7 @@ theorem invSpec_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
       ring
     _ = (w ξ)⁻¹ := by
       simp_rw [horthK]
-      simp [div_eq_mul_inv, hg]
+      field_simp [hg]
 
 /-- `Σ_d b(d)·K(ξ,d) = w(ξ)`：即 b̂=w，(AF1) 的配对形态。 -/
 theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
@@ -91,7 +91,7 @@ theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
     (∑ d : ι, ((1 / g) * ∑ η : κ, w η * K η d) * K ξ d)
         = ∑ d : ι, ∑ η : κ, (1 / g) * (w η * (K η d * K ξ d)) := by
       apply Finset.sum_congr rfl; intro d _
-      rw [Finset.mul_sum]
+      rw [Finset.mul_sum, Finset.sum_mul]
       apply Finset.sum_congr rfl; intro η _
       ring
     _ = ∑ η : κ, (1 / g) * w η * (∑ d : ι, K η d * K ξ d) := by
@@ -102,7 +102,7 @@ theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
       ring
     _ = w ξ := by
       simp_rw [horthK]
-      simp [div_eq_mul_inv, hg]
+      field_simp [hg]
 
 /-! ### 二、(AF4) 精确恒等式：θ̂ = g·(Q ⋆ h) -/
 
@@ -124,13 +124,11 @@ theorem theta_hat_eq_conv (w : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → �
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro c _
         field_simp [hg]
-        ring
       _ = ∑ c : ι, ∑ ξ : κ, Q c * ((w ξ)⁻¹ * (K ξ c * K ξ a)) := by
         apply Finset.sum_congr rfl; intro c _
         rw [Finset.mul_sum]
         apply Finset.sum_congr rfl; intro ξ _
         rw [hadd ξ c a]
-        ring
       _ = ∑ ξ : κ, ∑ c : ι, Q c * ((w ξ)⁻¹ * (K ξ c * K ξ a)) := by
         rw [Finset.sum_comm]
   calc
@@ -191,14 +189,13 @@ theorem flat_theta_is_Q (w : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → ℝ
         simp [add_eq_zero_iff_eq_neg]
       rw [hsum]
       field_simp [hS]
-      ring
 
 /-! ### 四、能量法平凡界（AF6） -/
 
 /-- **(AF6)**：`(card κ)² ≤ (Σw²)(Σw⁻²)`，有限和 Cauchy–Schwarz，
     取 `f=w`、`g=w⁻¹`、`fg=1`。等号 iff w 常数（报告层结论，未落 Lean）。 -/
 theorem cs_energy_trivial (w : κ → ℝ) (hw : ∀ ξ : κ, 0 < w ξ) :
-    (Fintype.card κ : ℝ) ^ 2 ≤ (∑ ξ : κ, (w ξ) ^ 2) * (∑ ξ : κ, (w ξ)⁻²) := by
+    (Fintype.card κ : ℝ) ^ 2 ≤ (∑ ξ : κ, (w ξ) ^ 2) * (∑ ξ : κ, ((w ξ)⁻¹) ^ 2) := by
   have h := Finset.sum_mul_sq_le_sq_mul_sq (s := (Finset.univ : Finset κ))
       (f := w) (g := fun ξ : κ => (w ξ)⁻¹)
   have h1 : ∀ ξ : κ, w ξ * (w ξ)⁻¹ = 1 := fun ξ => mul_inv_cancel₀ (hw ξ).ne'
