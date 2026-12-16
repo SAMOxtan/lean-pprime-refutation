@@ -28,6 +28,10 @@ import PPrime.BridgeGate
 import PPrime.CoreReduction
 import PPrime.CoreAttack
 import PPrime.WeakInput
+import PPrime.Connection
+import PPrime.InstanceBridge
+import PPrime.ChebWindow
+import PPrime.SignedGram
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -205,3 +209,37 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.WeakInput.hthr_of_relax
 #print axioms PPrime.WeakInput.hLower_of_WAP
 #print axioms PPrime.WeakInput.WAP_contradicts
+
+-- 连接接口实化：ΛΦ 按同余类汇总在 (ZMod N)ˣ 上写实（消 a_eq_lambdaPhi 假设）
+#print axioms PPrime.Connection.mem_windowFinset
+#print axioms PPrime.Connection.window_injective
+#print axioms PPrime.Connection.weightA_eq_sum_filter
+#print axioms PPrime.Connection.weightA_term_eq_alphaHat_term
+#print axioms PPrime.Connection.weight_index_card_le_one
+#print axioms PPrime.Connection.weightA_eq_single
+#print axioms PPrime.Connection.weightA_nonneg
+#print axioms PPrime.Connection.weightA_le
+
+-- 实例化闭环：Connection 定理级权真正接入 WAP_contradicts
+#print axioms PPrime.InstanceBridge.WAP_contradicts_weightA
+#print axioms PPrime.InstanceBridge.weightA_hE
+
+-- hCross 构造骨架：中心二项式路第一步 + 合成链
+#print axioms PPrime.ChebWindow.four_pow_log_lower
+#print axioms PPrime.ChebWindow.window_mass_lower_of_binom
+#print axioms PPrime.ChebWindow.mass_lower_of_window
+#print axioms PPrime.ChebWindow.hCross_of_dominance
+#print axioms PPrime.ChebWindow.hCross_of_chain
+#print axioms PPrime.ChebWindow.hCross_of_mass_lower
+
+-- 带符号 Gram 交叉项接口：极化恒等式 / 正性断行 / 相位敏感性 / 参与率缺口
+#print axioms PPrime.SignedGram.gram_identity
+#print axioms PPrime.SignedGram.pp_twistI
+#print axioms PPrime.SignedGram.pd_twistI
+#print axioms PPrime.SignedGram.positivity_modulus_bound
+#print axioms PPrime.SignedGram.crossTerm_phase_sensitive
+#print axioms PPrime.SignedGram.orbitCross_eq_pd
+#print axioms PPrime.SignedGram.orbitCross_neg
+#print axioms PPrime.SignedGram.sqNorm_neg
+#print axioms PPrime.SignedGram.orbitCross_phase_sensitive
+#print axioms PPrime.SignedGram.participation_gap
