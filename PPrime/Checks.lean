@@ -19,6 +19,8 @@ import PPrime.Compensator
 import PPrime.Interpolation
 import PPrime.StructureLift
 import PPrime.TraceFormula
+import PPrime.HeterogeneousReadout
+import PPrime.BilinearLock
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -137,3 +139,17 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.StructureLift.gap_homogeneous_scale
 #print axioms PPrime.PGL2Trace.oneStepDeath_classAverage
 #print axioms PPrime.PGL2Trace.a1_iff_localized_when_classFunction
+
+-- 本轮：G1 异次读出 + G2 双线性一侧封锁（不证明也不证否 (P)）
+#print axioms PPrime.HeterogeneousReadout.rho_closed_form
+#print axioms PPrime.HeterogeneousReadout.rho_homogeneous_degenerate
+#print axioms PPrime.HeterogeneousReadout.rho_homogeneous_value
+#print axioms PPrime.HeterogeneousReadout.rho_mul_factor
+#print axioms PPrime.HeterogeneousReadout.lambdaSelection_cyclic
+#print axioms PPrime.HeterogeneousReadout.no_uniform_lambda
+#print axioms PPrime.BilinearLock.sum_le_max_mul_sum_abs
+#print axioms PPrime.BilinearLock.sum_le_max_mul_sum_norm
+#print axioms PPrime.BilinearLock.esFinite_bound
+#print axioms PPrime.BilinearLock.oneside_lock
+#print axioms PPrime.BilinearLock.delta1_le_two_mul_max
+#print axioms PPrime.BilinearLock.two_sided_vs_budget
