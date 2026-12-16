@@ -1,4 +1,5 @@
 import Mathlib
+import PPrime.Permutation
 
 /-!
 # PPrime.BilinearSide —— W 侧 ℓ¹ 守恒与实值读出的取等律
@@ -44,9 +45,9 @@ theorem l1_conservation (a : G → ℝ) (c : G) :
     对应 J 组「ν(R)≤1 的读出族不能把界压到 < c₁·W」的可证特例。 -/
 theorem const_signed_readout_eq (a : G → ℝ) (ha : ∀ t, 0 ≤ a t) (lam : ℝ) (c : G) :
     |∑ t : G, lam * a (c * t⁻¹)| = |lam| * ∑ t : G, a t := by
-  rw [← Finset.mul_sum, abs_mul]
+  rw [← Finset.mul_sum, abs_mul, l1_conservation a c]
   have hsum : 0 ≤ ∑ t : G, a t := Finset.sum_nonneg (fun t _ => ha t)
-  rw [abs_of_nonneg hsum, l1_conservation a c]
+  rw [abs_of_nonneg hsum]
 
 end
 

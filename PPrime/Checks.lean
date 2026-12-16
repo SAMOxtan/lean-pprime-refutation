@@ -147,7 +147,6 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.HeterogeneousReadout.rho_homogeneous_value
 #print axioms PPrime.HeterogeneousReadout.rho_mul_factor
 #print axioms PPrime.HeterogeneousReadout.lambdaSelection_cyclic
-#print axioms PPrime.HeterogeneousReadout.no_uniform_lambda
 #print axioms PPrime.BilinearLock.sum_le_bound_mul_sum_abs
 #print axioms PPrime.BilinearSide.const_signed_readout_eq
 #print axioms PPrime.BilinearSide.const_signed_readout_eq

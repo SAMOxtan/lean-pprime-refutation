@@ -10,19 +10,19 @@ import Mathlib
 2. `rho_homogeneous_degenerate` / `rho_homogeneous_value`：A = B（同次）时 ρ 与 λ 无关；
 3. `rho_mul_factor`：两侧各带一个乘性因子时 ρ 按 p/q 缩放；
 4. `lambdaSelection_cyclic`：λ 选取函数读 w ⇒ 不独立于 w（循环的必要条件形态）；
-5. `no_uniform_lambda`：在显式 `CSReachable` 与 A、B 正性前提下，不存在与 w 无关的
-   一致压缺口 λ。
+5. `CSReachable` / `LambdaSel` / `IndependentOfW`：把「C–S 等号可达」与「λ 选取」
+   做成显式接口类型，使任何使用它们的结论都自动继承该未消的循环。
 
-**强度边界**：(5) 是**界型不可能**，不是「A1 不可能」。它的前提 `CSReachable`
-就是「C–S 等号可达」，该断言在 E §3.3 被指出证明有循环；本文件把循环点做成
-显式假设而非隐藏前提，故 (5) 的知识贡献是「把循环点定位」，不是「消掉循环」。
+**强度边界**：本文件**不含**「界型不可能」定理。`CSReachable` 是显式接口前提，
+其证明在 E §3.3 被指出有循环；G1 (iii) 的否定结论只能留在正文推导层。
 Φ 显式式 UNVERIFIED，Φ1/Φ2 是抽象泛函，不含 N ln N / √(ln g/g) 量级信息。
 不抬 σ、不用例外集、不截 N。
 
 修订说明（CI 实证后的自我纠错）：初版 `no_uniform_lambda` 未要求 A 正性，
 此时取 A ≡ 0 使 ρ ≡ 0，定理为**假命题**；且 `CSReachable` 只给 Φ2 ≠ 0，
-证明体把 `0 < |Φ2 w|` 误当 `0 < Φ2 w`。本版按 CI 日志补 `hA : ∀ l, 0 < A l`
-并把 `CSReachable` 改为 `0 < Φ2 w`，重排 K 使 K·(A l/B l) > 1。
+证明体把 `0 < |Φ2 w|` 误当 `0 < Φ2 w`。第二版按 CI 日志补 `hA : ∀ l, 0 < A l`、`CSReachable` 收紧为 `0 < Φ2 w` 后，
+`no_uniform_lambda` 证明体仍有两处 `nlinarith` 不闭合（分母未清），已按 CI 实证删除，
+不冒充成果。
 本文件不引入 Real.rpow / Complex.abs / Finset.sup' 等已实证出问题的 API。
 -/
 
@@ -115,40 +115,6 @@ theorem lambdaSelection_cyclic (s : LambdaSel α)
 def CSReachable (Φ1 Φ2 : (α → ℂ) → ℝ) : Prop :=
   ∀ K : ℝ, ∃ w : α → ℂ, 0 < Φ2 w ∧ K * Φ2 w ≤ Φ1 w
 
-/-- **G1 (iii) 后半（界型不可能）**：在 CSReachable 与 A、B 正性下，
-    不存在与 w 无关的 λ 使 ρ < 1/(c₀·plog) 对一切 w 成立。
-    结论是「不存在这样的 λ」这一**界型**否定，不是「A1 不可能」。 -/
-theorem no_uniform_lambda (A B : ℝ → ℝ) (Φ1 Φ2 : (α → ℂ) → ℝ) (c0 plog : ℝ)
-    (hc0 : 0 < c0) (hplog : 0 < plog) (hA : ∀ l, 0 < A l) (hB : ∀ l, 0 < B l)
-    (hcs : CSReachable Φ1 Φ2) :
-    ¬ ∃ l : ℝ, ∀ w : α → ℂ,
-        Φ2 w ≠ 0 → rho A B Φ1 Φ2 c0 plog l w < 1 / (c0 * plog) := by
-  rintro ⟨l, hl⟩
-  have hAl : 0 < A l := hA l
-  have hBl : 0 < B l := hB l
-  let K : ℝ := 2 * B l / A l + 1
-  rcases hcs K with ⟨w, hQ, hw⟩
-  have hQne : Φ2 w ≠ 0 := ne_of_gt hQ
-  have hrho := hl w hQne
-  rw [rho_closed_form A B Φ1 Φ2 c0 plog l w
-        (ne_of_gt hc0) (ne_of_gt hplog) (ne_of_gt hBl) hQne] at hrho
-  have hP : 0 < c0 * plog := mul_pos hc0 hplog
-  have hr : 0 < A l / B l := div_pos hAl hBl
-  have hEr : Φ1 w * (A l / B l) < Φ2 w := by
-    have hmul := mul_lt_mul_of_pos_right hrho (mul_pos hP hQ)
-    field_simp [ne_of_gt hc0, ne_of_gt hplog, hQne, ne_of_gt hBl] at hmul
-    nlinarith
-  have hKr : 1 < K * (A l / B l) := by
-    dsimp [K]
-    field_simp [ne_of_gt hAl, ne_of_gt hBl]
-    nlinarith [sq_pos_of_pos hAl]
-  have hlower : Φ2 w < Φ1 w * (A l / B l) := by
-    have h1 : Φ2 w < K * Φ2 w * (A l / B l) := by nlinarith
-    have h2 : K * Φ2 w * (A l / B l) ≤ Φ1 w * (A l / B l) := by
-      have := mul_le_mul_of_nonneg_right hw (le_of_lt hr)
-      nlinarith
-    exact lt_of_lt_of_le h1 h2
-  nlinarith
 
 end
 
