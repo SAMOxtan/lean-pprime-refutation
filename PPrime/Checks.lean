@@ -25,6 +25,8 @@ import PPrime.BilinearSide
 import PPrime.DCFloor
 import PPrime.MovingEndpoint
 import PPrime.BridgeGate
+import PPrime.CoreReduction
+import PPrime.CoreAttack
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -185,3 +187,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.BridgeGate.increment_nonneg
 #print axioms PPrime.BridgeGate.increment_deviation_le
 #print axioms PPrime.BridgeGate.increment_eq_zero_of_cost_zero
+
+-- 核心归约：hLower 压缩到参与率门槛（必要条件层/显式前提型，不接入 PropPPhi）
+#print axioms PPrime.CoreReduction.energy_le_bound_mul_mass
+#print axioms PPrime.CoreReduction.hLower_iff_participation_gt
+#print axioms PPrime.CoreReduction.participation_ge_mass_div_bound
+#print axioms PPrime.CoreReduction.hLower_of_weak_input
+#print axioms PPrime.CoreReduction.weak_input_contradicts
+#print axioms PPrime.CoreAttack.D4_eq
+#print axioms PPrime.CoreAttack.exists_linf_sq_ge_mean
