@@ -52,7 +52,7 @@ theorem mulChar_sum_eq_zero {G : Type*} [Group G] [Fintype G]
     by_contra! hh
     apply hχ
     ext g
-    exact hh g
+    simpa using congrArg (fun z : Units ℂ => (z : ℂ)) (hh g)
   rcases hex with ⟨h, hh⟩
   let e : G ≃ G := mulLeftEquiv h
   have hsum : (∑ g : G, (χ (h * g) : ℂ)) = ∑ g : G, (χ g : ℂ) := by
@@ -94,11 +94,11 @@ theorem additive_orthogonality_ne_zero (p : ℕ) [NeZero p]
     Gauss 和模方恒等式里 `t ≠ 1` 的内和正是这一项。 -/
 theorem sum_ne_zero_eq_neg_one (p : ℕ) [NeZero p]
     (ψ : AddChar (ZMod p) ℂ) (hψ : ψ.IsPrimitive) (b : ZMod p) (hb : b ≠ 0) :
-    (∑ x in (Finset.univ.erase (0 : ZMod p)), ψ (x * b)) = -1 := by
+    (∑ x ∈ (Finset.univ.erase (0 : ZMod p)), ψ (x * b)) = -1 := by
   have h := additive_orthogonality_ne_zero p ψ hψ b hb
   rw [← Finset.sum_erase_add _ _ (Finset.mem_univ (0 : ZMod p))] at h
   simp only [zero_mul, AddChar.map_zero_eq_one] at h
-  linarith
+  linear_combination h
 
 /-! ### 三、Gauss 和对偶因子与双和换元核 -/
 
@@ -116,7 +116,7 @@ def gaussDual (ψ : AddChar (ZMod p) ℂ) (χ : (ZMod p)ˣ →* Units ℂ) : ℂ
 theorem psi_neg_eq_inv (ψ : AddChar (ZMod p) ℂ) (v : ZMod p) :
     ψ (-v) * ψ v = 1 := by
   have h := AddChar.map_add_eq_mul ψ (-v) v
-  simpa using h
+  simpa using h.symm
 
 /-- **乘积展开核**：`gaussSum · gaussDual` 是 `(u,v)` 双和，
     被求和项用 `map_add_eq_mul` 与 `map_mul` 化到 `ψ(u−v)·χ(u v⁻¹)`。 -/
@@ -124,17 +124,22 @@ theorem gauss_product_expand (ψ : AddChar (ZMod p) ℂ) (χ : (ZMod p)ˣ →* U
     gaussSum ψ χ * gaussDual ψ χ =
       ∑ u : (ZMod p)ˣ, ∑ v : (ZMod p)ˣ,
         (ψ (u : ZMod p) * ψ (-(v : ZMod p))) * (χ (u * v⁻¹) : ℂ) := by
-  simp only [gaussSum, gaussDual, Finset.sum_mul, Finset.mul_sum]
+  rw [gaussSum, gaussDual, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro u hu
+  rw [Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro v hv
-  have hψ := AddChar.map_add_eq_mul ψ (u : ZMod p) (-(v : ZMod p))
   have hχ : (χ u : ℂ) * (((χ v)⁻¹ : Units ℂ) : ℂ) = (χ (u * v⁻¹) : ℂ) := by
-    simp only [← Units.val_mul, ← map_mul, map_inv]
-  rw [hχ]
-  rw [hψ]
-  ring
+    rw [← Units.val_mul]
+    congr 1
+    simp [map_mul]
+  calc
+    (ψ (u : ZMod p) * (χ u : ℂ)) *
+        (ψ (-(v : ZMod p)) * (((χ v)⁻¹ : Units ℂ) : ℂ))
+        = (ψ (u : ZMod p) * ψ (-(v : ZMod p))) *
+            ((χ u : ℂ) * (((χ v)⁻¹ : Units ℂ) : ℂ)) := by ring
+    _ = (ψ (u : ZMod p) * ψ (-(v : ZMod p))) * (χ (u * v⁻¹) : ℂ) := by rw [hχ]
 
 /-- `(u,v) ↦ (u v⁻¹, v)` 是单位群乘积上的双射（真构造，非接口）。 -/
 def pairEquiv : ((ZMod p)ˣ × (ZMod p)ˣ) ≃ ((ZMod p)ˣ × (ZMod p)ˣ) where
@@ -147,19 +152,18 @@ def pairEquiv : ((ZMod p)ˣ × (ZMod p)ˣ) ≃ ((ZMod p)ˣ × (ZMod p)ˣ) where
     intro w
     ext <;> simp [mul_assoc]
 
-/-- **换元恒等式**：`ψ(u−v)·χ(u v⁻¹)` 在 `pairEquiv` 下变为 `ψ((t−1)v)·χ t`。
-    这是 Gauss 和模方证明的关键一行；`t=1` 给 `p−1`，`t≠1` 给 `−1`。 -/
+/-- **换元恒等式**：设 `u = t·v`（即 `t = u v⁻¹`），则
+    `ψ(u)·ψ(−v) = ψ((t−1)v)` —— 高斯和模方证明里相位合并的那一行。
+    `χ t` 因子两边相同；证明只用 `map_add_eq_mul` 与 `ZMod p` 上的 `ring`。 -/
 theorem pairEquiv_phase (ψ : AddChar (ZMod p) ℂ) (χ : (ZMod p)ˣ →* Units ℂ)
-    (w : (ZMod p)ˣ × (ZMod p)ˣ) :
-    (ψ (w.1 : ZMod p) * ψ (-(w.2 : ZMod p))) * (χ (w.1 * w.2⁻¹) : ℂ)
-      = (ψ (((pairEquiv w).1 - 1 : (ZMod p)ˣ) : ZMod p) *
-          ((pairEquiv w).2 : ZMod p)) * (χ (pairEquiv w).1 : ℂ) := by
-  simp only [pairEquiv]
+    (t v : (ZMod p)ˣ) :
+    (ψ ((t : ZMod p) * (v : ZMod p)) * ψ (-(v : ZMod p))) * (χ t : ℂ)
+      = (ψ (((t : ZMod p) - 1) * (v : ZMod p))) * (χ t : ℂ) := by
+  apply congrArg (fun z : ℂ => z * (χ t : ℂ))
+  rw [← AddChar.map_add_eq_mul ψ]
   congr 1
-  · -- 相位参数：u − v = (u v⁻¹ − 1)·v
-    push_cast
-    ring
-  · rfl
+  push_cast
+  ring
 
 end
 
