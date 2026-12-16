@@ -36,6 +36,7 @@ import PPrime.MinorantBridge
 import PPrime.SpectralPrice
 import PPrime.CharOrthogonality
 import PPrime.PhaseSum
+import PPrime.IntermediateBridge
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -270,3 +271,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PhaseSum.flat_spectrum_reduce
 #print axioms PPrime.PhaseSum.reduce_to_budget
 #print axioms PPrime.PhaseSum.global_twist_sq
+
+-- 中间过程补全：Fubini/展开桥/系数界/两值谱定价/量词封路/Λ(p)矩→sup
+#print axioms PPrime.IntermediateBridge.fubini_weight
+#print axioms PPrime.IntermediateBridge.expand_bridge
+#print axioms PPrime.IntermediateBridge.expand_bridge_dual
+#print axioms PPrime.IntermediateBridge.coeff_bound_of_fluctuation
+#print axioms PPrime.IntermediateBridge.two_valued_gap
+#print axioms PPrime.IntermediateBridge.parseval_cannot_exclude_spike
+#print axioms PPrime.IntermediateBridge.lambda_moment_implies_sup
