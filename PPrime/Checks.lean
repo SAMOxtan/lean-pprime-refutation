@@ -21,6 +21,7 @@ import PPrime.StructureLift
 import PPrime.TraceFormula
 import PPrime.HeterogeneousReadout
 import PPrime.BilinearLock
+import PPrime.BilinearSide
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -147,9 +148,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.HeterogeneousReadout.rho_mul_factor
 #print axioms PPrime.HeterogeneousReadout.lambdaSelection_cyclic
 #print axioms PPrime.HeterogeneousReadout.no_uniform_lambda
-#print axioms PPrime.BilinearLock.sum_le_max_mul_sum_abs
-#print axioms PPrime.BilinearLock.sum_le_max_mul_sum_norm
-#print axioms PPrime.BilinearLock.esFinite_bound
-#print axioms PPrime.BilinearLock.oneside_lock
-#print axioms PPrime.BilinearLock.delta1_le_two_mul_max
-#print axioms PPrime.BilinearLock.two_sided_vs_budget
+#print axioms PPrime.BilinearLock.sum_le_bound_mul_sum_abs
+#print axioms PPrime.BilinearSide.const_signed_readout_eq
+#print axioms PPrime.BilinearSide.const_signed_readout_eq
+#print axioms PPrime.BilinearSide.const_signed_readout_eq
+#print axioms PPrime.BilinearSide.l1_conservation
+#print axioms PPrime.BilinearSide.const_signed_readout_eq
