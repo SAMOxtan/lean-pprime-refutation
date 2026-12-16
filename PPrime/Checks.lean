@@ -327,6 +327,7 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ResolventSplit.neumann_first_order_bound
 #print axioms PPrime.ResolventSplit.resolvent_pole_eq_zero
 #print axioms PPrime.ResolventSplit.resolvent_eq_pole_sum
-#print axioms PPrime.ResolventSplit.resolvent_pole_is_real
+#print axioms PPrime.ResolventSplit.resolvent_pole_sign
+#print axioms PPrime.ResolventSplit.sign_preserved_by_positive_multiplier
 #print axioms PPrime.ResolventSplit.positive_multiplier_preserves_phase
 #print axioms PPrime.ResolventSplit.theta_hat_phase_carrier

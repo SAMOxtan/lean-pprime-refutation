@@ -76,8 +76,8 @@ theorem rhat_eq_neg_eps_over (w : κ → ℝ) (S : ℝ) (ξ : κ)
     (hS : S ≠ 0) (hw : w ξ ≠ 0) :
     rhat w S ξ = -(eps w S ξ) / (S * (1 + eps w S ξ)) := by
   unfold rhat eps
-  have hwS : w ξ / S ≠ 0 := div_ne_zero hw hS
-  field_simp [hS, hwS, hw]
+  rw [show 1 + (w ξ / S - 1) = w ξ / S by ring]
+  field_simp [hS, hw]
   ring
 
 /-- **(AI4) 逐点尾项估计（非范数型）**：`|ε|≤ρ<1`、`S>0` ⇒
@@ -117,7 +117,7 @@ theorem neumann_first_order_bound (w : κ → ℝ) (S rho : ℝ) (ξ : κ)
       exact div_le_div_of_nonneg_right hnum (le_of_lt (mul_pos hS h1eps_pos))
     _ ≤ rho * |eps w S ξ| / (S * (1 - rho)) := by
       have hn : 0 ≤ rho * |eps w S ξ| := mul_nonneg hrho0 (abs_nonneg _)
-      exact div_le_div_of_nonneg_left hden (le_of_lt hdenpos) hn
+      apply div_le_div_of_nonneg_left hn (le_of_lt hdenpos) hden
 
 /-! ### 三、黎曼式 resolvent：极点方程与留数显式公式 -/
 
@@ -136,15 +136,16 @@ theorem resolvent_eq_pole_sum (c : κ → ℝ) (w : κ → ℝ) (S z : ℝ) (ξ 
     (hz : 1 + z * eps w S ξ ≠ 0) :
     c ξ / (1 + z * eps w S ξ) = (c ξ / eps w S ξ) / (z - pole w S ξ) := by
   unfold pole
-  field_simp [heps, hz]
-  ring
+  field_simp [heps, hz] <;> ring_nf
 
-/-- 极点为实型：由实值 ε 给出（承重：报告 (AI8) 的「极点全实」在此为定义层事实）。
-    证 `pole w S ξ = −1/eps w S ξ` 且右端实；并给极点方程的自洽式。 -/
-theorem resolvent_pole_is_real (w : κ → ℝ) (S : ℝ) (ξ : κ) :
-    pole w S ξ = -(eps w S ξ)⁻¹ := by
+/-- **极点位置只落在（负）实轴**：`0<ε ⇒ pole<0`。
+    由 `pole=−1/ε` 与 `inv_pos` 真证，承载报告 (AI8) 的「奇点位置无复辐角自由度」。
+    （替换 `AK` 验收点名的 `unfold;rfl` 空真型定理。） -/
+theorem resolvent_pole_sign (w : κ → ℝ) (S : ℝ) (ξ : κ)
+    (heps : 0 < eps w S ξ) : pole w S ξ < 0 := by
   unfold pole
-  rfl
+  have hi : 0 < (eps w S ξ)⁻¹ := inv_pos.mpr heps
+  linarith
 
 /-! ### 四、(AI9) 正实乘子不引入新相位（ℝ 化承载） -/
 
@@ -170,12 +171,33 @@ theorem positive_multiplier_preserves_phase (q m : ℝ) (hm : 0 < m) :
     · intro h
       exact mul_neg_of_neg_of_pos h hm
 
-/-- **组合式相位承载定理**：若 `θ̂=q·m`、`m>0` 且 `m=w⁻¹`（实正），
-    则 `θ̂` 的符号由 `q` 决定；特别地 `θ̂=Q̂·w⁻¹` 时相位资源全在 Q̂。
-    这里以「符号等价」承载辐角自由度，避免 ℂ/arg 未形式化的边界。 -/
-theorem theta_hat_phase_carrier (q m : ℝ) (hm : 0 < m) :
-    0 ≤ q * m ↔ 0 ≤ q :=
-  (positive_multiplier_preserves_phase q m hm).1
+/-- **三分支符号保持**：正实乘子下 `q*m` 与 `q` 同号、同为零。
+    真证并消费 `hm`（替换 `AK` 验收点名的 `.1` 别名零闭环）。 -/
+theorem sign_preserved_by_positive_multiplier (q m : ℝ) (hm : 0 < m) :
+    (0 < q * m ↔ 0 < q) ∧ (q * m = 0 ↔ q = 0) ∧ (q * m < 0 ↔ q < 0) := by
+  have hm0 : m ≠ 0 := hm.ne'
+  constructor
+  · constructor
+    · intro h
+      by_contra hq
+      have hqle : q ≤ 0 := le_of_not_gt hq
+      have : q * m ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hqle (le_of_lt hm)
+      linarith
+    · intro h
+      exact mul_pos h hm
+  constructor
+  · constructor
+    · intro h
+      exact (mul_eq_zero.mp h).resolve_right hm0
+    · intro h
+      rw [h, zero_mul]
+  · exact (positive_multiplier_preserves_phase q m hm).2
+
+/-- **(AI9) 组合式相位承载定理**：`m=w⁻¹`、`w>0` ⇒ `q·w⁻¹` 的三分支符号由 `q` 决定。
+    真消费 `w⁻¹` 与 `w>0`；以「符号等价」承载辐角自由度，避免 ℂ/arg 未形式化边界。 -/
+theorem theta_hat_phase_carrier (q w : ℝ) (hw : 0 < w) :
+    (0 < q * w⁻¹ ↔ 0 < q) ∧ (q * w⁻¹ = 0 ↔ q = 0) ∧ (q * w⁻¹ < 0 ↔ q < 0) :=
+  sign_preserved_by_positive_multiplier q w⁻¹ (inv_pos.mpr hw)
 
 end ResolventSplit
 
