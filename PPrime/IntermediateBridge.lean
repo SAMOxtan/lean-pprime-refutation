@@ -165,7 +165,10 @@ theorem lambda_moment_implies_sup (U : κ → ℝ) (g C lam : ℝ) (k : ℕ)
   intro a
   exact le_trans
     (Finset.single_le_sum
-      (fun b _ => by simpa [two_mul, pow_add, pow_two] using (sq_nonneg ((U b) ^ k)))
+      (fun b _ => by
+        rw [show 2 * k = k + k by omega]
+        rw [pow_add]
+        exact mul_self_nonneg _)
       (Finset.mem_univ a)) hM
 
 end IntermediateBridge
