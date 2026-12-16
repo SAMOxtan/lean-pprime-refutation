@@ -113,12 +113,20 @@ theorem dc_term_from_pole {ι : Type*} [Fintype ι] (A1 g : ℝ)
 /-- **约束 `χ₁χ₂=χ₃χ₄` 由 c 轴正交写成 δ**：在显式前件
     `hdelta`（`Σ_a F a·(if c=a then G else 0)=F c·G`，即 Gauss 和 δ 消元）下，
     `Σ_c (Σ_a F a δ_{c,a} G)² = G² Σ_a F a²`。
-    承载 `T₄(â²)` 展开中四重特征约束的正交消元与 (AO8) 的「χ 轴无单点共振」量词。 -/
+    承载 `T₄(â²)` 展开中四重特征约束的正交消元与 (AO8) 的「χ 轴无单点共振」量词。
+    **`hdelta` 由 `Finset.sum_eq_single` 在文件内真证**（非前件），避免零内容壳。 -/
 theorem pair_constraint_delta {K : Type*} [Fintype K] [DecidableEq K]
-    (F : K → ℝ) (G : ℝ)
-    (hdelta : ∀ c : K, (∑ a : K, F a * (if c = a then G else 0)) = F c * G) :
+    (F : K → ℝ) (G : ℝ) :
     (∑ c : K, (∑ a : K, F a * (if c = a then G else 0)) ^ 2)
       = G ^ 2 * ∑ a : K, (F a) ^ 2 := by
+  have hdelta : ∀ c : K, (∑ a : K, F a * (if c = a then G else 0)) = F c * G := by
+    intro c
+    rw [Finset.sum_eq_single c]
+    · simp
+    · intro b _ hb
+      simp [hb]
+    · intro hc
+      simp at hc
   simp_rw [hdelta]
   calc
     (∑ c : K, (F c * G) ^ 2) = ∑ c : K, (F c) ^ 2 * G ^ 2 := by
@@ -138,7 +146,7 @@ theorem theta_is_phase_of_pair (z : ℂ) (hw : z * star z ≠ 0) :
     (z ^ 2 / (z * star z)) * (z * star z) = z ^ 2 ∧
     z ^ 2 / (z * star z) = z / star z := by
   constructor
-  · field_simp [hw] <;> ring
+  · exact div_mul_cancel₀ (z ^ 2) hw
   · have hz : z ≠ 0 := by
       intro h
       rw [h, zero_mul] at hw
