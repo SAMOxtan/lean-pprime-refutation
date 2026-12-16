@@ -34,6 +34,7 @@ import PPrime.ChebWindow
 import PPrime.SignedGram
 import PPrime.MinorantBridge
 import PPrime.SpectralPrice
+import PPrime.CharOrthogonality
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -251,3 +252,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SpectralPrice.two_step_price_sq
 #print axioms PPrime.SpectralPrice.unit_price_of_gauss
 #print axioms PPrime.SpectralPrice.coupling_survives_spectral_price
+
+-- 承重真证明：乘法/加性特征正交性、Gauss 和对偶与换元核
+#print axioms PPrime.CharOrthogonality.mulChar_sum_eq_zero
+#print axioms PPrime.CharOrthogonality.additive_orthogonality
+#print axioms PPrime.CharOrthogonality.additive_orthogonality_ne_zero
+#print axioms PPrime.CharOrthogonality.sum_ne_zero_eq_neg_one
+#print axioms PPrime.CharOrthogonality.psi_neg_eq_inv
+#print axioms PPrime.CharOrthogonality.gauss_product_expand
+#print axioms PPrime.CharOrthogonality.pairEquiv_phase
