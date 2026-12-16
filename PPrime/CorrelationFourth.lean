@@ -116,8 +116,15 @@ theorem u_norm_of_Q (u : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → ℝ) (g
     (∑ c : κ, (u c) ^ 2) = ∑ c : κ, u c * (∑ i : ι, Q i * K c i) := by
       apply Finset.sum_congr rfl; intro c _
       rw [hu c, pow_two]
-    _ = ∑ i : ι, Q i * (∑ c : κ, u c * K c i) := by
+    _ = ∑ c : κ, ∑ i : ι, u c * (Q i * K c i) := by
+      apply Finset.sum_congr rfl; intro c _
+      rw [Finset.mul_sum]
+    _ = ∑ i : ι, ∑ c : κ, Q i * (u c * K c i) := by
       rw [Finset.sum_comm]
+      apply Finset.sum_congr rfl; intro i _
+      apply Finset.sum_congr rfl; intro c _
+      ring
+    _ = ∑ i : ι, Q i * (∑ c : κ, u c * K c i) := by
       apply Finset.sum_congr rfl; intro i _
       rw [Finset.mul_sum]
       apply Finset.sum_congr rfl; intro c _
@@ -142,11 +149,12 @@ theorem T4_eq_g3_moment4 (u : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → �
   unfold T4
   simp_rw [proj_of_ortho u Q K g hu horth]
   calc
-    (1 / g) * ∑ d : ι, (g * Q d) ^ 4 = (1 / g) * g ^ 4 * ∑ d : ι, (Q d) ^ 4 := by
-      rw [← Finset.mul_sum]
+    (1 / g) * ∑ d : ι, (g * Q d) ^ 4 = (1 / g) * ∑ d : ι, g ^ 4 * (Q d) ^ 4 := by
       apply congrArg (fun z : ℝ => (1 / g) * z)
       apply Finset.sum_congr rfl; intro d _
       ring
+    _ = (1 / g) * (g ^ 4 * ∑ d : ι, (Q d) ^ 4) := by
+      rw [← Finset.mul_sum]
     _ = g ^ 3 * ∑ d : ι, (Q d) ^ 4 := by
       field_simp [hg.ne']
       ring
@@ -182,7 +190,7 @@ theorem spike_of_ip_one (Q : ι → ℝ)
   by_contra h
   push_neg at h
   let S : ℝ := ∑ j : ι, (Q j) ^ 2
-  have hlt : ∀ i : ι, (Q i) ^ 4 < (Q i) ^ 2 * S := by
+  have hlt : ∀ i : ι, (Q i) ^ 4 ≤ (Q i) ^ 2 * S := by
     intro i
     have hi2 : 0 ≤ (Q i) ^ 2 := sq_nonneg _
     have hstrict : (Q i) ^ 2 < S := by simpa [S] using h i
@@ -198,11 +206,12 @@ theorem spike_of_ip_one (Q : ι → ℝ)
       (Q i₀) ^ 4 = (Q i₀) ^ 2 * (Q i₀) ^ 2 := by ring
       _ < (Q i₀) ^ 2 * S := mul_lt_mul_of_pos_left hstrict hi2
   have hsumlt : (∑ i : ι, (Q i) ^ 4) < ∑ i : ι, (Q i) ^ 2 * S :=
-    Finset.sum_lt_sum (fun i _ => le_of_lt (hlt i))
+    Finset.sum_lt_sum (fun i _ => hlt i)
       ⟨i₀, Finset.mem_univ i₀, hlt₀⟩
   have hsum_eq : (∑ i : ι, (Q i) ^ 2 * S) = S ^ 2 := by
     rw [← Finset.sum_mul]
-    rfl
+    change S * S = S ^ 2
+    ring
   rw [hQ4, hsum_eq] at hsumlt
   have : S ^ 2 < S ^ 2 := by simpa [S] using hsumlt
   exact (lt_irrefl (S ^ 2) this)
@@ -221,8 +230,11 @@ theorem T4_bounded_by_sup (u : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → �
   rw [T4_eq_g3_moment4 u Q K g hg hu horth]
   have hpoint : ∀ i : ι, (Q i) ^ 4 ≤ M ^ 2 * (Q i) ^ 2 := by
     intro i
+    have habs : 0 ≤ |Q i| := abs_nonneg _
+    have hsq : |Q i| ^ 2 ≤ M ^ 2 := by
+      nlinarith [sq_nonneg (M - |Q i|)]
     have hq2 : (Q i) ^ 2 ≤ M ^ 2 := by
-      nlinarith [sq_abs (Q i), abs_nonneg (Q i)]
+      simpa [sq_abs] using hsq
     have hnon : 0 ≤ (Q i) ^ 2 := sq_nonneg _
     calc
       (Q i) ^ 4 = (Q i) ^ 2 * (Q i) ^ 2 := by ring
