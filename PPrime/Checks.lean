@@ -32,6 +32,7 @@ import PPrime.Connection
 import PPrime.InstanceBridge
 import PPrime.ChebWindow
 import PPrime.SignedGram
+import PPrime.MinorantBridge
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示

@@ -6,7 +6,7 @@ import Mathlib
 对应 `/data/workspace/core/I1_PrimeGaps186精读.md`、`I2_PrimeGaps搭桥推导.md`。
 
 本文件只机器化**方向与守恒形态**，不证明也不证否 (P) / (P♯)，不实例化 hCross。
-三条项目 axiom（kloosterman3_bound / kloosterman2_correlation_bound /
+三条外部假设（kloosterman3_bound / kloosterman2_correlation_bound /
 physical_integral_bounds）按仓库「零自定义公理」验收**不引入**。
 
 结论（I2）：
