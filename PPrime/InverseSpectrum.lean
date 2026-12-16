@@ -103,6 +103,8 @@ theorem specInv_fourier (w : κ → ℝ) (K : κ → ι → ℝ) (g : ℝ)
     _ = w ξ := by
       simp_rw [horthK]
       simp [hg, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+      rw [show g * (w ξ * g⁻¹) = (g * g⁻¹) * w ξ by ring]
+      simp [hg]
 
 /-! ### 二、(AF4) 精确恒等式：θ̂ = g·(Q ⋆ h) -/
 
