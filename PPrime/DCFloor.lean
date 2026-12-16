@@ -59,7 +59,14 @@ theorem sum_convR_all (a : G → ℝ) :
   unfold convR
   rw [← Finset.sum_comm]
   simp_rw [← Finset.mul_sum]
-  have h : ∀ m : G, (∑ c : G, a (m⁻¹ * c)) = mass a := fun m => sum_shift a m
+  have h : ∀ m : G, (∑ c : G, a (m⁻¹ * c)) = mass a := by
+    intro m
+    let e : G ≃ G :=
+      { toFun := fun x => m⁻¹ * x
+        invFun := fun x => m * x
+        left_inv := by intro x; simp [mul_assoc]
+        right_inv := by intro x; simp [mul_assoc] }
+    simpa [e, mass] using (Equiv.sum_comp e a)
   simp_rw [h]
   rw [← Finset.sum_mul]
   simp [mass, pow_two]
@@ -91,7 +98,7 @@ theorem convR_one_le_energy (a : G → ℝ) : |convR a (1 : G)| ≤ energy a := 
           nlinarith [sq_nonneg (|a m| - |a (m⁻¹)|),
             sq_abs (a m), sq_abs (a (m⁻¹))]
     _ = energy a := by
-          rw [Finset.sum_div, hinv]
+          rw [← Finset.sum_div, Finset.sum_add_distrib, hinv]
           simp [energy]
           ring
 
@@ -116,9 +123,12 @@ theorem exists_offdiag_ge_mean (a : G → ℝ) (hg : 1 < Fintype.card G) :
   have hscard_nat : s.card = Fintype.card G - 1 := by simp [s]
   have hspos_nat : 0 < s.card := by omega
   have hcard : (s.card : ℝ) = (Fintype.card G : ℝ) - 1 := by
-    exact_mod_cast hscard_nat
+    have hnat : Fintype.card G = s.card + 1 := by omega
+    have hreal : (Fintype.card G : ℝ) = (s.card : ℝ) + 1 := by exact_mod_cast hnat
+    linarith
   have hg1 : (0 : ℝ) < (Fintype.card G : ℝ) - 1 := by
-    exact_mod_cast (show 1 < Fintype.card G by omega)
+    have hreal : (1 : ℝ) < (Fintype.card G : ℝ) := by exact_mod_cast hg
+    linarith
   have hsum : (∑ c in s, convR a c) = (mass a) ^ 2 - convR a (1 : G) := by
     simpa [s] using sum_offdiag_eq a
   have hsum_ge : (mass a) ^ 2 - energy a ≤ ∑ c in s, convR a c := by
@@ -126,14 +136,16 @@ theorem exists_offdiag_ge_mean (a : G → ℝ) (hg : 1 < Fintype.card G) :
       le_trans (le_abs_self _) (convR_one_le_energy a)
     linarith
   let K : ℝ := ((mass a) ^ 2 - energy a) / ((Fintype.card G : ℝ) - 1)
-  by_contra! hbad
+  by_contra hbad
+  push_neg at hbad
   have hlt : ∀ c ∈ s, convR a c < K := by
     intro c hc
     have hcne : c ≠ (1 : G) := by simpa [s] using hc
     exact lt_of_le_of_lt (le_abs_self (convR a c)) (hbad c hcne)
-  rcases (Finset.card_pos.mp hspos_nat) with ⟨x, hx⟩
+  have hsne : s.Nonempty := Finset.card_pos.mp hspos_nat
   have hsum_lt : (∑ c in s, convR a c) < ∑ c in s, K := by
     apply Finset.sum_lt_sum hlt
+    rcases hsne with ⟨x, hx⟩
     exact ⟨x, hx, hlt x hx⟩
   have hKsum : (∑ c in s, K) = (mass a) ^ 2 - energy a := by
     rw [show (∑ _c in s, K) = (s.card : ℝ) * K by simp, hcard]
@@ -151,7 +163,9 @@ theorem necessary_of_uniform_bound (a : G → ℝ) (B : ℝ) (hg : 1 < Fintype.c
   let s : Finset G := Finset.univ.erase (1 : G)
   have hscard_nat : s.card = Fintype.card G - 1 := by simp [s]
   have hcard : (s.card : ℝ) = (Fintype.card G : ℝ) - 1 := by
-    exact_mod_cast hscard_nat
+    have hnat : Fintype.card G = s.card + 1 := by omega
+    have hreal : (Fintype.card G : ℝ) = (s.card : ℝ) + 1 := by exact_mod_cast hnat
+    linarith
   have hsum : (∑ c in s, convR a c) = (mass a) ^ 2 - convR a (1 : G) := by
     simpa [s] using sum_offdiag_eq a
   have hle : (∑ c in s, convR a c) ≤ ∑ c in s, B := by
@@ -192,7 +206,8 @@ theorem centered_mass_eq_zero (a : G → ℝ) (hg0 : (Fintype.card G : ℝ) ≠ 
     mass (centered a) = 0 := by
   unfold mass centered
   rw [Finset.sum_sub_distrib]
-  simp [hg0]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  field_simp [hg0]
 
 /-- **中心化恒等式**：`ã ∗ ã = a ∗ a − (A₁²/g)·1`。
     逐点成立，故修复命题 = 在 G 上把权中心化。 -/
@@ -204,12 +219,16 @@ theorem centered_conv_eq (a : G → ℝ) (hg0 : (Fintype.card G : ℝ) ≠ 0) (c
       = a m * a (m⁻¹ * c) - μ * a m - μ * a (m⁻¹ * c) + μ * μ := by
     intro m
     ring
-  unfold convR centered
+  change (∑ m : G, (a m - μ) * (a (m⁻¹ * c) - μ)) =
+    convR a c - (mass a) ^ 2 / (Fintype.card G : ℝ)
   simp_rw [hexpand]
   rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib]
   simp_rw [← Finset.mul_sum]
   rw [sum_shift a c]
-  simp [μ, mass, hg0, pow_two]
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  unfold convR
+  dsimp [μ]
+  simp [mass, pow_two]
   field_simp [hg0]
   ring
 
