@@ -127,8 +127,6 @@ theorem u_norm_of_Q (u : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → ℝ) (g
     _ = ∑ i : ι, Q i * (∑ c : κ, u c * K c i) := by
       apply Finset.sum_congr rfl; intro i _
       rw [Finset.mul_sum]
-      apply Finset.sum_congr rfl; intro c _
-      ring
     _ = ∑ i : ι, Q i * (g * Q i) := by
       apply Finset.sum_congr rfl; intro i _
       rw [proj_of_ortho u Q K g hu horth i]
@@ -230,6 +228,7 @@ theorem T4_bounded_by_sup (u : κ → ℝ) (Q : ι → ℝ) (K : κ → ι → �
   rw [T4_eq_g3_moment4 u Q K g hg hu horth]
   have hpoint : ∀ i : ι, (Q i) ^ 4 ≤ M ^ 2 * (Q i) ^ 2 := by
     intro i
+    have hle : |Q i| ≤ M := hQ i
     have habs : 0 ≤ |Q i| := abs_nonneg _
     have hsq : |Q i| ^ 2 ≤ M ^ 2 := by
       nlinarith [sq_nonneg (M - |Q i|)]
