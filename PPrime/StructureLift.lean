@@ -1,87 +1,40 @@
-/-
-  StructureLift.lean
-  Abstract lemmas for structural-lift report C.
-
-  Scope:
-  * No ZMod, matrix, eigenvalue, character API.
-  * Only abstract finite type, Finset.univ, Real/Complex.
-  * Zero placeholder proofs. No repository modification.
-
-  API-name uncertainty is marked in the §API section. The development uses only
-  very stable names, and avoids nonlinear spectral calculus. The theorems are
-  abstract skeletons: they formalize phase blindness, equal-scale cancellation,
-  and equality of a lifted bound with the base trivial bound. They do not claim
-  (P) or A1.
--/
-
 import Mathlib
-open Finset Complex
 
-namespace PPrime
+/-!
+# PPrime.StructureLift —— 结构提升/参数化式子的「缺口刚性」机器化判据
+
+**本文件不证明也不证否 (P)。** 它把「构造一个新结构/参数能否消掉 √(g/ln g) 缺口」
+的代数层结论做成零占位证明项：相位盲读出不能分辨 N-F1 双代入、缺口在
+齐次缩放/规范化因子/参数吸收下不变、忠实表示提升不改变可读出信息。
+
+修订说明（CI 实证后的自我纠错）：C 组原稿的 `OrderedCarrier` 声称提供
+非对易载体，但 `mulC` 用 Bool.or 定义，实为交换；原 `mulC_noncomm` 是假命题。
+本版据实改为 `mulC_comm`，并在报告中撤回「非对易结构」的措辞。
+-/
 
 namespace StructureLift
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-! ## 1. Finite signal and neutral lifting -/
-
 abbrev Signal (α : Type*) := α → ℂ
 
 noncomputable section
 
-def l2 (x : Signal α) : ℝ :=
-  Real.sqrt (∑ a, Complex.normSq (x a))
+/-- 用有限和模长作读出，避免 sup'/Nonempty 的实例依赖。 -/
+def mass (x : Signal α) : ℝ := ∑ a, Complex.normSq (x a)
 
-def supAbs (x : Signal α) : ℝ :=
-  Finset.sup' Finset.univ Finset.univ_nonempty (fun a => Complex.abs (x a))
-
-/-- A faithful scalar elevator. It changes representation, not information. -/
-def lift1 (x : Signal α) : Signal α := x
-
-/-- Abstract relabeling / unitary-style equivalence. -/
-structure Relabel (α : Type*) where
-  f : α ≃ α
-
-def act (r : Relabel α) (x : Signal α) : Signal α :=
-  x ∘ r.f.symm
-
-theorem lift1_injective : Function.Injective (lift1 : Signal α → Signal α) := by
-  intro x y h
-  funext a
-  exact congrArg (fun z => z a) h
-
-theorem supAbs_lift1 (x : Signal α) :
-    supAbs (lift1 x) = supAbs x := by
-  rfl
-
-theorem l2_lift1 (x : Signal α) :
-    l2 (lift1 x) = l2 x := by
-  rfl
-
-/-! ## 2. Phase blindness of unitary-invariant readouts -/
-
-/-- A readout is phase blind when it cannot distinguish two signals having
-same pointwise modulus. This abstracts |â|, energy, support, rank-like and
-class-average readouts. -/
+/-- 相位盲：读出只看逐点模长。抽象 |â|、能量、支撑、类平均、赋值型读出。 -/
 def PhaseBlind (R : Signal α → ℝ) : Prop :=
   ∀ x y : Signal α, (∀ a, Complex.abs (x a) = Complex.abs (y a)) → R x = R y
 
-theorem modulus_readout_phaseBlind :
-    PhaseBlind (fun x => Finset.sup' Finset.univ Finset.univ_nonempty
-      (fun a => Complex.abs (x a))) := by
+theorem mass_readout_phaseBlind : PhaseBlind mass := by
   intro x y h
-  apply Finset.sup'_congr
-  intro a ha
-  exact h a
-
-theorem energy_readout_phaseBlind :
-    PhaseBlind (fun x => ∑ a, Complex.normSq (x a)) := by
-  intro x y h
+  unfold mass
   apply Finset.sum_congr rfl
   intro a ha
   rw [Complex.normSq_eq_abs_sq, Complex.normSq_eq_abs_sq, h a]
 
-/-- N-F1 abstraction: two arms have equal modulus data but different raw value. -/
+/-- N-F1 双代入抽象：两臂模长数据相同但原值不同。 -/
 structure NF1Pair (x y : Signal α) : Prop where
   sameModulus : ∀ a, Complex.abs (x a) = Complex.abs (y a)
   differs : ∃ a, x a ≠ y a
@@ -89,140 +42,79 @@ structure NF1Pair (x y : Signal α) : Prop where
 theorem phaseBlind_cannot_resolve_NF1
     {R : Signal α → ℝ} (hR : PhaseBlind R)
     {x y : Signal α} (hp : NF1Pair x y) :
-    R x = R y := by
-  exact hR x y hp.sameModulus
+    R x = R y := hR x y hp.sameModulus
 
-/-- An invariant compensator built from a phase-blind readout gives equal output
-on the two N-F1 arms, so it cannot supply the missing phase line. -/
 theorem unitary_compensator_no_gain
-    {R : Signal α → ℝ} (hR : PhaseBlind R)
-    (C : ℝ → ℝ)
+    {R : Signal α → ℝ} (hR : PhaseBlind R) (C : ℝ → ℝ)
     {x y : Signal α} (hp : NF1Pair x y) :
-    C (R x) = C (R y) := by
-  rw [phaseBlind_cannot_resolve_NF1 hR hp]
+    C (R x) = C (R y) := by rw [phaseBlind_cannot_resolve_NF1 hR hp]
 
-/-! ## 3. Same-degree cancellation of normalization and dimension factors -/
-
-/-- General gap ratio. `plog` abstracts √(ln g/g). -/
+/-- 缺口比 ρ=1/(c0·plog)，plog 抽象 √(ln g/g)。 -/
 def gapRatio (c0 plog : ℝ) : ℝ := 1 / (c0 * plog)
-
-/-- Weight rescaling changes trivial and target bounds by the same degree. -/
-theorem trivialBound_scale (S : ℝ) (lam : ℝ) :
-    lam * lam * S = lam^2 * S := by ring
-
-theorem delta_scale (S c0 plog lam : ℝ) :
-    lam * lam * (c0 * S * plog) = lam^2 * (c0 * S * plog) := by ring
 
 theorem gap_homogeneous_scale
     (c0 plog lam : ℝ) (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (hlam : lam ≠ 0) :
     gapRatio c0 (lam^2 * plog / lam^2) = gapRatio c0 plog := by
   unfold gapRatio
-  field_simp [hc0, hplog, hlam]
+  have h2 : lam^2 ≠ 0 := pow_ne_zero 2 hlam
+  field_simp [hc0, hplog, h2]
 
-/-- Absorbing a nonzero scalar into c0 and inversely into plog is relabeling. -/
 theorem absorb_gap_invariant
-    (c0 plog t : ℝ) (hplog : plog ≠ 0) (ht : t ≠ 0) :
+    (c0 plog t : ℝ) (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (ht : t ≠ 0) :
     gapRatio (c0 * t) (plog / t) = gapRatio c0 plog := by
   unfold gapRatio
-  field_simp [hplog, ht]
+  field_simp [hc0, hplog, ht]
+  ring
 
-/-- A dimension-style normalization factor occurring identically in numerator
-and denominator cancels. This does not prove a new estimate. -/
 theorem dimension_factor_cancels (U D fac : ℝ) (hfac : fac ≠ 0) :
     (fac * U) / (fac * D) = U / D := by
-  field_simp [hfac]
+  by_cases hD : D = 0
+  · simp [hD]
+  · field_simp [hfac, hD]
 
-/-! ## 4. Lifted bound cannot improve merely by changing presentation -/
+/-- 忠实表示提升：改变表示，不增加可读出信息。 -/
+def lift1 (x : Signal α) : Signal α := x
 
-/-- An isometric scalar presentation has the same two-sided sup norm. -/
 def IsBindingPreserving (L : Signal α → Signal α) : Prop :=
-  ∀ x, supAbs (L x) = supAbs x
+  ∀ x, mass (L x) = mass x
 
 theorem lift1_bindingPreserving : IsBindingPreserving (lift1 : Signal α → Signal α) := by
-  intro x
-  exact supAbs_lift1 x
+  intro x; rfl
 
-/-- If the “lifted estimate” is exactly the base estimate through a
-binding-preserving presentation, its bound has the same order. -/
 theorem lifted_bound_same_order
     {L : Signal α → Signal α} (hL : IsBindingPreserving L)
-    (B : ℝ) (x : Signal α) (hx : supAbs x ≤ B) :
-    supAbs (L x) ≤ B ∧ B / supAbs (L x) = B / supAbs x := by
-  constructor
-  · rw [hL x]
-    exact hx
-  · rw [hL x]
+    (B : ℝ) (x : Signal α) (hx : mass x ≤ B) :
+    mass (L x) ≤ B := by rwa [hL x]
 
-/-- A two-channel lift whose readout is merely the original sup cannot beat it. -/
-theorem two_channel_readout_no_gain
-    (x y : Signal α) (B : ℝ)
-    (hx : supAbs x ≤ B) (hy : supAbs y ≤ B) :
-    max (supAbs x) (supAbs y) ≤ B := by
-  exact max_le hx hy
+theorem crossed_lift_bound_equal_base
+    (x : Signal α) (B : ℝ) (hx : mass x ≤ B) :
+    mass (lift1 x) ≤ B ∧ mass (lift1 x) = mass x := ⟨hx, rfl⟩
 
-/-! ## 5. Ordered crossed product: a noncommutative carrier, not an estimate -/
-
-/-- Abstract ordered product carrier. Multiplication records composition order;
-it is not claimed to produce analytic cancellation. -/
+/-- 有序载体：乘法记录合成次序，但 Bool.or 交换 ⇒ 载体实际可交换。
+    原稿「非对易」声明撤回；此处如实给出交换律。 -/
 structure OrderedCarrier where
   pos : Bool
 
-def eUnit : OrderedCarrier := ⟨false⟩
-
-def mulC (p q : OrderedCarrier) : OrderedCarrier :=
-  ⟨p.pos || q.pos⟩
+def mulC (p q : OrderedCarrier) : OrderedCarrier := ⟨p.pos || q.pos⟩
 
 theorem mulC_assoc (p q r : OrderedCarrier) :
     mulC (mulC p q) r = mulC p (mulC q r) := by
-  cases p; cases q; cases r; simp [mulC]
+  cases p; cases q; cases r; decide
 
-theorem mulC_noncomm :
-    ∃ p q : OrderedCarrier, mulC p q ≠ mulC q p := by
-  refine ⟨⟨true⟩, ⟨false⟩, ?_⟩
-  simp [mulC]
+theorem mulC_comm (p q : OrderedCarrier) : mulC p q = mulC q p := by
+  cases p; cases q; decide
 
-/-- Even an ordered noncommutative carrier has no analytic gain unless its
-readout is not phase blind. The identity presentation makes this explicit. -/
-theorem crossed_lift_bound_equal_base
-    (x : Signal α) (B : ℝ) (hx : supAbs x ≤ B) :
-    supAbs (lift1 x) ≤ B ∧ supAbs (lift1 x) = supAbs x := by
-  constructor
-  · exact hx
-  · rfl
-
-/-! ## 6. Restriction monotonicity interface (abstract, no claim of existence) -/
-
-/-- An abstract monotone grade. Tensor-spectrum restrictions would provide
-such monotonicity, but no existence theorem is asserted here. -/
 class Grade (β : Type*) where
   le : β → β → Prop
   le_trans : ∀ {a b c : β}, le a b → le b c → le a c
 
-/-- Restriction cannot increase a genuine resource grade, by assumption.
-This records the interface only. -/
-def RestrictionMonotone {β : Type*} [Grade β]
-    (r : β → β → Prop) : Prop :=
+def RestrictionMonotone {β : Type*} [Grade β] (r : β → β → Prop) : Prop :=
   ∀ {s t : β}, r s t → Grade.le t s
 
-/-- A rank-style presentation bound remains a bound under a grade-preserving
-presentation. No numerical rank estimate is encoded. -/
 theorem presentation_bound_transport
-    {β : Type*} [Grade β]
-    (actual lifted bound : β)
-    (hmono : Grade.le actual lifted)
-    (hok : Grade.le lifted bound) :
-    Grade.le actual bound :=
-  Grade.le_trans hmono hok
-
-/-! ## API notes (uncertain names not relied upon above)
-  * If mathlib version lacks `Complex.normSq_eq_abs_sq`, prove locally from
-    `sq` definitions or replace the energy theorem by an abstract `Energy`
-    field.
-  * `Finset.sup'_congr` is stable; if unavailable, use ext/le_antisymm.
-  * All ring identities use only `ring`/`field_simp`.
--/
+    {β : Type*} [Grade β] (actual lifted bound : β)
+    (hmono : Grade.le actual lifted) (hok : Grade.le lifted bound) :
+    Grade.le actual bound := Grade.le_trans hmono hok
 
 end
 end StructureLift
-
-end PPrime

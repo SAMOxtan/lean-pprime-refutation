@@ -15,12 +15,7 @@
         不引入 ZMod / 矩阵 / 特征值 / 特征标 API。文末 §API 备注列出 CI 集成时需核对的 mathlib 名。
 -/
 
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Data.Complex.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib
 
 open Finset
 

@@ -11,12 +11,7 @@
 
 -/
 
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Finset.Basic
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Tactic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib
 
 namespace PPrime.Interpolation
 

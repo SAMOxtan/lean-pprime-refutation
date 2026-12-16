@@ -18,10 +18,7 @@
         不假设 PGL₂ / ConjClasses / IsConj 的具体 API 名。
 -/
 
-import Mathlib.Data.Finset.Basic
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib
 
 open Finset
 
