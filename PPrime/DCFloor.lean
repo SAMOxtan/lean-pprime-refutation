@@ -100,7 +100,6 @@ theorem convR_one_le_energy (a : G → ℝ) : |convR a (1 : G)| ≤ energy a := 
     _ = energy a := by
           rw [← Finset.sum_div, Finset.sum_add_distrib, hinv]
           simp [energy]
-          ring
 
 /-- 非对角和恒等式：`Σ_{c≠1} Q(c) = A₁² − Q(1)`。 -/
 theorem sum_offdiag_eq (a : G → ℝ) :
@@ -144,7 +143,7 @@ theorem exists_offdiag_ge_mean (a : G → ℝ) (hg : 1 < Fintype.card G) :
     exact lt_of_le_of_lt (le_abs_self (convR a c)) (hbad c hcne)
   have hsne : s.Nonempty := Finset.card_pos.mp hspos_nat
   have hsum_lt : (∑ c in s, convR a c) < ∑ c in s, K := by
-    apply Finset.sum_lt_sum hlt
+    apply Finset.sum_lt_sum (fun c hc => le_of_lt (hlt c hc))
     rcases hsne with ⟨x, hx⟩
     exact ⟨x, hx, hlt x hx⟩
   have hKsum : (∑ c in s, K) = (mass a) ^ 2 - energy a := by
@@ -208,6 +207,8 @@ theorem centered_mass_eq_zero (a : G → ℝ) (hg0 : (Fintype.card G : ℝ) ≠ 
   rw [Finset.sum_sub_distrib]
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   field_simp [hg0]
+  rw [show mass a = ∑ x : G, a x by rfl]
+  ring
 
 /-- **中心化恒等式**：`ã ∗ ã = a ∗ a − (A₁²/g)·1`。
     逐点成立，故修复命题 = 在 G 上把权中心化。 -/
@@ -230,7 +231,6 @@ theorem centered_conv_eq (a : G → ℝ) (hg0 : (Fintype.card G : ℝ) ≠ 0) (c
   dsimp [μ]
   simp [mass, pow_two]
   field_simp [hg0]
-  ring
 
 /-- 中心化后的全和为零（涨落部分无直流分量）。 -/
 theorem centered_sum_eq_zero (a : G → ℝ) (hg0 : (Fintype.card G : ℝ) ≠ 0) :
