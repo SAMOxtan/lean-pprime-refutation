@@ -60,9 +60,6 @@ theorem fubini_weight (wD : κ → ℝ) (t : ι → ℝ) (K : ι → κ → ℝ)
   apply Finset.sum_congr rfl
   intro d _
   rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro i _
-  ring
 
 /-! ### 二、消掉 hexpand 接口 -/
 
@@ -90,7 +87,9 @@ theorem expand_bridge
                 = (S / gr) * (t i * K i c) +
                   (1 / gr ^ 2) * ((∑ d, wD d * K i d) * (t i * K i c)) := by
             ring
-          rw [hpoint, Finset.sum_mul, Finset.mul_sum]
+          rw [hpoint, Finset.sum_mul]
+          congr 1
+          rw [Finset.mul_sum, Finset.mul_sum]
           apply Finset.sum_congr rfl
           intro d _
           ring
@@ -165,7 +164,9 @@ theorem lambda_moment_implies_sup (U : κ → ℝ) (g C lam : ℝ) (k : ℕ)
     ∀ a, (U a) ^ (2 * k) ≤ g * (C ^ 2 * lam) ^ k := by
   intro a
   exact le_trans
-    (Finset.single_le_sum (fun b _ => by positivity) (Finset.mem_univ a)) hM
+    (Finset.single_le_sum
+      (fun b _ => by simpa [two_mul, pow_add, pow_two] using (sq_nonneg ((U b) ^ k)))
+      (Finset.mem_univ a)) hM
 
 end IntermediateBridge
 
