@@ -89,13 +89,13 @@ theorem unit_root_geom (zeta : ℂ) (t : ℝ) (g : ℕ)
 theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
     (hz0 : zeta ≠ 0) (hzt : zeta + (t : ℂ) ≠ 0)
     (hden : (1 - (-(t : ℂ)) ^ g) ≠ 0)
+    (hzS : (1 + (t : ℂ) * zeta⁻¹) ≠ 0) (hS : (S : ℂ) ≠ 0)
     (hgeom : (1 + (t : ℂ) * zeta⁻¹) * (S : ℂ) = 1 - (-(t : ℂ)) ^ g) :
     zeta * (1 + (t : ℂ) * zeta) / (zeta + (t : ℂ))
       = (t : ℂ) * zeta + ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
   have hleft : zeta * (1 + (t : ℂ) * zeta) / (zeta + (t : ℂ))
       = (t : ℂ) * zeta + ((1 - t ^ 2 : ℝ) : ℂ) * zeta / (zeta + (t : ℂ)) := by
     field_simp [hzt]
-    ring
   rw [hleft]
   have hratio : ((1 - t ^ 2 : ℝ) : ℂ) * zeta / (zeta + (t : ℂ))
       = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
@@ -109,8 +109,8 @@ theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
         ring
       _ = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
         rw [← hgeom]
-        field_simp [hden]
-        ring
+        field_simp [hz0, hzS, hS]
+        ring_nf
   rw [hratio]
 
 /-! ### 三、(AL5) 逐项 Weil 叠加三角界 -/
@@ -118,7 +118,7 @@ theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
 /-- **系数 ℓ¹ 可和**：`0≤t<1` ⇒ `Σ_{j<g}t^j ≤ 1/(1−t)`。
     由 `geom_sum_mul`（ℝ 实例）`(1−t)Σ = 1−t^g ≤ 1`。 -/
 theorem geometric_l1 (t : ℝ) (g : ℕ) (ht0 : 0 ≤ t) (ht1 : t < 1) :
-    (∑ _j ∈ Finset.range g, t ^ j) ≤ 1 / (1 - t) := by
+    (∑ j ∈ Finset.range g, t ^ j) ≤ 1 / (1 - t) := by
   have hpos : 0 < 1 - t := by linarith
   have hr : (1 - t) * (∑ j ∈ Finset.range g, t ^ j : ℝ) = 1 - t ^ g := by
     induction g with
@@ -132,8 +132,8 @@ theorem geometric_l1 (t : ℝ) (g : ℕ) (ht0 : 0 ≤ t) (ht1 : t < 1) :
           _ = 1 - t ^ g * t := by ring
   have hpow : 0 ≤ t ^ g := by positivity
   have hle : (1 - t) * (∑ j ∈ Finset.range g, t ^ j : ℝ) ≤ 1 := by linarith
-  rw [le_div_iff₀ hpos]
-  simpa [mul_comm] using hle
+  have hle' : (∑ j ∈ Finset.range g, t ^ j : ℝ) * (1 - t) ≤ 1 := by nlinarith [hle]
+  exact (le_div_iff₀ hpos).2 hle'
 
 /-- **(AL5) 逐项 Weil 叠加界**：若 `∀j, ‖v j‖≤C`（`C` 抽象 `2√p`），
     则 `‖Σ_j c_j v_j‖ ≤ (Σ_j ‖c_j‖)·C`。
@@ -203,7 +203,10 @@ theorem W_holds_for_modulated (g : ℕ) (c v : Fin g → ℂ)
         apply Finset.sum_le_sum; intro j _
         exact hc j
       _ = ∑ j ∈ Finset.range g, t ^ j := by
-        simp [Finset.sum_fin_eq_sum_range]
+        rw [Finset.sum_fin_eq_sum_range]
+        apply Finset.sum_congr rfl
+        intro x hx
+        simp [Finset.mem_range.mp hx]
       _ ≤ 1 / (1 - t) := geometric_l1 t g ht0 ht1
   have hsum : (∑ j : Fin g, ‖c j‖) * C ≤ C / (1 - t) := by
     have hpos : 0 ≤ 1 - t := by linarith
