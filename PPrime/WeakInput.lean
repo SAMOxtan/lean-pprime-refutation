@@ -129,23 +129,25 @@ theorem hLower_of_WAP (a : G → ℝ) (C0 h B : ℝ)
     与 `CoreReduction.weak_input_contradicts` 同构，但把 `hE` 换成
     `hE_of_lambdaPhi_bound` 的性质/连接假设入口，把 `hthr` 换成 `hthr_of_relax` 的两条。
     **不是**实例形态的否定定理；`hA1` 仍是 (P) 第一子句本身，不可证。 -/
-theorem WAP_contradicts (a : G → ℝ) (C0 h : ℝ) (N M : ℝ)
+theorem WAP_contradicts (a : G → ℝ) (C0 h M : ℝ) (N : ℕ)
     (hg : 1 < Fintype.card G)
     (hS : 0 < DCFloor.energy a) (hMass : 0 < DCFloor.mass a)
-    (hB : 0 < M * Real.log N)
+    (hB : 0 < M * Real.log (N : ℝ))
     (hnonneg : ∀ c : G, 0 ≤ a c)
-    (hle : ∀ m : G, a m ≤ M * Real.log N)
+    (hle : ∀ m : G, a m ≤ M * Real.log (N : ℝ))
     (hrelax : 1 + ((Fintype.card G : ℝ) - 1) * C0 * h
-        ≤ 1 + C0 * Real.sqrt (N * Real.log N))
-    (hCross : 1 + C0 * Real.sqrt (N * Real.log N) < DCFloor.mass a / (M * Real.log N))
+        ≤ 1 + C0 * Real.sqrt ((N : ℝ) * Real.log (N : ℝ)))
+    (hCross : 1 + C0 * Real.sqrt ((N : ℝ) * Real.log (N : ℝ)) <
+        DCFloor.mass a / (M * Real.log (N : ℝ)))
     (hA1 : ∀ c : G, c ≠ (1 : G) → |DCFloor.convR a c| ≤ C0 * DCFloor.energy a * h) :
     False := by
-  have hE : DCFloor.energy a ≤ (M * Real.log N) * DCFloor.mass a :=
-    CoreReduction.energy_le_bound_mul_mass a (M * Real.log N) hnonneg hle
+  -- 关键：闭环真的调用「Λ 侧已接上 Mathlib」的定理级 hE，而非抽象引理的平行实例
+  have hE : DCFloor.energy a ≤ (M * Real.log (N : ℝ)) * DCFloor.mass a :=
+    hE_of_lambdaPhi_bound a N M hnonneg hle
   have hthr : 1 + ((Fintype.card G : ℝ) - 1) * C0 * h <
-      DCFloor.mass a / (M * Real.log N) :=
-    hthr_of_relax a C0 h (M * Real.log N) N hrelax hCross
-  exact CoreReduction.weak_input_contradicts a C0 h (M * Real.log N)
+      DCFloor.mass a / (M * Real.log (N : ℝ)) :=
+    hthr_of_relax a C0 h (M * Real.log (N : ℝ)) (N : ℝ) hrelax hCross
+  exact CoreReduction.weak_input_contradicts a C0 h (M * Real.log (N : ℝ))
     hg hS hMass hB hE hthr hA1
 
 end
