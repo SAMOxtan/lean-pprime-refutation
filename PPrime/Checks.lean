@@ -41,6 +41,7 @@ import PPrime.MomentOrder
 import PPrime.CorrelationFourth
 import PPrime.WeilPointGate
 import PPrime.InverseSpectrum
+import PPrime.ResolventSplit
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -318,3 +319,14 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.InverseSpectrum.flat_theta_is_Q
 #print axioms PPrime.InverseSpectrum.cs_energy_trivial
 #print axioms PPrime.InverseSpectrum.energy_method_trivial_bound
+
+-- 笛卡尔分解/黎曼resolvent：eps下界/(AI2)/(AI4)/极点方程/(AI7)/极点实型/正乘子相位
+#print axioms PPrime.ResolventSplit.eps_real_nonneg_lower
+#print axioms PPrime.ResolventSplit.one_add_eps_eq
+#print axioms PPrime.ResolventSplit.rhat_eq_neg_eps_over
+#print axioms PPrime.ResolventSplit.neumann_first_order_bound
+#print axioms PPrime.ResolventSplit.resolvent_pole_eq_zero
+#print axioms PPrime.ResolventSplit.resolvent_eq_pole_sum
+#print axioms PPrime.ResolventSplit.resolvent_pole_is_real
+#print axioms PPrime.ResolventSplit.positive_multiplier_preserves_phase
+#print axioms PPrime.ResolventSplit.theta_hat_phase_carrier
