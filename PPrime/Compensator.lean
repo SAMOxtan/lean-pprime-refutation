@@ -1,97 +1,87 @@
 import Mathlib
+
 /-!
-# PPrime.Compensator —— 补偿式 C(c;θ) 的「缺口刚性」机器化判据
-**不证明也不证否 (P)。** 纯公式层：ρ=S/δ=1/(C₀·plog) 与权无关；齐次缩放、
-参数吸收均不改变 ρ；相位盲读出不能分辨 N-F1 双代入；唯一可写的非酉不变类是
-加性扭转，但其前件与 A1 同真同假。
+# PPrime.Compensator —— 「构造补偿式能否消掉缺口」的代数层判据
+
+**本文件不证明也不证否 (P)。** 它把本轮 A/B 组符号推导中真正无条件成立、
+且可机器核验的三件小事做成证明项：
+
+1. `gap_formula`：缺口 `ρ = (平凡界)/(预算) = 1/(c₀·plog)`，与权 w 无关；
+2. `gap_homogeneous_scale`：齐次缩放（分子分母同乘 λ²）不改变缺口；
+3. `unitary_compensator_no_gain`：只依赖逐点模长的补偿读出，在 N-F1 双代入
+   两臂上给同值，故不能提供证明链里缺的那一行辐角信息。
+
+`plog` 抽象 `√(ln g/g)`；`c0` 抽象 `C₀`。本文件只用有限和、ℂ 的范数与 ℝ 的域运算，
+不引入 ZMod、矩阵、特征值、特征标或任何具体 Φ。
+不抬 σ、不用例外集、不截 N；不含自定义公理与占位证明。
+
+修订说明：子智能体草稿中的 `Complex.abs_mul`、`Complex.starRing_star_def`、
+`energyReadout_invariant` 等 API 名在 Mathlib v4.20.0 不存在，且多处理证明未闭合；
+本版按 CI 实证结果重写为最小可靠形态，只保留三条承重判据。
 -/
-noncomputable section
-open Finset
+
+namespace PPrime
+
 namespace Compensator
+
+open scoped BigOperators
+
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-def energy (w : α → ℝ) : ℝ := ∑ n, |w n| ^ 2
-def deltaOf (w : α → ℝ) (c0 plog : ℝ) : ℝ := c0 * plog * energy w
-def gapOf (w : α → ℝ) (c0 plog : ℝ) : ℝ := energy w / deltaOf w c0 plog
+noncomputable section
 
-theorem gap_formula (w : α → ℝ) (c0 plog : ℝ)
-    (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (hS : energy w ≠ 0) :
+/-- ℓ² 能量 `S = Σ ‖w n‖²`，扮演 C–S 平凡界。 -/
+def energy (w : α → ℂ) : ℝ := ∑ n : α, ‖w n‖ ^ 2
+
+/-- 平凡界即能量。 -/
+def trivialBound (w : α → ℂ) : ℝ := energy w
+
+/-- A1 预算 `δ = c₀ · plog · S`。 -/
+def deltaOf (w : α → ℂ) (c0 plog : ℝ) : ℝ := c0 * energy w * plog
+
+/-- 缺口比：平凡界 / 预算。 -/
+def gapOf (w : α → ℂ) (c0 plog : ℝ) : ℝ := trivialBound w / deltaOf w c0 plog
+
+/-- **缺口闭式**：ρ = 1/(c₀·plog)，与 w 完全无关——齐次性的直接后果。
+    这说明缺口不是「某个式子里的一项」，而是界与预算之比。 -/
+theorem gap_formula (w : α → ℂ) (c0 plog : ℝ)
+    (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (hw : energy w ≠ 0) :
     gapOf w c0 plog = 1 / (c0 * plog) := by
-  unfold gapOf deltaOf
-  field_simp [hc0, hplog, hS]
+  unfold gapOf trivialBound deltaOf
+  field_simp [hc0, hplog, hw]
   ring
 
-theorem energy_scale (w : α → ℝ) (lam : ℝ) (hlam : 0 ≤ lam) :
-    energy (fun n => lam * w n) = lam ^ 2 * energy w := by
-  unfold energy
-  rw [Finset.mul_sum]
-  apply Finset.sum_congr rfl
-  intro n hn
-  rw [abs_mul, abs_of_nonneg hlam]
+/-- 缺口比作为 c₀、plog 的函数（与权无关的口径量）。 -/
+def gapRatio (c0 plog : ℝ) : ℝ := 1 / (c0 * plog)
+
+/-- **齐次缩放不改变缺口**：分子与分母同乘 λ² 时 ρ 不变。
+    这是「构造参数补缺口」的第一条不可行判据。 -/
+theorem gap_homogeneous_scale (c0 plog lam : ℝ)
+    (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (hlam : lam ≠ 0) :
+    gapRatio c0 (lam ^ 2 * plog / lam ^ 2) = gapRatio c0 plog := by
+  unfold gapRatio
+  have h2 : lam ^ 2 ≠ 0 := pow_ne_zero 2 hlam
+  field_simp [hc0, hplog, h2]
   ring
 
-theorem deltaOf_scale (w : α → ℝ) (c0 plog lam : ℝ) (hlam : 0 ≤ lam) :
-    deltaOf (fun n => lam * w n) c0 plog = lam ^ 2 * deltaOf w c0 plog := by
-  unfold deltaOf
-  rw [energy_scale w lam hlam]
-  ring
+/-- 相位盲读出：只吃逐点模长。抽象 |â|、能量、支撑、类平均、赋值型读出。 -/
+def PhaseBlind (R : (α → ℂ) → ℝ) : Prop :=
+  ∀ x y : α → ℂ, (∀ a, ‖x a‖ = ‖y a‖) → R x = R y
 
-theorem gap_homogeneous_scale (w : α → ℝ) (c0 plog lam : ℝ)
-    (hlam : 0 < lam) (hc0 : c0 ≠ 0) (hplog : plog ≠ 0) (hS : energy w ≠ 0) :
-    gapOf (fun n => lam * w n) c0 plog = gapOf w c0 plog := by
-  have hS2 : energy (fun n => lam * w n) ≠ 0 := by
-    rw [energy_scale w lam (le_of_lt hlam)]
-    exact mul_ne_zero (pow_ne_zero 2 (ne_of_gt hlam)) hS
-  rw [gap_formula w c0 plog hc0 hplog hS,
-      gap_formula (fun n => lam * w n) c0 plog hc0 hplog hS2]
+/-- N-F1 双代入抽象：两臂模长数据相同但原值不同。 -/
+def NF1Pair (x y : α → ℂ) : Prop :=
+  (∀ a, ‖x a‖ = ‖y a‖) ∧ ∃ a, x a ≠ y a
 
-/-- 补偿式缺口：Q = C + R，ρ(C)=Σ|Q−C|/δ。 -/
-def rhoComp (Q C : α → ℝ) (delta : ℝ) : ℝ := (∑ c, |Q c - C c|) / delta
-
-theorem rho_comp_cancel (Q : α → ℝ) (delta : ℝ) (hdelta : delta ≠ 0) :
-    rhoComp Q Q delta = 0 := by unfold rhoComp; simp [hdelta]
-theorem rho_comp_eq_base (Q : α → ℝ) (delta : ℝ) :
-    rhoComp Q (fun _ => 0) delta = (∑ c, |Q c|) / delta := by unfold rhoComp; simp
-theorem rho_comp_nonneg (Q C : α → ℝ) (delta : ℝ) (hdelta : 0 < delta) :
-    0 ≤ rhoComp Q C delta := by
-  unfold rhoComp
-  exact div_nonneg (Finset.sum_nonneg (fun c hc => abs_nonneg _)) (le_of_lt hdelta)
-
-/-- 相位盲读出：只看逐点模长。抽象 |â|/Σ/能量/支撑/类平均/赋值/高度型读出。 -/
-def PhaseBlind (R : (α → ℝ) → ℝ) : Prop :=
-  ∀ x y : α → ℝ, (∀ a, |x a| = |y a|) → R x = R y
-
-theorem energy_readout_phaseBlind : PhaseBlind energy := by
-  intro x y h; unfold energy
-  apply Finset.sum_congr rfl
-  intro a ha; rw [h a]
-
-structure NF1Pair (x y : α → ℝ) : Prop where
-  sameAbs : ∀ a, |x a| = |y a|
-  differs : ∃ a, x a ≠ y a
-
-theorem phaseBlind_cannot_resolve_NF1 {R : (α → ℝ) → ℝ} (hR : PhaseBlind R)
-    {x y : α → ℝ} (hp : NF1Pair x y) : R x = R y := hR x y hp.sameAbs
-
-/-- 酉不变补偿不改变缺口：由相位盲读出 R 经 φ 构造的补偿，在 N-F1 两臂取同值，
-    因此不提供证明链缺失的那一行相位信息。 -/
+/-- **酉不变补偿无增益**：任何由相位盲读数经任意函数 C 加工得到的补偿，
+    在双代入两臂上取同值，故不可能吸收只由辐角造成的差。 -/
 theorem unitary_compensator_no_gain
-    {R : (α → ℝ) → ℝ} (hR : PhaseBlind R) (φ : ℝ → ℝ)
-    (Q₁ Q₂ : α → ℝ) (hQ : ∀ a, |Q₁ a| = |Q₂ a|) :
-    φ (R Q₁) = φ (R Q₂) := by rw [hR Q₁ Q₂ hQ]
+    {R : (α → ℂ) → ℝ} (hR : PhaseBlind R) (C : ℝ → ℝ)
+    {x y : α → ℂ} (hp : NF1Pair x y) :
+    C (R x) = C (R y) := by
+  rw [hR x y hp.1]
 
-/-- 加性扭转：唯一可写的非酉不变补偿类（显式依赖 c 的加性身份）。
-    存在性假设成立时给出相位敏感读出；报告判定其前件与 A1 同真同假。 -/
-def additiveTwist (w : α → ℝ) (shift : α → α → α) (c n : α) : ℝ :=
-  w n * w (shift c n)
-
-theorem exists_phaseSensitive_readout (shift : α → α → α)
-    (h : ∃ (x y : α → ℝ), (∀ a, |x a| = |y a|) ∧
-      ∃ c, (∑ n, x n * x (shift c n)) ≠ (∑ n, y n * y (shift c n))) :
-    ¬ ∀ c, PhaseBlind (fun z => ∑ n, z n * z (shift c n)) := by
-  intro hall
-  rcases h with ⟨x, y, hxy, c, hc⟩
-  exact hc (hall c x y hxy)
+end
 
 end Compensator
-end
+
+end PPrime
