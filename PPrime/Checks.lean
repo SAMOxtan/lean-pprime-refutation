@@ -23,6 +23,7 @@ import PPrime.HeterogeneousReadout
 import PPrime.BilinearLock
 import PPrime.BilinearSide
 import PPrime.DCFloor
+import PPrime.MovingEndpoint
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -169,3 +170,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.DCFloor.centered_sum_eq_zero
 #print axioms PPrime.DCFloor.dcFloor_contradicts_lower
 #print axioms PPrime.DCFloor.abs_mass_le_sqrt_necessary
+
+-- 移动端点量词接口（Huang–Li moving-cut 修补的无条件内核，不证明也不证否 (P)）
+#print axioms PPrime.MovingEndpoint.pointwise_decomp
+#print axioms PPrime.MovingEndpoint.sum_partial_eq_total_sub_tail
+#print axioms PPrime.MovingEndpoint.trunc_all_eq_total
+#print axioms PPrime.MovingEndpoint.uniform_endpoint_control
+#print axioms PPrime.MovingEndpoint.endpoint_only_not_enough
