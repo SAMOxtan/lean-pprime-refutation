@@ -44,6 +44,7 @@ import PPrime.InverseSpectrum
 import PPrime.ResolventSplit
 import PPrime.ModulatedModel
 import PPrime.ExplicitFormula
+import PPrime.ZeroResonance
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -352,3 +353,15 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExplicitFormula.dc_term_from_pole
 #print axioms PPrime.ExplicitFormula.pair_constraint_delta
 #print axioms PPrime.ExplicitFormula.theta_is_phase_of_pair
+
+-- 零点共振轮：双和分裂/对角模方层/配对δ/群消元/随机型/结构型IP/C-S/矩sup/闭环消费/对角主导
+#print axioms PPrime.ZeroResonance.sum_product_split
+#print axioms PPrime.ZeroResonance.diag_is_modulus_layer
+#print axioms PPrime.ZeroResonance.pair_delta_internal
+#print axioms PPrime.ZeroResonance.group_cancel_right
+#print axioms PPrime.ZeroResonance.T4_offdiag_small_bound
+#print axioms PPrime.ZeroResonance.structural_IP_lower
+#print axioms PPrime.ZeroResonance.sq_sum_le_card_mul_sum_sq
+#print axioms PPrime.ZeroResonance.zeros_sup_le_moment
+#print axioms PPrime.ZeroResonance.moment_to_target_chain
+#print axioms PPrime.ZeroResonance.offdiag_mean_zero_implies_diag_equality
