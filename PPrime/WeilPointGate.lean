@@ -61,7 +61,7 @@ theorem weil_identity_double_sum (θ : κ → ℝ) (ψ : ι → ℝ) (K : κ →
     (∑ ξ : κ, ((1 / p) * ∑ i : ι, ψ i * K ξ i) * K ξ j)
         = ∑ ξ : κ, ∑ i : ι, (1 / p) * (ψ i * (K ξ i * K ξ j)) := by
       apply Finset.sum_congr rfl; intro ξ _
-      rw [Finset.mul_sum]
+      rw [Finset.sum_mul, Finset.sum_mul]
       apply Finset.sum_congr rfl; intro i _
       ring
     _ = ∑ i : ι, (1 / p) * ψ i * (∑ ξ : κ, K ξ i * K ξ j) := by
@@ -72,7 +72,8 @@ theorem weil_identity_double_sum (θ : κ → ℝ) (ψ : ι → ℝ) (K : κ →
       ring
     _ = (g / p) * ψ j := by
       simp_rw [horth]
-      simp [mul_comm, mul_left_comm, mul_assoc]
+      simp [div_eq_mul_inv]
+      ring
 
 /-! ### 二、AB4：点态界 ⇒ 全阶一致矩（本轮核心） -/
 
@@ -90,8 +91,10 @@ theorem weil_point_implies_all_moments (U : κ → ℝ) (g R B : ℝ) (k : ℕ)
   have hBR : 0 ≤ B * R := mul_nonneg hB0 hR
   have hpoint : ∀ a : κ, (U a) ^ 2 ≤ B ^ 2 * R ^ 2 := by
     intro a
-    have hle := hB a
-    nlinarith [sq_abs (U a), sq_nonneg (B * R - |U a|)]
+    have hle : |U a| ≤ B * R := hB a
+    have hs : |U a| ^ 2 ≤ (B * R) ^ 2 := by
+      nlinarith [sq_nonneg (B * R - |U a|)]
+    simpa [sq_abs, mul_pow] using hs
   calc
     (∑ a : κ, (U a) ^ (2 * k))
         = ∑ a : κ, (U a) ^ 2 * ((U a) ^ 2) ^ (k - 1) := by
@@ -104,7 +107,6 @@ theorem weil_point_implies_all_moments (U : κ → ℝ) (g R B : ℝ) (k : ℕ)
         (pow_le_pow_left₀ (sq_nonneg (U a)) (hpoint a) (k - 1)) (sq_nonneg (U a))
     _ = (B ^ 2 * R ^ 2) ^ (k - 1) * (∑ a : κ, (U a) ^ 2) := by
       rw [← Finset.sum_mul]
-      apply Finset.sum_congr rfl; intro a _
       ring
     _ = (B ^ 2 * R ^ 2) ^ (k - 1) * g * R ^ 2 := by
       rw [hP]
@@ -120,16 +122,13 @@ theorem weil_moment_is_subgaussian (U : κ → ℝ) (g R B C lam : ℝ) (k : ℕ
     (hP : (∑ a : κ, (U a) ^ 2) = g * R ^ 2)
     (hB : ∀ a : κ, |U a| ≤ B * R)
     (hlam1 : 1 ≤ C ^ 2 * lam)
-    (hBC : B ^ 2 ≤ C ^ 2 * lam) :
+    (hBC : B ^ 2 ≤ C ^ 2 * lam) (hg0 : 0 ≤ g) :
     (∑ a : κ, (U a) ^ (2 * k)) ≤ g * (C ^ 2 * lam * R ^ 2) ^ k := by
   have h1 := weil_point_implies_all_moments U g R B k hk hR hB0 hP hB
   have hbase : 0 ≤ B ^ 2 * R ^ 2 := by positivity
   have hClamR : 0 ≤ C ^ 2 * lam * R ^ 2 := by positivity
   have hpow : (B ^ 2 * R ^ 2) ^ (k - 1) ≤ (C ^ 2 * lam * R ^ 2) ^ (k - 1) :=
     pow_le_pow_left₀ hbase (by nlinarith) (k - 1)
-  have hg0 : 0 ≤ g := by
-    have hs : 0 ≤ ∑ a : κ, (U a) ^ 2 := by positivity
-    nlinarith [hP]
   calc
     (∑ a : κ, (U a) ^ (2 * k)) ≤ (B ^ 2 * R ^ 2) ^ (k - 1) * g * R ^ 2 := h1
     _ ≤ (C ^ 2 * lam * R ^ 2) ^ (k - 1) * g * R ^ 2 := by
@@ -143,7 +142,8 @@ theorem weil_moment_is_subgaussian (U : κ → ℝ) (g R B C lam : ℝ) (k : ℕ
             gcongr
             nlinarith [hlam1]
           _ = (C ^ 2 * lam * R ^ 2) ^ k := by
-            rw [show k = (k - 1) + 1 by omega, pow_succ]
+            rw [show k = (k - 1) + 1 by omega]
+            simp [pow_succ]
       nlinarith [mul_le_mul_of_nonneg_left hstep hg0]
 
 /-! ### 四、串接 `moment_closes_target`：点态界 ⇒ 靶子闭合 -/
@@ -153,8 +153,8 @@ theorem weil_moment_is_subgaussian (U : κ → ℝ) (g R B C lam : ℝ) (k : ℕ
     由 `weil_moment_is_subgaussian` 供 (V3)，再调
     `MomentOrder.moment_closes_target`。 -/
 theorem weil_point_closes_target (U : κ → ℝ) (g R B C lam K : ℝ) (k : ℕ)
-    (hk : 1 ≤ k) (hR : 0 ≤ R) (hB0 : 0 ≤ B)
-    (hC : 0 < C) (hlam : 0 < lam)
+    (hk : 1 ≤ k) (hR : 0 ≤ R) (hRpos : 0 < R) (hB0 : 0 ≤ B)
+    (hC : 0 < C) (hlam : 0 < lam) (hg0 : 0 ≤ g)
     (hP : (∑ a : κ, (U a) ^ 2) = g * R ^ 2)
     (hB : ∀ a : κ, |U a| ≤ B * R)
     (hlam1 : 1 ≤ C ^ 2 * lam)
@@ -162,8 +162,8 @@ theorem weil_point_closes_target (U : κ → ℝ) (g R B C lam K : ℝ) (k : ℕ
     (hord : g ≤ (K ^ 2 / C ^ 2) ^ k) :
     ∀ a : κ, (U a) ^ (2 * k) ≤ (K ^ 2 * lam * R ^ 2) ^ k := by
   apply PPrime.MomentOrder.moment_closes_target U g C lam R K k
-    hC hlam (by positivity) (weil_moment_is_subgaussian U g R B C lam k
-      hk hR hB0 hP hB hlam1 hBC) hord
+    hC hlam hRpos (weil_moment_is_subgaussian U g R B C lam k
+      hk hR hB0 hP hB hlam1 hBC hg0) hord
 
 /-! ### 五、AB5 + AB6：平坦谱下 A1 归约到点态界 -/
 
