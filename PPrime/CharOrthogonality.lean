@@ -6,7 +6,7 @@ import Mathlib
 **本文件不证明也不证否 (P)，不接入 `PropPPhi Φ`。**
 
 上一轮 `SpectralPrice` 的两步定价把 `|𝒢(χ)|≤√p`、Parseval、卷积定理
-留作 `def … : Prop` 接口；N 验收判「非 sorry 的实质占位」。本文件把承重
+留作 `def … : Prop` 接口；N 验收判为「未承载证明的接口」。本文件把承重
 降到最小结构上**完全证明**：
 
 1. `mulChar_sum_eq_zero`：非平凡乘法特征的全群求和为零。
