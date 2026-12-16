@@ -40,6 +40,7 @@ import PPrime.IntermediateBridge
 import PPrime.MomentOrder
 import PPrime.CorrelationFourth
 import PPrime.WeilPointGate
+import PPrime.InverseSpectrum
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -308,3 +309,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.WeilPointGate.weil_moment_is_subgaussian
 #print axioms PPrime.WeilPointGate.weil_point_closes_target
 #print axioms PPrime.WeilPointGate.flat_spectrum_A1_reduction
+
+-- 逆谱权：Fourier配对/(AF4)卷积恒等式/平坦谱退化/(AF6)能量平凡界
+#print axioms PPrime.InverseSpectrum.invSpec_fourier
+#print axioms PPrime.InverseSpectrum.specInv_fourier
+#print axioms PPrime.InverseSpectrum.theta_hat_eq_conv
+#print axioms PPrime.InverseSpectrum.flat_invSpec_is_delta
+#print axioms PPrime.InverseSpectrum.flat_theta_is_Q
+#print axioms PPrime.InverseSpectrum.cs_energy_trivial
+#print axioms PPrime.InverseSpectrum.energy_method_trivial_bound
