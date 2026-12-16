@@ -76,9 +76,9 @@ theorem unit_root_geom (zeta : ℂ) (t : ℝ) (g : ℕ)
   have hu : (-(t : ℂ) * zeta⁻¹) ^ g = (-(t : ℂ)) ^ g := by
     rw [mul_pow, inv_pow, hz]
     simp
-  have hden : 1 - (-(t : ℂ) * zeta⁻¹) = 1 + (t : ℂ) * zeta⁻¹ := by ring
-  rw [hden] at h
-  simpa [hu] using h
+  rw [show 1 - (-(t : ℂ) * zeta⁻¹) = 1 + (t : ℂ) * zeta⁻¹ by ring] at h
+  rw [hu] at h
+  exact h
 
 /-! ### 二、(AL3)：相位比的有限分式恒等式 -/
 
@@ -101,10 +101,16 @@ theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
       = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
     have hzden : zeta + (t : ℂ) = zeta * (1 + (t : ℂ) * zeta⁻¹) := by
       field_simp [hz0]
-      ring
-    rw [hzden, hgeom]
-    field_simp [hz0, hzt, hden]
-    ring
+    calc
+      ((1 - t ^ 2 : ℝ) : ℂ) * zeta / (zeta + (t : ℂ))
+          = ((1 - t ^ 2 : ℝ) : ℂ) / (1 + (t : ℂ) * zeta⁻¹) := by
+        rw [hzden]
+        field_simp [hz0]
+        ring
+      _ = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
+        rw [← hgeom]
+        field_simp [hden]
+        ring
   rw [hratio]
 
 /-! ### 三、(AL5) 逐项 Weil 叠加三角界 -/
@@ -126,7 +132,8 @@ theorem geometric_l1 (t : ℝ) (g : ℕ) (ht0 : 0 ≤ t) (ht1 : t < 1) :
           _ = 1 - t ^ g * t := by ring
   have hpow : 0 ≤ t ^ g := by positivity
   have hle : (1 - t) * (∑ j ∈ Finset.range g, t ^ j : ℝ) ≤ 1 := by linarith
-  exact (le_div_iff₀ hpos).mpr (by simpa [mul_comm] using hle)
+  rw [le_div_iff₀ hpos]
+  simpa [mul_comm] using hle
 
 /-- **(AL5) 逐项 Weil 叠加界**：若 `∀j, ‖v j‖≤C`（`C` 抽象 `2√p`），
     则 `‖Σ_j c_j v_j‖ ≤ (Σ_j ‖c_j‖)·C`。
@@ -146,28 +153,14 @@ theorem orbit_weil_bound {ι : Type*} [Fintype ι] (c v : ι → ℂ) (C : ℝ)
 
 /-- **B 的显式常数层**：`0≤t<1`、`D=1−t^g>0` ⇒
     `t + (1+t)/D ≤ (1+2t)/D`，即 `B=2[t+(1+t)/D] ≤ 2(1+2t)/D`。 -/
-theorem B_is_constant (t D : ℝ) (ht0 : 0 ≤ t) (ht1 : t < 1) (hD : 0 < D) :
+theorem B_is_constant (t D : ℝ) (ht0 : 0 ≤ t) (ht1 : t < 1)
+    (hD : 0 < D) (hDle : D ≤ 1) :
     t + (1 + t) / D ≤ (1 + 2 * t) / D := by
-  have hmul : t * D ≤ t := by
-    have hDle : D ≤ 1 := by linarith
-    nlinarith
+  have hmul : t * D ≤ t := by nlinarith
   have hstep : (t + (1 + t) / D) * D ≤ 1 + 2 * t := by
     field_simp [hD.ne']
     nlinarith
   exact (le_div_iff₀ hD).mpr (by simpa [mul_comm, mul_left_comm, mul_assoc] using hstep)
-
-/-- **(W) 在调制模型上成立**：抽象常数层组合。
-    设 `α=g/p`、`C=2√p`、`R=√g`（显式前件 `hαC : α·C = 2·R`），
-    `B=2(1+2t)/D`，`lam=√ln g` 抽象，且 `B≤C₀·lam`，
-    则 `∀a, ‖θ̂(a)‖ ≤ B·R ≤ C₀·lam·R`。
-    承载：Weil 逐项界 + 系数 ℓ¹ + 三角控制 ⇒ (W)，**不需要反相相位**。 -/
-theorem W_holds_for_modulated (thetaHat : ι → ℂ) (B R C₀ lam : ℝ)
-    (hB0 : 0 ≤ B) (hR : 0 ≤ R)
-    (hW : ∀ a : ι, ‖thetaHat a‖ ≤ B * R)
-    (hBC : B ≤ C₀ * lam) :
-    ∀ a : ι, ‖thetaHat a‖ ≤ C₀ * lam * R := by
-  intro a
-  exact le_trans (hW a) (by gcongr)
 
 /-! ### 四、`AK` 要求的机器化：r̂ 实 ⇒ r 侧无复相位 -/
 
@@ -185,8 +178,7 @@ theorem rhat_is_real (w S : ℝ) (hw : 0 < w) (hS : 0 < S) :
   constructor
   · unfold modRhat modEps
     rw [show 1 + (w / S - 1) = w / S by ring]
-    field_simp [hw.ne', hS.ne']
-    ring
+    field_simp [hw.ne', hS.ne'] <;> ring_nf <;> simp [hw.ne', hS.ne']
   · simp
 
 /-! ### 五、(W) 的真正组合证明：消费前三条定理，非 `hW` 壳 -/
