@@ -109,7 +109,7 @@ theorem fourth_moment_insufficient (g C lam R K : ℝ)
 /-- 若阶数条件 `g ≤ (K²/C²)^k` 成立（k≈ln g），且 `2k` 阶矩满足
     次高斯型界，则每个点的 `2k` 次幂被目标幅度的 `2k` 次幂控制：
     `∀a, U(a)^{2k} ≤ (K²·lam·R²)^k`。开 `2k` 次根即
-    `|U(a)| ≤ K√lam·R`（差常数因子 `g^{1/(2k)}≈e`，已吸收进 K）。
+    `|U(a)| ≤ K√lam·R`（差常数因子 `g^{1/(2k)}≈√e`，已吸收进 K）。
     这是 (V3)+(V4) 的 Lean 形态。 -/
 theorem moment_closes_target (U : κ → ℝ) (g C lam R K : ℝ) (k : ℕ)
     (hC : 0 < C) (hlam : 0 < lam) (hR : 0 < R)
