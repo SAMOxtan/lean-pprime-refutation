@@ -149,14 +149,22 @@ theorem T4_offdiag_small_bound (D E : ℝ) (hD : 0 ≤ D) (hE : |E| ≤ D ^ 2) :
     承载「结构型共振 ⇒ `IP(Q)` 有下界 ⇒ (P♯) 高斯平坦性失败」；
     **撤回**初稿「⇒ A1 假」的越界强结论（见 AR §三）。 -/
 theorem structural_IP_lower (T D g : ℝ) (hD : 0 < D) (hg : 0 < g)
-    (hT : g * D ^ 2 ≤ T) :
+    (hg1 : 1 ≤ g) (hT : g * D ^ 2 ≤ T) :
     1 / g ^ 2 ≤ (T / g ^ 3) / (D / g) ^ 2 := by
   have hsimp : (T / g ^ 3) / (D / g) ^ 2 = T / (g * D ^ 2) := by
     field_simp [hD.ne', hg.ne']
     ring
   rw [hsimp]
-  rw [le_div_iff₀ (mul_pos hg (sq_pos_of_pos hD))]
-  simpa [mul_assoc] using hT
+  apply (le_div_iff₀ (mul_pos hg (sq_pos_of_pos hD))).2
+  have hg2pos : 0 < g ^ 2 := sq_pos_of_pos hg
+  have hg2 : 1 ≤ g ^ 2 := by nlinarith [sq_nonneg (g - 1), mul_self_nonneg g]
+  have hinv : 1 / g ^ 2 ≤ 1 := (div_le_iff₀ hg2pos).2 (by simpa using hg2)
+  have hgd : 0 ≤ g * D ^ 2 := by positivity
+  calc
+    (1 / g ^ 2) * (g * D ^ 2) ≤ 1 * (g * D ^ 2) :=
+      mul_le_mul_of_nonneg_right hinv hgd
+    _ = g * D ^ 2 := by ring
+    _ ≤ T := hT
 
 /-! ### 四、(AR4) 临界线积分落层：C–S 有限和形态 -/
 
@@ -165,7 +173,20 @@ theorem structural_IP_lower (T D g : ℝ) (hD : 0 < D) (hg : 0 < g)
     并给「`I` 项单独超预算 ⇒ 必须与 `Q^{zp}` 相消」的必要条件。 -/
 theorem sq_sum_le_card_mul_sum_sq {ι : Type*} [Fintype ι] (f : ι → ℝ) :
     (∑ i : ι, f i) ^ 2 ≤ (Fintype.card ι : ℝ) * ∑ i : ι, (f i) ^ 2 := by
-  simpa using (Finset.sum_sq_le_card_mul_sum_sq (Finset.univ) f)
+  classical
+  have haux : ∀ (s : Finset ι),
+      (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
+    intro s
+    induction s using Finset.induction_on with
+    | empty => simp
+    | @insert a s ha ih =>
+        rw [Finset.sum_insert ha, Finset.sum_insert ha,
+          Finset.card_insert_of_notMem ha]
+        have hn : 0 ≤ (s.card : ℝ) := by positivity
+        have hT : 0 ≤ ∑ i ∈ s, (f i) ^ 2 := by positivity
+        have hsq : 0 ≤ ((s.card : ℝ) * f a - ∑ i ∈ s, f i) ^ 2 := sq_nonneg _
+        nlinarith
+  simpa using haux (Finset.univ)
 
 /-! ### 五、(AR8) sup 端与矩阶链 -/
 
