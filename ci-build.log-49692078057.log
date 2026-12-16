@@ -1,0 +1,779 @@
+⚠ [6783/6804] Built PPrime.FourierSquareReading
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:56:0: automatically included section variable(s) unused in theorem 'PPrime.sum_inv_g':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:66:0: automatically included section variable(s) unused in theorem 'PPrime.hat_eq_sum_conj':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:75:0: automatically included section variable(s) unused in theorem 'PPrime.hat_inv_eq_sum':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6784/6805] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6785/6806] Built PPrime.GroupU
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:50:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.sum_inv':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:54:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.sum_inv_mul':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.estar_three_term':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:91:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.estar_self_pair':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6786/6806] Built PPrime.AddCharDecomp
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:145:0: automatically included section variable(s) unused in theorem 'PPrime.hat_trivial_eq_total':
+  [AddCommGroup A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:166:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:167:6: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖Bfreq S w k‖
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:169:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:170:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:173:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖Bfreq S w k‖
+✔ [6787/6806] Built PPrime.SparkGate
+✔ [6788/6807] Built PPrime.Statement
+✔ [6789/6808] Built PPrime.CouplingBarrier
+⚠ [6790/6808] Built PPrime.FourierIdentity
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierIdentity.lean:29:0: automatically included section variable(s) unused in theorem 'PPrime.sum_convolution_char_eq_sq':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6792/6810] Built PPrime.FiberGate
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:31:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ Finset.univ.filter (fun i => f i = k), w i
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:33:0: automatically included section variable(s) unused in theorem 'PPrime.fiberPart_eq_sum_ite':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:49:6: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ Finset.univ.erase k0, fiberPart f w k
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.sum_le_card_mul_bound':
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [6793/6810] Building PPrime.Compensator
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Compensator.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Compensator.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/Compensator.c --json
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:31:31: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:31:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.abs', which is 'noncomputable'
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:34:36: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:34:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.abs', which is 'noncomputable'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:37:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'PPrime.Compensator.energy', and it does not have executable code
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:40:4: failed to compile definition, compiler IR check failed at 'PPrime.Compensator.deltaOf._rarg'. Error: depends on declaration 'PPrime.Compensator.energy', which has no executable code; consider marking definition as 'noncomputable'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:43:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:49:2: Try this: ring_nf
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:46:41: unsolved goals
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℂ
+c0 plog : ℝ
+hc0 : c0 ≠ 0
+hplog : plog ≠ 0
+⊢ energy w * c0 * plog * (energy w)⁻¹ * c0⁻¹ * plog⁻¹ = 1
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:54:61: unused variable `hlam`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:63:13: unknown constant 'Complex.abs_mul'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:64:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ i ∈ ?s, ?f i * ?a
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℂ
+lam : ℝ
+⊢ ∑ x, (↑lam * w x).abs ^ 2 = lam ^ 2 * ∑ n, (w n).abs ^ 2
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:70:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  trivialBound fun n => ↑?lam * ?w n
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℂ
+c0 plog lam : ℝ
+⊢ (c0 * energy fun n => ↑lam * w n) * plog = lam ^ 2 * (c0 * energy w * plog)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:74:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.gap_homogeneous_general':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:75:5: unused variable `hdb`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:83:8: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:82:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Complex.abs', which is 'noncomputable'
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:86:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.rho_comp_cancel':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:86:49: unused variable `hdelta`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:93:41: `Complex.abs` has been deprecated: use the norm instead
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:92:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.rho_comp_eq_base':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:98:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.rho_comp_nonneg':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:115:33: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:115:57: unknown constant 'Complex.starRing.star'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:117:13: unknown constant 'Complex.starRing_star_def'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:118:33: function expected at
+  σ
+term has type
+  ?m.7065 ≃ ?m.7065
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:115:90: unsolved goals
+w : ?m.7065 → ℂ
+σ : ?m.7065 ≃ ?m.7065
+⊢ ↑(∑ n, w n * sorry).abs = ↑(∑ n, (w ∘ ⇑σ) n * sorry).abs
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:125:39: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:125:35: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.10553
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:138:8: unknown identifier 'energyReadout_invariant'
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:142:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.unitary_compensator_no_gain':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:143:29: unused variable `hdelta`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:152:53: unexpected token 'variable'; expected 'lemma'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:170:18: application type mismatch
+  hinv w
+argument
+  w
+has type
+  α → ℂ : Type u_1
+but is expected to have type
+  ℕ → ℂ : Type
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:179:11: `Complex.abs` has been deprecated: use the norm instead
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:179:44: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:181:16: tactic 'rfl' failed, the left-hand side
+  univ
+is not definitionally equal to the right-hand side
+  σ c
+case hi
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+Q : α → ℂ
+σ : α ≃ α
+c : α
+hc : c ∈ univ
+⊢ σ c ∈ univ
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:179:75: unsolved goals
+case h
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+Q : α → ℂ
+σ : α ≃ α
+⊢ ∀ a ∈ univ, (Q a).abs ^ 2 = (Q (σ (σ a))).abs ^ 2
+error: Lean exited with code 1
+⚠ [6794/6810] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✖ [6795/6810] Building PPrime.Interpolation
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Interpolation.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/Interpolation.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/Interpolation.c --json
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:43:39: unsolved goals
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℝ
+c0 plog : ℝ
+hc0 : c0 ≠ 0
+hplog : plog ≠ 0
+hS : trivBound w ≠ 0
+⊢ trivBound w * (c0 * plog) = c0 * plog * trivBound w
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:48:0: automatically included section variable(s) unused in theorem 'PPrime.Interpolation.trivBound_scale':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:67:2: simp made no progress
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:93:30: unknown constant 'Real.rpow_ne_zero_of_ne_zero'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:108:64: unsolved goals
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℝ
+B0 c0 plog : ℝ
+hc0 : c0 ≠ 0
+hplog : plog ≠ 0
+hS : trivBound w ≠ 0
+⊢ B0 * c0⁻¹ * (trivBound w)⁻¹ = B0 * c0⁻¹ * (trivBound w)⁻¹ * plog⁻¹
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:129:47: application type mismatch
+  Real.rpow_le_rpow_of_exponent_ge (le_of_lt hpl)
+argument
+  le_of_lt hpl
+has type
+  0 ≤ plog : Prop
+but is expected to have type
+  0 < θ : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:131:57: application type mismatch
+  le_of_lt hpl
+argument
+  hpl
+has type
+  0 < plog : Prop
+but is expected to have type
+  1 < ?m.6077 : Prop
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:141:0: automatically included section variable(s) unused in theorem 'PPrime.Interpolation.triangle_bucket':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:154:33: typeclass instance problem is stuck, it is often due to metavariables
+  OrderTop ?m.13952
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:157:59: unknown constant 'Finset.nonneg_sum'
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:167:0: automatically included section variable(s) unused in theorem 'PPrime.Interpolation.absorb_delta_invariant':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:177:6: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  c0 * trivBound w * plog
+α : Type u_1
+inst✝¹ : Fintype α
+inst✝ : DecidableEq α
+w : α → ℝ
+c0 plog t : ℝ
+hc0 : c0 ≠ 0
+hplog : plog ≠ 0
+ht : t ≠ 0
+hS : trivBound w ≠ 0
+⊢ trivBound w / (c0 * t * (plog / t) * trivBound w) = trivBound w / (c0 * plog * trivBound w)
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:205:10: tactic 'apply' failed, failed to unify
+  ?a * ?b ≤ ?a * ?c
+with
+  |1 / ↑(Fintype.card β)| * |∑ k, kern k c * B k| ≤ 1 / ↑(Fintype.card β) * ∑ k, |kern k c| * |B k|
+α : Type u_1
+inst✝² : Fintype α
+inst✝¹ : DecidableEq α
+β : Type u_2
+inst✝ : Fintype β
+B : β → ℝ
+kern : β → α → ℝ
+δ : ℝ
+hB : ∀ (k : β), |B k| ≤ δ
+hkern : ∀ (c : α), ∑ k, |kern k c| ≤ ↑(Fintype.card β)
+hN : 0 ≤ ↑(Fintype.card β)
+c : α
+⊢ |1 / ↑(Fintype.card β)| * |∑ k, kern k c * B k| ≤ 1 / ↑(Fintype.card β) * ∑ k, |kern k c| * |B k|
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:211:63: Try this: ring_nf
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:211:60: unsolved goals
+α : Type u_1
+inst✝² : Fintype α
+inst✝¹ : DecidableEq α
+β : Type u_2
+inst✝ : Fintype β
+B : β → ℝ
+kern : β → α → ℝ
+δ : ℝ
+hB : ∀ (k : β), |B k| ≤ δ
+hkern : ∀ (c : α), ∑ k, |kern k c| ≤ ↑(Fintype.card β)
+hN : 0 ≤ ↑(Fintype.card β)
+c : α
+⊢ (↑(Fintype.card β))⁻¹ * ∑ x, |kern x c| * δ = (↑(Fintype.card β))⁻¹ * δ * ∑ k, |kern k c|
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:214:73: unknown identifier 'le_of_path'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:214:59: unsolved goals
+α : Type u_1
+inst✝² : Fintype α
+inst✝¹ : DecidableEq α
+β : Type u_2
+inst✝ : Fintype β
+B : β → ℝ
+kern : β → α → ℝ
+δ : ℝ
+hB : ∀ (k : β), |B k| ≤ δ
+hkern : ∀ (c : α), ∑ k, |kern k c| ≤ ↑(Fintype.card β)
+hN : 0 ≤ ↑(Fintype.card β)
+c : α
+⊢ 0 ≤ ?m.24380
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:212:65: unsolved goals
+α : Type u_1
+inst✝² : Fintype α
+inst✝¹ : DecidableEq α
+β : Type u_2
+inst✝ : Fintype β
+B : β → ℝ
+kern : β → α → ℝ
+δ : ℝ
+hB : ∀ (k : β), |B k| ≤ δ
+hkern : ∀ (c : α), ∑ k, |kern k c| ≤ ↑(Fintype.card β)
+hN : 0 ≤ ↑(Fintype.card β)
+c : α
+⊢ 1 / ↑(Fintype.card β) * δ * ∑ k, |kern k c| ≤ 1 / ↑(Fintype.card β) * δ * ↑(Fintype.card β)
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:215:13: unsolved goals
+α : Type u_1
+inst✝² : Fintype α
+inst✝¹ : DecidableEq α
+β : Type u_2
+inst✝ : Fintype β
+B : β → ℝ
+kern : β → α → ℝ
+δ : ℝ
+hB : ∀ (k : β), |B k| ≤ δ
+hkern : ∀ (c : α), ∑ k, |kern k c| ≤ ↑(Fintype.card β)
+hN : 0 ≤ ↑(Fintype.card β)
+c : α
+⊢ δ * ↑(Fintype.card β) / ↑(Fintype.card β) = δ
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:224:30: typeclass instance problem is stuck, it is often due to metavariables
+  PosMulMono ?m.22175
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:229:13: unsolved goals
+β : Type u_2
+inst✝ : Fintype β
+f : β → ℝ
+M : ℝ
+hf : ∀ (k : β), |f k| ≤ M
+⊢ ↑(Fintype.card β) * M / ↑(Fintype.card β) = M
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:246:47: application type mismatch
+  Real.rpow_lt_rpow_of_exponent_lt hpl
+argument
+  hpl
+has type
+  0 < plog : Prop
+but is expected to have type
+  1 < ?m.13443 : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:249:31: application type mismatch
+  mul_lt_mul_of_pos_left hpow
+argument
+  hpow
+has type
+  plog ^ (1 : ℕ) < plog ^ θ : Prop
+but is expected to have type
+  plog ^ (1 : ℝ) < plog ^ θ : Prop
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:252:53: unused variable `B0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:275:26: application type mismatch
+  Real.rpow_add ha
+argument
+  ha
+has type
+  0 ≤ a : Prop
+but is expected to have type
+  0 < a : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:277:23: type mismatch, term
+  h2
+after simplification has type
+  a ^ (1 - θ) * a ^ θ = a : Prop
+but is expected to have type
+  a ≤ a ^ (1 - θ) * a ^ θ ∨ b ≤ a ^ (1 - θ) * a ^ θ : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:282:26: application type mismatch
+  Real.rpow_add hb
+argument
+  hb
+has type
+  0 ≤ b : Prop
+but is expected to have type
+  0 < b : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Interpolation.lean:283:23: type mismatch, term
+  h2
+after simplification has type
+  b ^ (1 - θ) * b ^ θ = b : Prop
+but is expected to have type
+  a ≤ b ^ (1 - θ) * b ^ θ ∨ b ≤ b ^ (1 - θ) * b ^ θ : Prop
+error: Lean exited with code 1
+✖ [6796/6810] Building PPrime.StructureLift
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/StructureLift.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/StructureLift.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/StructureLift.c --json
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:28:26: `Complex.abs` has been deprecated: use the norm instead
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:28:46: `Complex.abs` has been deprecated: use the norm instead
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:30:45: typeclass instance problem is stuck, it is often due to metavariables
+  Fintype ?m.1411
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:39:21: `Complex.abs` has been deprecated: use the norm instead
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:39:41: `Complex.abs` has been deprecated: use the norm instead
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:42:0: automatically included section variable(s) unused in theorem 'StructureLift.phaseBlind_cannot_resolve_NF1':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:73:2: unsolved goals
+case neg
+U D fac : ℝ
+hfac : fac ≠ 0
+hD : ¬D = 0
+⊢ fac * U * D = U * (fac * D)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:81:0: automatically included section variable(s) unused in theorem 'StructureLift.lift1_bindingPreserving':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:84:0: automatically included section variable(s) unused in theorem 'StructureLift.lifted_bound_same_order':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:89:0: automatically included section variable(s) unused in theorem 'StructureLift.crossed_lift_bound_equal_base':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:102:29: expected type must not contain free variables
+  mulC (mulC { pos := pos✝² } { pos := pos✝¹ }) { pos := pos✝ } =
+    mulC { pos := pos✝² } (mulC { pos := pos✝¹ } { pos := pos✝ })
+Use the '+revert' option to automatically cleanup and revert free variables.
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:105:20: expected type must not contain free variables
+  mulC { pos := pos✝¹ } { pos := pos✝ } = mulC { pos := pos✝ } { pos := pos✝¹ }
+Use the '+revert' option to automatically cleanup and revert free variables.
+error: Lean exited with code 1
+✖ [6797/6810] Building PPrime.TraceFormula
+trace: .> LEAN_PATH=/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Cli/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/batteries/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/Qq/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/aesop/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/importGraph/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/plausible/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/packages/mathlib/.lake/build/lib/lean:/home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.20.0/bin/lean /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean -R /home/runner/work/lean-pprime-refutation/lean-pprime-refutation -o /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/TraceFormula.olean -i /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/lib/lean/PPrime/TraceFormula.ilean -c /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/.lake/build/ir/PPrime/TraceFormula.c --json
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:36:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.Conj.intro':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:38:8: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.Conj.refl':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:40:8: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.Conj.symm':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:49:2: type mismatch
+  intro (h * g) x
+has type
+  Conj x (h * g * x * (h * g)⁻¹) : Prop
+but is expected to have type
+  Conj x (h * (g * x * g⁻¹) * h⁻¹) : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:52:36: failed to synthesize
+  DecidablePred (Conj x)
+
+Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:54:72: unsolved goals
+G : Type u_1
+inst✝² : Group G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+x y : G
+⊢ y ∈ sorry () ↔ Conj x y
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:55:2: declaration uses 'sorry'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:65:5: application type mismatch
+  ht (Conj.intro g x)
+argument
+  Conj.intro g x
+has type
+  Conj x (g * x * g⁻¹) : Prop
+but is expected to have type
+  Conj (g * x * g⁻¹) x : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:71:11: application type mismatch
+  ht hy
+argument
+  hy
+has type
+  y ∈ conjClass x : Prop
+but is expected to have type
+  Conj y x : Prop
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:74:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.trace_family_const':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:82:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.traceMinusOne_implies_family_const':
+  [Group G]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:89:4: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', and it does not have executable code
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:98:8: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  ∑ _x ∈ ?m.8553, ?b
+G : Type u_1
+inst✝² : Group G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+f : G → ℝ
+hf : IsClassFunction f
+x : G
+hne : #(conjClass x) ≠ 0
+⊢ ∑ y ∈ conjClass x, f y = ↑(#(conjClass x)) * f x
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:104:8: unknown identifier 'div_eq_of_eq_mul_right'
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:112:27: application type mismatch
+  sum_congr rfl
+argument
+  rfl
+has type
+  ?m.10325 = ?m.10325 : Prop
+but is expected to have type
+  image (fun y => y) (image σ (conjClass x)) = conjClass x : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:113:4: type mismatch
+  hσinj
+has type
+  Set.InjOn σ ↑(conjClass x) : Prop
+but is expected to have type
+  ∀ x_1 ∈ image σ (conjClass x), ∀ y ∈ image σ (conjClass x), x_1 = y → x_1 = y : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:117:8: invalid field notation, type is not of the form (C ...) where C is a constant
+  sq_eq_sq_iff_abs_eq_abs
+has type
+  ∀ (a b : ?m.9260), a ^ 2 = b ^ 2 ↔ |a| = |b|
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:128:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.addShift_bijective':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:142:29: unsolved goals
+G : Type u_1
+inst✝² : Group G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+s : G
+hs : ∀ (g : G), s * g = g * s
+x : G
+⊢ s = 1
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:151:4: type mismatch
+  Conj.intro (s * g * s⁻¹) (s * x * s⁻¹)
+has type
+  Conj (s * x * s⁻¹) (s * g * s⁻¹ * (s * x * s⁻¹) * (s * g * s⁻¹)⁻¹) : Prop
+but is expected to have type
+  Conj (s * x * s⁻¹) (s * (g * x * g⁻¹) * s⁻¹) : Prop
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:158:31: tactic 'rewrite' failed, did not find instance of the pattern in the target expression
+  s⁻¹ * g * s * y * (s⁻¹ * g * s)⁻¹
+G : Type u_1
+inst✝² : Group G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+s x y g : G
+hg : g * (s * x * s⁻¹) * g⁻¹ = s * y * s⁻¹
+h1 : x = s⁻¹ * (s * x * s⁻¹) * s⁻¹⁻¹
+h2 : s⁻¹ * (g * (g * (s * x * s⁻¹) * g⁻¹) * g⁻¹) * s⁻¹⁻¹ = s⁻¹ * g * s * y * (s⁻¹ * g * s)⁻¹
+⊢ s⁻¹ * g * s * x * (s⁻¹ * g * s)⁻¹ = y
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:168:10: invalid field notation, type is not of the form (C ...) where C is a constant
+  sq_eq_sq_iff_abs_eq_abs
+has type
+  ∀ (a b : ?m.15453), a ^ 2 = b ^ 2 ↔ |a| = |b|
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:170:61: function expected at
+  h
+term has type
+  ?m.15464
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:171:36: function expected at
+  h
+term has type
+  ?m.15464
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:176:52: function expected at
+  h
+term has type
+  ?m.17576
+error: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:177:27: function expected at
+  h
+term has type
+  ?m.17576
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:184:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.oneStepDeath_classAverage':
+  [Group G]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:198:57: unused variable `hR`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+error: Lean exited with code 1
+✔ [6798/6810] Built PPrime.Relation
+⚠ [6799/6810] Built PPrime.PhaseGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:42:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_l2':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:52:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_flat_pair':
+  [Fintype G]
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:59:0: automatically included section variable(s) unused in theorem 'PPrime.conv_ones_eq_card':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:64:0: automatically included section variable(s) unused in theorem 'PPrime.l2_ones':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:70:0: automatically included section variable(s) unused in theorem 'PPrime.bucket_id':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6800/6810] Built PPrime.ConstChain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:66:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:72:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:123:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6801/6810] Built PPrime.Permutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:40:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_sq_sigma':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:73:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6802/6810] Built PPrime.ATGDec14
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGDec14.lean:46:0: automatically included section variable(s) unused in theorem 'PPrime.beta_phase_invariant':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGDec14.lean:57:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_mul_unit':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6803/6810] Built PPrime.FourierEquiv
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierEquiv.lean:113:0: automatically included section variable(s) unused in theorem 'PPrime.freq_bound_iff_time_bound':
+  [DecidableEq G]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [DecidableEq K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6804/6810] Built PPrime.OffdiagMean
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:35:0: automatically included section variable(s) unused in theorem 'PPrime.sum_conv_all':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:59:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ (Finset.univ.erase 1 : Finset G), conv a a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:64:12: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ (Finset.univ.erase 1 : Finset G), conv a a c
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:66:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:80:37: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6805/6810] Built PPrime.PhaseRigid
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseRigid.lean:28:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseRigid.phase_pair_eq':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6806/6810] Built PPrime.OrbitSplit
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:31:0: automatically included section variable(s) unused in theorem 'PPrime.sigma_fixed_iff':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:61:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ m ∈ (Finset.univ : Finset G), a m * a (m⁻¹ * c)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:70:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_one_inv':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:80:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_bound_le_cs':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:80:39: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:84:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_pair_re':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6807/6810] Built PPrime.EquivBridge
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:50:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, a τ * a (τ⁻¹ * c)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:54:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, a (τ⁻¹) * a (τ⁻¹ * c)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:59:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, (a τ - lam * a (τ⁻¹)) * a (τ⁻¹ * c)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:66:0: automatically included section variable(s) unused in theorem 'PPrime.crossTerm_eq_three_term':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:106:0: automatically included section variable(s) unused in theorem 'PPrime.Xr_univ_eq_Qr':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:114:0: automatically included section variable(s) unused in theorem 'PPrime.reflFormC_phase':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:125:0: automatically included section variable(s) unused in theorem 'PPrime.conv_phase':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6808/6810] Built PPrime.Alpoge41
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Alpoge41.lean:42:0: automatically included section variable(s) unused in theorem 'PPrime.Alpoge41.supp_phase_invariant':
+  [CommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Alpoge41.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.Alpoge41.conv_phase_response':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6809/6810] Built PPrime.Energy4
+Some required builds logged failures:
+- PPrime.Compensator
+- PPrime.Interpolation
+- PPrime.StructureLift
+- PPrime.TraceFormula
+error: build failed
