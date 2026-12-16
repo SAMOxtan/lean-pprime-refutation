@@ -189,6 +189,35 @@ theorem necessary_of_a1_shape (a : G → ℝ) (C0 h : ℝ) (hg : 1 < Fintype.car
     (mass a) ^ 2 ≤ energy a + ((Fintype.card G : ℝ) - 1) * (C0 * energy a * h) := H
     _ = energy a * (1 + ((Fintype.card G : ℝ) - 1) * C0 * h) := by ring
 
+/-- **显式前提型矛盾引理**：(P) 第一子句 + 「地板超预算」的显式前提 ⇒ False。
+    与 `OffdiagMean.a1_a2_contradicts_lower` 同构：把实例化所需的量级留成**显式前提**，
+    本文件不提供该前提的证明（需 Φ 显式式与 `alphaHat` 的算术输入，UNVERIFIED）。
+    这是「补算术输入」这一下一步的机器化接口，不是实例形态的否定定理。 -/
+theorem dcFloor_contradicts_lower (a : G → ℝ) (C0 h : ℝ) (hg : 1 < Fintype.card G)
+    (hA1 : ∀ c : G, c ≠ (1 : G) → |convR a c| ≤ C0 * energy a * h)
+    (hLower : energy a * (1 + ((Fintype.card G : ℝ) - 1) * C0 * h) < (mass a) ^ 2) :
+    False := by
+  have H := necessary_of_a1_shape a C0 h hg hA1
+  linarith
+
+/-- **可机器检验的必要条件（平方根形态）**：(P) 第一子句 ⟹
+    `|A₁| ≤ √(S·(1+(g−1)·C₀·h))`，即权在 G 上近似正交于平凡特征。
+    需右侧非负作显式前提；不含任何渐近量级。 -/
+theorem abs_mass_le_sqrt_necessary (a : G → ℝ) (C0 h : ℝ) (hg : 1 < Fintype.card G)
+    (hA1 : ∀ c : G, c ≠ (1 : G) → |convR a c| ≤ C0 * energy a * h)
+    (hnonneg : 0 ≤ energy a * (1 + ((Fintype.card G : ℝ) - 1) * C0 * h)) :
+    |mass a| ≤ Real.sqrt (energy a * (1 + ((Fintype.card G : ℝ) - 1) * C0 * h)) := by
+  let R : ℝ := energy a * (1 + ((Fintype.card G : ℝ) - 1) * C0 * h)
+  have H : (mass a) ^ 2 ≤ R := by
+    dsimp [R]
+    exact necessary_of_a1_shape a C0 h hg hA1
+  have hR : 0 ≤ R := by simpa [R] using hnonneg
+  have hsq : |mass a| ^ 2 ≤ R := by rwa [sq_abs]
+  have hsqrt_sq : (Real.sqrt R) ^ 2 = R := Real.sq_sqrt hR
+  have hsqrt_nonneg : 0 ≤ Real.sqrt R := Real.sqrt_nonneg R
+  have habs_nonneg : 0 ≤ |mass a| := abs_nonneg _
+  nlinarith
+
 /-- **直流项恰是 Q 的 c-平均**：`A₁²/g = (Σ_c Q c)/g`。
     这把「W²/g」与「A₁²/g」连起来；无需任何算术输入。 -/
 theorem dc_term_eq_mean (a : G → ℝ) :

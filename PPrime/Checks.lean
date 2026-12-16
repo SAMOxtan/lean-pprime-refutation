@@ -167,3 +167,5 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.DCFloor.centered_mass_eq_zero
 #print axioms PPrime.DCFloor.centered_conv_eq
 #print axioms PPrime.DCFloor.centered_sum_eq_zero
+#print axioms PPrime.DCFloor.dcFloor_contradicts_lower
+#print axioms PPrime.DCFloor.abs_mass_le_sqrt_necessary
