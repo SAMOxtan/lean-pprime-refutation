@@ -22,6 +22,7 @@ import PPrime.TraceFormula
 import PPrime.HeterogeneousReadout
 import PPrime.BilinearLock
 import PPrime.BilinearSide
+import PPrime.DCFloor
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -153,3 +154,16 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.BilinearLock.two_sided_vs_budget
 #print axioms PPrime.BilinearSide.l1_conservation
 #print axioms PPrime.BilinearSide.const_signed_readout_eq
+
+-- 直流地板：总质量守恒 / 非对角平均值下界 / 中心化恒等式（不证明也不证否 (P)）
+#print axioms PPrime.DCFloor.sum_shift
+#print axioms PPrime.DCFloor.sum_convR_all
+#print axioms PPrime.DCFloor.convR_one_le_energy
+#print axioms PPrime.DCFloor.sum_offdiag_eq
+#print axioms PPrime.DCFloor.exists_offdiag_ge_mean
+#print axioms PPrime.DCFloor.necessary_of_uniform_bound
+#print axioms PPrime.DCFloor.necessary_of_a1_shape
+#print axioms PPrime.DCFloor.dc_term_eq_mean
+#print axioms PPrime.DCFloor.centered_mass_eq_zero
+#print axioms PPrime.DCFloor.centered_conv_eq
+#print axioms PPrime.DCFloor.centered_sum_eq_zero
