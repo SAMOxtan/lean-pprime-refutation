@@ -35,6 +35,7 @@ import PPrime.SignedGram
 import PPrime.MinorantBridge
 import PPrime.SpectralPrice
 import PPrime.CharOrthogonality
+import PPrime.PhaseSum
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -261,3 +262,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CharOrthogonality.psi_neg_eq_inv
 #print axioms PPrime.CharOrthogonality.gauss_product_expand
 #print axioms PPrime.CharOrthogonality.pairEquiv_phase
+
+-- 相位和归约：参与率、A1必要条件、平坦谱归约、预算闭合、全局扭转
+#print axioms PPrime.PhaseSum.decomp_sq_sum
+#print axioms PPrime.PhaseSum.participation_lower
+#print axioms PPrime.PhaseSum.a1_implies_spectrum
+#print axioms PPrime.PhaseSum.flat_spectrum_reduce
+#print axioms PPrime.PhaseSum.reduce_to_budget
+#print axioms PPrime.PhaseSum.global_twist_sq
