@@ -38,6 +38,7 @@ import PPrime.CharOrthogonality
 import PPrime.PhaseSum
 import PPrime.IntermediateBridge
 import PPrime.MomentOrder
+import PPrime.CorrelationFourth
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -290,3 +291,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.MomentOrder.fourth_moment_insufficient
 #print axioms PPrime.MomentOrder.moment_closes_target
 #print axioms PPrime.MomentOrder.k1_parseval_no_spike
+
+-- T4(â²) 算术展开：四重Fubini/正交反演/Parseval/精确恒等式/参与率/止损/受控于sup
+#print axioms PPrime.CorrelationFourth.fubini_four
+#print axioms PPrime.CorrelationFourth.proj_of_ortho
+#print axioms PPrime.CorrelationFourth.u_norm_of_Q
+#print axioms PPrime.CorrelationFourth.T4_eq_g3_moment4
+#print axioms PPrime.CorrelationFourth.ip_upper
+#print axioms PPrime.CorrelationFourth.spike_of_ip_one
+#print axioms PPrime.CorrelationFourth.T4_bounded_by_sup
