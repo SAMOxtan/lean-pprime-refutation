@@ -163,13 +163,16 @@ theorem lambda_moment_implies_sup (U : κ → ℝ) (g C lam : ℝ) (k : ℕ)
     (hM : (∑ a, (U a) ^ (2 * k)) ≤ g * (C ^ 2 * lam) ^ k) :
     ∀ a, (U a) ^ (2 * k) ≤ g * (C ^ 2 * lam) ^ k := by
   intro a
-  exact le_trans
-    (Finset.single_le_sum
-      (fun b _ => by
-        rw [show 2 * k = k + k by omega]
-        rw [pow_add]
-        exact mul_self_nonneg _)
-      (Finset.mem_univ a)) hM
+  have hnonneg : ∀ b : κ, 0 ≤ (U b) ^ (2 * k) := by
+    intro b
+    rw [show 2 * k = k + k by omega]
+    rw [pow_add]
+    exact mul_self_nonneg _
+  have hsingle : (U a) ^ (2 * k) ≤ ∑ b, (U b) ^ (2 * k) :=
+    Finset.single_le_sum (s := Finset.univ)
+      (f := fun b : κ => (U b) ^ (2 * k))
+      (fun b _ => hnonneg b) (Finset.mem_univ a)
+  exact le_trans hsingle hM
 
 end IntermediateBridge
 
