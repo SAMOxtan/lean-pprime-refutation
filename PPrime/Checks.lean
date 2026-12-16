@@ -43,6 +43,7 @@ import PPrime.WeilPointGate
 import PPrime.InverseSpectrum
 import PPrime.ResolventSplit
 import PPrime.ModulatedModel
+import PPrime.ExplicitFormula
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -342,3 +343,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ModulatedModel.B_is_constant
 #print axioms PPrime.ModulatedModel.W_holds_for_modulated
 #print axioms PPrime.ModulatedModel.rhat_is_real
+
+-- 真实权显式公式：Mellin换序/零点对范数/平方展开/Q零点对/直流地板/正交δ消元/θ相位
+#print axioms PPrime.ExplicitFormula.mellin_fubini
+#print axioms PPrime.ExplicitFormula.zero_pair_norm_sq
+#print axioms PPrime.ExplicitFormula.sum_sq_expand
+#print axioms PPrime.ExplicitFormula.Q_pair_expansion
+#print axioms PPrime.ExplicitFormula.dc_term_from_pole
+#print axioms PPrime.ExplicitFormula.pair_constraint_delta
+#print axioms PPrime.ExplicitFormula.theta_is_phase_of_pair
