@@ -96,6 +96,7 @@ theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
   have hleft : zeta * (1 + (t : ℂ) * zeta) / (zeta + (t : ℂ))
       = (t : ℂ) * zeta + ((1 - t ^ 2 : ℝ) : ℂ) * zeta / (zeta + (t : ℂ)) := by
     field_simp [hzt]
+    ring
   rw [hleft]
   have hratio : ((1 - t ^ 2 : ℝ) : ℂ) * zeta / (zeta + (t : ℂ))
       = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
@@ -106,7 +107,6 @@ theorem phase_ratio_eq (zeta : ℂ) (t S : ℝ) (g : ℕ)
           = ((1 - t ^ 2 : ℝ) : ℂ) / (1 + (t : ℂ) * zeta⁻¹) := by
         rw [hzden]
         field_simp [hz0]
-        ring
       _ = ((1 - t ^ 2 : ℝ) : ℂ) * (S : ℂ) / (1 - (-(t : ℂ)) ^ g) := by
         rw [← hgeom]
         field_simp [hz0, hzS, hS]
