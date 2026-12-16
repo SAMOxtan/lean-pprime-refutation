@@ -24,6 +24,7 @@ import PPrime.BilinearLock
 import PPrime.BilinearSide
 import PPrime.DCFloor
 import PPrime.MovingEndpoint
+import PPrime.BridgeGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -177,3 +178,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.MovingEndpoint.trunc_all_eq_total
 #print axioms PPrime.MovingEndpoint.uniform_endpoint_control
 #print axioms PPrime.MovingEndpoint.endpoint_only_not_enough
+
+-- 两篇 12/14 论文的搭桥接口层（半总质量守恒 / 记录增量代价，不证明也不证否 (P)）
+#print axioms PPrime.BridgeGate.half_mass_no_overflow
+#print axioms PPrime.BridgeGate.half_mass_le_complement
+#print axioms PPrime.BridgeGate.increment_nonneg
+#print axioms PPrime.BridgeGate.increment_deviation_le
+#print axioms PPrime.BridgeGate.increment_eq_zero_of_cost_zero
