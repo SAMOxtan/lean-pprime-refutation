@@ -77,8 +77,7 @@ theorem rhat_eq_neg_eps_over (w : κ → ℝ) (S : ℝ) (ξ : κ)
     rhat w S ξ = -(eps w S ξ) / (S * (1 + eps w S ξ)) := by
   unfold rhat eps
   rw [show 1 + (w ξ / S - 1) = w ξ / S by ring]
-  field_simp [hS, hw]
-  ring
+  field_simp [hS, hw] <;> ring_nf <;> simp
 
 /-- **(AI4) 逐点尾项估计（非范数型）**：`|ε|≤ρ<1`、`S>0` ⇒
     `|r̂ + ε/S| ≤ ρ|ε|/(S(1−ρ))`。
@@ -117,7 +116,7 @@ theorem neumann_first_order_bound (w : κ → ℝ) (S rho : ℝ) (ξ : κ)
       exact div_le_div_of_nonneg_right hnum (le_of_lt (mul_pos hS h1eps_pos))
     _ ≤ rho * |eps w S ξ| / (S * (1 - rho)) := by
       have hn : 0 ≤ rho * |eps w S ξ| := mul_nonneg hrho0 (abs_nonneg _)
-      apply div_le_div_of_nonneg_left hn (le_of_lt hdenpos) hden
+      apply div_le_div_of_nonneg_left hn hdenpos hden
 
 /-! ### 三、黎曼式 resolvent：极点方程与留数显式公式 -/
 
@@ -136,7 +135,11 @@ theorem resolvent_eq_pole_sum (c : κ → ℝ) (w : κ → ℝ) (S z : ℝ) (ξ 
     (hz : 1 + z * eps w S ξ ≠ 0) :
     c ξ / (1 + z * eps w S ξ) = (c ξ / eps w S ξ) / (z - pole w S ξ) := by
   unfold pole
-  field_simp [heps, hz] <;> ring_nf
+  have hzp : z - (-(eps w S ξ)⁻¹) = (1 + z * eps w S ξ) / eps w S ξ := by
+    field_simp [heps]
+    ring
+  rw [hzp]
+  field_simp [heps, hz] <;> ring
 
 /-- **极点位置只落在（负）实轴**：`0<ε ⇒ pole<0`。
     由 `pole=−1/ε` 与 `inv_pos` 真证，承载报告 (AI8) 的「奇点位置无复辐角自由度」。
