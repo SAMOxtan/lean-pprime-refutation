@@ -14,6 +14,7 @@ import PPrime.FourierSquareReading
 import PPrime.AddCharDecomp
 import PPrime.CouplingBarrier
 import PPrime.SparkGate
+import PPrime.FiberGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -112,3 +113,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.single_side_no_gain
 #print axioms PPrime.balance_poly
 #print axioms PPrime.balance_eq_of_sq
+
+#print axioms PPrime.sum_fiberPart
+
+#print axioms PPrime.residual_eq_other_fibers
+
+#print axioms PPrime.sum_le_card_mul_bound
+
+#print axioms PPrime.quad_roots_le_two
