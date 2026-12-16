@@ -37,6 +37,7 @@ import PPrime.SpectralPrice
 import PPrime.CharOrthogonality
 import PPrime.PhaseSum
 import PPrime.IntermediateBridge
+import PPrime.MomentOrder
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -280,3 +281,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.IntermediateBridge.two_valued_gap
 #print axioms PPrime.IntermediateBridge.parseval_cannot_exclude_spike
 #print axioms PPrime.IntermediateBridge.lambda_moment_implies_sup
+
+-- 矩阶定价：4阶不足、k≈ln g才是靶子、矩→逐点、k=1量词封路
+#print axioms PPrime.MomentOrder.even_pow_nonneg
+#print axioms PPrime.MomentOrder.moment_point_bound
+#print axioms PPrime.MomentOrder.factor_moment
+#print axioms PPrime.MomentOrder.moment_order_price
+#print axioms PPrime.MomentOrder.fourth_moment_insufficient
+#print axioms PPrime.MomentOrder.moment_closes_target
+#print axioms PPrime.MomentOrder.k1_parseval_no_spike
