@@ -124,7 +124,9 @@ theorem pair_constraint_delta {K : Type*} [Fintype K] [DecidableEq K]
     rw [Finset.sum_eq_single c]
     · simp
     · intro b _ hb
-      simp [hb, eq_comm]
+      by_cases h : c = b
+      · exact (hb h.symm).elim
+      · simp [h]
     · intro hc
       simp at hc
   simp_rw [hdelta]
