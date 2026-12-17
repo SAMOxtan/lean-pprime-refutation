@@ -66,7 +66,8 @@ theorem gauge_conj_symm {K : Type*} [Group K]
     (hu : ∀ χ : K, u (χ⁻¹) = star (u χ)) :
     ∀ χ : K, (u (χ⁻¹) * a (χ⁻¹)) = star (u χ * a χ) := by
   intro χ
-  rw [hu χ, ha χ, map_mul]
+  rw [hu χ, ha χ, star_mul]
+  ring
 
 /-- **`gauge_theta`**：`θ_u=u²θ`（`θ=â²/(â·conj â)`）。
     (AX4) 的相位读出公式；真证 `field_simp` 消费 `hunit`/`hw`。
@@ -78,7 +79,7 @@ theorem gauge_theta {K : Type*} [Fintype K]
     (fun χ : K => (u χ * a χ) ^ 2 / ((u χ * a χ) * star (u χ * a χ)))
       = (fun χ : K => (u χ) ^ 2 * ((a χ) ^ 2 / (a χ * star (a χ)))) := by
   funext χ
-  rw [map_mul]
+  rw [star_mul]
   field_simp [hunit χ, hw χ] <;> ring
 
 /-- **`gauge_chain_invariant`**：若链 `F` 只消费模长谱（L1/C3），
