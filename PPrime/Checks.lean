@@ -46,6 +46,7 @@ import PPrime.ModulatedModel
 import PPrime.ExplicitFormula
 import PPrime.ZeroResonance
 import PPrime.ATGMoment
+import PPrime.AFDFailure
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -376,3 +377,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ATGMoment.phase_uniform_lower
 #print axioms PPrime.ATGMoment.per_copy_implies_AR8
 #print axioms PPrime.ATGMoment.per_copy_to_target_chain
+
+-- AFD轮：规范保谱/共轭对称/theta变换/链不变/对齐峰值/预算冲突/闭环判假/参与率
+#print axioms PPrime.AFDFailure.gauge_preserves_w
+#print axioms PPrime.AFDFailure.gauge_conj_symm
+#print axioms PPrime.AFDFailure.gauge_theta
+#print axioms PPrime.AFDFailure.gauge_chain_invariant
+#print axioms PPrime.AFDFailure.align_re_sum_lower
+#print axioms PPrime.AFDFailure.spike_kills_budget
+#print axioms PPrime.AFDFailure.cs_participation
+#print axioms PPrime.AFDFailure.peak_from_gauge
