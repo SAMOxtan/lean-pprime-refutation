@@ -51,7 +51,7 @@ theorem kl_fourier_prod (tau : ℝ) (j : ℕ) (hj : 1 ≤ j) :
   | zero => omega
   | succ n =>
       simp only [Nat.succ_eq_add_one, Nat.add_one_sub_one]
-      rw [← pow_succ']
+      rw [pow_succ]
 
 /-- **`bernstein_threshold_exact`**：(S5) 阈值反解，**真消费**
     `CumulantPath.bernstein_implies_threshold`。若 $C=2$、$k^*=c\,L$、
@@ -69,7 +69,12 @@ theorem bernstein_threshold_exact (A c L : ℝ) (hc : 0 < c) (hL : 0 < L)
   have hCt : 2 * ((Real.sqrt (Real.log (231 / 100 : ℝ) / (2 * c * L))) ^ 2 * (c * L))
       ≤ Real.log (231 / 100 : ℝ) := by
     rw [hsq]
-    field_simp [ne_of_gt hc, ne_of_gt hL]
+    calc
+      2 * (Real.log (231 / 100 : ℝ) / (2 * c * L) * (c * L))
+          = Real.log (231 / 100 : ℝ) := by
+              field_simp [ne_of_gt hc, ne_of_gt hL]
+              ring
+      _ ≤ Real.log (231 / 100 : ℝ) := le_rfl
   exact CumulantPath.bernstein_implies_threshold A 2
     (((Real.sqrt (Real.log (231 / 100 : ℝ) / (2 * c * L))) ^ 2 * (c * L)))
     (by simpa [mul_assoc] using hA) (by simpa [mul_assoc] using hCt)
