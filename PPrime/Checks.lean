@@ -62,6 +62,7 @@ import PPrime.FubiniGate
 import PPrime.ExplicitThreshold
 import PPrime.ExplicitChain
 import PPrime.DeltaBernstein
+import PPrime.HigherCorrelation
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -489,3 +490,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 -- 前件弱化轮：带宽Bernstein闭合/c_B=3.5显式临界
 #print axioms PPrime.DeltaBernstein.delta_closes_threshold
 #print axioms PPrime.DeltaBernstein.critical_L_of_cB_3_5
+
+-- 深度论文轮：Mayer符号/CL-Bernstein j=3,4/候选区间闭合
+#print axioms PPrime.HigherCorrelation.rs_mayer_sign
+#print axioms PPrime.HigherCorrelation.cluster_bernstein_three
+#print axioms PPrime.HigherCorrelation.cluster_bernstein_four
+#print axioms PPrime.HigherCorrelation.candidate_interval_closes
