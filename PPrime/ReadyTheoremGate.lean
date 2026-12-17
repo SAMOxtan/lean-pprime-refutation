@@ -138,7 +138,7 @@ theorem unit_root_theta_is_square (z : ℂ) (h : z * star z = 1) :
     intro h0
     rw [h0, mul_zero] at h
     norm_num at h
-  field_simp [hz]
+  rw [div_eq_iff hz]
   calc
     z = z * 1 := by ring
     _ = z * (z * star z) := by rw [h]
@@ -169,9 +169,7 @@ theorem weil_supplies_all_moments {K : Type*} [Fintype K]
     (∑ a : K, (U a) ^ (2 * k)) = ∑ a : K, ((U a) ^ 2) ^ k := by
       apply Finset.sum_congr rfl
       intro a _
-      rw [← pow_mul]
-      congr 1
-      omega
+      rw [pow_mul]
     _ ≤ ∑ _a : K, (r ^ 2 * g) ^ k := by
       apply Finset.sum_le_sum
       intro a _
