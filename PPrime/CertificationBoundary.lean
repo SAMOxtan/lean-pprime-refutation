@@ -59,7 +59,7 @@ theorem ip_ratio_of_l4_gap (A4 B4 L lam : ℝ)
     (hL : 0 < L) (hlam : 1 ≤ lam) (hB4 : 0 ≤ B4) (hgap : lam * B4 ≤ A4) :
     lam * (B4 / L ^ 2) ≤ A4 / L ^ 2 := by
   have hL2 : 0 < L ^ 2 := sq_pos_of_pos hL
-  exact (div_le_div_iff_of_pos_right hL2).mpr hgap
+  simpa [mul_div_assoc] using (div_le_div_iff_of_pos_right hL2).mpr hgap
 
 /-- **`factorial_le_subgaussian`**：(N4a) 标量核。对 $C\ge1$、$k\ge0$，
     $k!\le(Ck)^k$（$\mathrm{SU}(n)$ Haar 的 $k!$ 矩被 $(Ck)^k$ 次高斯型控制）。
@@ -71,19 +71,25 @@ theorem factorial_le_subgaussian (C : ℝ) (k : ℕ) (hC : 1 ≤ C) :
   | zero => simp
   | succ k ih =>
       rw [Nat.factorial_succ, Nat.cast_mul, Nat.cast_succ]
-      have hkpos : (0 : ℝ) < k + 1 := by positivity
-      have hCk : 0 ≤ C * (k : ℝ) := mul_nonneg (le_trans (by norm_num) hC) (by positivity)
+      have hk1 : (0 : ℝ) ≤ k + 1 := by positivity
+      have hC0 : 0 ≤ C := le_trans (by norm_num) hC
+      have hCk : 0 ≤ C * (k : ℝ) := mul_nonneg hC0 (by positivity)
+      have hB : 0 ≤ (C * (k + 1 : ℝ)) ^ k :=
+        pow_nonneg (mul_nonneg hC0 (by positivity)) k
+      have hle1 : (C * (k : ℝ)) ^ k ≤ (C * (k + 1 : ℝ)) ^ k := by
+        apply pow_le_pow_left₀ hCk
+        nlinarith
+      have hkC : (k + 1 : ℝ) ≤ C * (k + 1 : ℝ) := by
+        nlinarith [mul_le_mul_of_nonneg_right hC hk1]
       calc
-        ((k.factorial : ℝ) * (k + 1)) ≤ (C * (k : ℝ)) ^ k * (k + 1) :=
-          mul_le_mul_of_nonneg_right ih (le_of_lt hkpos)
-        _ ≤ (C * (k + 1 : ℝ)) ^ k * (k + 1) := by
-          apply mul_le_mul_of_nonneg_right _ (le_of_lt hkpos)
-          apply pow_le_pow_left₀ hCk
-          nlinarith
-        _ ≤ (C * (k + 1 : ℝ)) ^ (k + 1) := by
-          rw [pow_succ]
-          apply mul_le_mul_of_nonneg_left _ (pow_nonneg (mul_nonneg (le_trans (by norm_num) hC) (by positivity)) k)
-          nlinarith
+        ((k + 1 : ℝ) * (k.factorial : ℝ)) ≤ (k + 1 : ℝ) * (C * (k : ℝ)) ^ k :=
+          mul_le_mul_of_nonneg_left ih hk1
+        _ ≤ (k + 1 : ℝ) * (C * (k + 1 : ℝ)) ^ k :=
+          mul_le_mul_of_nonneg_left hle1 hk1
+        _ = (C * (k + 1 : ℝ)) ^ k * (k + 1 : ℝ) := by ring
+        _ ≤ (C * (k + 1 : ℝ)) ^ k * (C * (k + 1 : ℝ)) :=
+          mul_le_mul_of_nonneg_left hkC hB
+        _ = (C * (k + 1 : ℝ)) ^ (k + 1) := by rw [pow_succ]
 
 end CertificationBoundary
 
