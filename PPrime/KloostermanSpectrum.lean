@@ -141,9 +141,8 @@ theorem ramanujan_sq (P : Phase (A := A)) (I : InvSet A) (k k' : A) :
           apply Finset.sum_congr rfl; intro x _
           apply Finset.sum_congr rfl; intro y _
           apply Finset.sum_congr rfl; intro t _
-          rw [← P.add]
-          congr 1
-          ring
+          have harg : (k - t) * x + (t - k') * y = t * (y - x) + (k * x - k' * y) := by ring
+          rw [← P.add, ← P.add, harg]
     _ = ∑ x in I.H, ∑ y in I.H,
           (∑ t : A, P.psi (t * (y - x))) * P.psi (k * x - k' * y) := by
           apply Finset.sum_congr rfl; intro x _
