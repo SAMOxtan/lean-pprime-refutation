@@ -50,12 +50,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 theorem M_sq_of_three (F G P J : ι → ι → ℂ) (p : ℂ)
     (M : ι → ι → ℂ) (hM : ∀ h k, M h k = ∑ r, F h r * G r k)
     (hGF : ∀ r r', (∑ k, G r k * F k r') = p * P r r' - J r r')
-    (hFPG : ∀ h k, (∑ r r', F h r * P r r' * G r' k) = p * (if h = k then 1 else 0) - J h k)
-    (hFJG : ∀ h k, (∑ r r', F h r * J r r' * G r' k) = J h k) :
+    (hFPG : ∀ h k, (∑ r, ∑ r', F h r * P r r' * G r' k) = p * (if h = k then 1 else 0) - J h k)
+    (hFJG : ∀ h k, (∑ r, ∑ r', F h r * J r r' * G r' k) = J h k) :
     ∀ h k, (∑ t, M h t * M t k) = p ^ 2 * (if h = k then 1 else 0) - (p + 1) * J h k := by
   intro h k
   have hexpand : (∑ t, M h t * M t k)
-      = ∑ r r', F h r * (∑ t, G r t * F t r') * G r' k := by
+      = ∑ r, ∑ r', F h r * (∑ t, G r t * F t r') * G r' k := by
     simp_rw [hM]
     rw [Finset.sum_comm]
     apply Finset.sum_congr rfl; intro r _
@@ -67,11 +67,11 @@ theorem M_sq_of_three (F G P J : ι → ι → ℂ) (p : ℂ)
   rw [hexpand]
   simp_rw [hGF]
   calc
-    (∑ r r', F h r * (p * P r r' - J r r') * G r' k)
-      = p * (∑ r r', F h r * P r r' * G r' k) -
-          (∑ r r', F h r * J r r' * G r' k) := by
+    (∑ r, ∑ r', F h r * (p * P r r' - J r r') * G r' k)
+      = p * (∑ r, ∑ r', F h r * P r r' * G r' k) -
+          (∑ r, ∑ r', F h r * J r r' * G r' k) := by
             rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
-            apply congrArg (fun z : ℂ => p * z - (∑ r r', F h r * J r r' * G r' k))
+            apply congrArg (fun z : ℂ => p * z - (∑ r, ∑ r', F h r * J r r' * G r' k))
             apply Finset.sum_congr rfl; intro r _
             apply Finset.sum_congr rfl; intro r' _
             ring
@@ -79,9 +79,9 @@ theorem M_sq_of_three (F G P J : ι → ι → ℂ) (p : ℂ)
     _ = p ^ 2 * (if h = k then 1 else 0) - (p + 1) * J h k := by ring
 
 /-- **`U_sq_of_M_sq`**：(H3) 标量代数核 —— 若 `M²=p²I−(p+1)J`、`U=M/p`、
-    `J=(p−1)·E`，且 `p≠0`，则 `U²=I−(1−p⁻²)E`。真证 `field_simp`+`ring`。 -/
+    `J=(p−1)·E`，且 `p≠0`，则 `U²=I−(1−(p ^ 2)⁻¹)E`。真证 `field_simp`+`ring`。 -/
 theorem U_sq_of_M_sq (p E : ℂ) (hp : p ≠ 0) :
-    ((p ^ 2 - (p + 1) * ((p - 1) * E)) / p ^ 2) = 1 - (1 - p⁻²) * E := by
+    ((p ^ 2 - (p + 1) * ((p - 1) * E)) / p ^ 2) = 1 - (1 - (p ^ 2)⁻¹) * E := by
   field_simp
   ring
 
