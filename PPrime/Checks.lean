@@ -64,6 +64,7 @@ import PPrime.ExplicitChain
 import PPrime.DeltaBernstein
 import PPrime.HigherCorrelation
 import PPrime.SpitzerUniformity
+import PPrime.SupportTransfer
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -503,3 +504,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SpitzerUniformity.spitzer_partition_norm_four
 #print axioms PPrime.SpitzerUniformity.normalized_kernel_bernstein_four
 #print axioms PPrime.SpitzerUniformity.egf_bound_exponential
+
+-- 受限支撑跨领域迁移轮：CS指数律/组合归一/kernel闭合/闭合链真消费
+#print axioms PPrime.SupportTransfer.cs_exponent_identity
+#print axioms PPrime.SupportTransfer.comb_vs_factorial_eight
+#print axioms PPrime.SupportTransfer.kernel_closure_bounds
+#print axioms PPrime.SupportTransfer.closure_kernel_closes_threshold
