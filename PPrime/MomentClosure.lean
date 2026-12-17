@@ -58,8 +58,7 @@ theorem dc_correction_bound (dc g : ℝ) (hg : 0 < g) (hdc0 : 0 ≤ dc) (hdc : d
     dc / (g * (1 - dc)) = (dc / (1 - dc)) / g := by
       have hg0 : g ≠ 0 := ne_of_gt hg
       have hd0 : 1 - dc ≠ 0 := ne_of_gt hpos
-      field_simp
-      ring
+      field_simp <;> simp <;> ring
     _ ≤ 1 / g := div_le_div_of_nonneg_right h1 (le_of_lt hg)
 
 /-- **`catalan_C_le_three`**：(M2) $C=2+16/p$ 的显式一致界。$p\ge16$ 时
