@@ -54,8 +54,10 @@ theorem unit_normalization (g sig0 sigR C : ℝ) (hC : C ≠ 0)
     g * sig0 ^ 4 = g * sigR ^ 4 / C ^ 2 := by
   have hC2 : C ^ 2 ≠ 0 := pow_ne_zero 2 hC
   field_simp [hC2]
-  rw [hR]
-  ring
+  calc
+    g * sig0 ^ 4 * C ^ 2 = g * (C * sig0 ^ 2) ^ 2 := by ring
+    _ = g * (sigR ^ 2) ^ 2 := by rw [hR]
+    _ = g * sigR ^ 4 := by ring
 
 /-- **`wick_diagonal_identity`**：(Q3) 标量核，**真消费** `unit_normalization`。
     若 $T_4^{\rm nz}=C\,g\,S^2$、$\mathrm{unit}=S^4/g$、$\sigma_R^2=C\,S^2/g$，则
