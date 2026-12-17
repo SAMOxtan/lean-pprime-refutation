@@ -48,6 +48,7 @@ import PPrime.ZeroResonance
 import PPrime.ATGMoment
 import PPrime.AFDFailure
 import PPrime.ReadyTheoremGate
+import PPrime.VaughanSplit
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -398,3 +399,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ReadyTheoremGate.unit_root_theta_is_square
 #print axioms PPrime.ReadyTheoremGate.fourth_moment_diagonal
 #print axioms PPrime.ReadyTheoremGate.weil_supplies_all_moments
+
+-- 双曲线拆分轮：Vaughan划分核/对数幂账/符号结论/可分离行列式
+#print axioms PPrime.VaughanSplit.vaughan_partition
+#print axioms PPrime.VaughanSplit.log_sq_le_four_mul
+#print axioms PPrime.VaughanSplit.typeI_log_budget
+#print axioms PPrime.VaughanSplit.log_power_is_cost_not_saving
+#print axioms PPrime.VaughanSplit.separable_det_zero
