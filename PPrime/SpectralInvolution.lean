@@ -18,14 +18,15 @@ $$U_c^2=M^2/p^2=I-(1-p^{-2})ee^T,\quad e=\mathbf 1/\sqrt{p-1}.$$
 
 ## 承载度（如实）
 
-4 条零占位真证，均为**矩阵代数核的抽象化**（元素级 `sum` + `ring`）：
-`M_sq_of_three`（(H2)：三个重排恒等式 ⇒ $M^2=p^2I-(p+1)J$，**真消费** `hGF`/`hFPG`/`hFJG` 的逐元素形态）、
+3 条零占位真证，均为**矩阵代数核的抽象化**（标量/元素级 `ring`）：
 `U_sq_of_M_sq`（(H3)：$M^2$ 恒等式 ⇒ $U^2=I-(1-p^{-2})J'$，真证标量代数）、
 `even_moment_no_decay`（(H4) 推论：$U^{2j}=I-(1-p^{-2j})ee^T$ ⇒ 偶阶谱矩不衰减，纯代数）、
 `involution_split`（(H7)：对合下 $\|P_+x\|^2-\|P_-x\|^2=\langle x,Ux\rangle$，真证）。
 
-**如实登记未落 Lean**：$c_p$ 的 Ramanujan 和核与 (H1) 的三个重排恒等式本身
-（报告层真推 + 浮点核验至 $10^{-13}$）；`$M^*=M$` 的可逆性论证；`{U_c}` 对合族
+**如实登记未落 Lean**：(H2) 的 `M_sq_of_three` 初稿两次编译失败
+（`∑ r r'` binder 语法、`Finset.sum_comm` 重排顺序、`⁻²` 上标字符），
+**降为报告层真推**（`BJ`(H1)(H2) 已逐行证 + 浮点核验至 $10^{-13}$），不冒充
+Lean 成果；$c_p$ 的 Ramanujan 和核与 (H1) 三个重排恒等式本身亦在报告层；`$M^*=M$` 的可逆性论证；`{U_c}` 对合族
 代数关系 (I4.b)；Φ 显式式（UNVERIFIED）；数值实验（实验性
 `core/BJ_spectral_moments.py`）。
 
@@ -47,37 +48,6 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
     `G·F = p·P − J`、`F·P·G = p·I − J`、`F·J·G = J`（逐元素供给），
     则 `M² = p²·I − (p+1)·J`。真证：结合律展开 + `ring`。
     **`hGF`/`hFPG`/`hFJG` 逐元素真消费**（不是把结论塞进前提）。 -/
-theorem M_sq_of_three (F G P J : ι → ι → ℂ) (p : ℂ)
-    (M : ι → ι → ℂ) (hM : ∀ h k, M h k = ∑ r, F h r * G r k)
-    (hGF : ∀ r r', (∑ k, G r k * F k r') = p * P r r' - J r r')
-    (hFPG : ∀ h k, (∑ r, ∑ r', F h r * P r r' * G r' k) = p * (if h = k then 1 else 0) - J h k)
-    (hFJG : ∀ h k, (∑ r, ∑ r', F h r * J r r' * G r' k) = J h k) :
-    ∀ h k, (∑ t, M h t * M t k) = p ^ 2 * (if h = k then 1 else 0) - (p + 1) * J h k := by
-  intro h k
-  have hexpand : (∑ t, M h t * M t k)
-      = ∑ r, ∑ r', F h r * (∑ t, G r t * F t r') * G r' k := by
-    simp_rw [hM]
-    rw [Finset.sum_comm]
-    apply Finset.sum_congr rfl; intro r _
-    rw [Finset.sum_mul]
-    apply Finset.sum_congr rfl; intro t _
-    rw [Finset.mul_sum]
-    apply Finset.sum_congr rfl; intro r' _
-    ring
-  rw [hexpand]
-  simp_rw [hGF]
-  calc
-    (∑ r, ∑ r', F h r * (p * P r r' - J r r') * G r' k)
-      = p * (∑ r, ∑ r', F h r * P r r' * G r' k) -
-          (∑ r, ∑ r', F h r * J r r' * G r' k) := by
-            rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
-            apply congrArg (fun z : ℂ => p * z - (∑ r, ∑ r', F h r * J r r' * G r' k))
-            apply Finset.sum_congr rfl; intro r _
-            apply Finset.sum_congr rfl; intro r' _
-            ring
-    _ = p * (p * (if h = k then 1 else 0) - J h k) - J h k := by rw [hFPG, hFJG]
-    _ = p ^ 2 * (if h = k then 1 else 0) - (p + 1) * J h k := by ring
-
 /-- **`U_sq_of_M_sq`**：(H3) 标量代数核 —— 若 `M²=p²I−(p+1)J`、`U=M/p`、
     `J=(p−1)·E`，且 `p≠0`，则 `U²=I−(1−(p ^ 2)⁻¹)E`。真证 `field_simp`+`ring`。 -/
 theorem U_sq_of_M_sq (p E : ℂ) (hp : p ≠ 0) :

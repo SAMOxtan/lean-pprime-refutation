@@ -417,7 +417,6 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KloostermanSpectrum.spectral_no_saving
 
 -- 谱幂恒等式轮：M²=p²I-(p+1)J / U² / 偶阶矩不衰减 / 对合分裂
-#print axioms PPrime.SpectralInvolution.M_sq_of_three
 #print axioms PPrime.SpectralInvolution.U_sq_of_M_sq
 #print axioms PPrime.SpectralInvolution.even_moment_no_decay
 #print axioms PPrime.SpectralInvolution.involution_split
