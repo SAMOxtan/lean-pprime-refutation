@@ -75,6 +75,7 @@ import PPrime.SpectralFixedPoint
 import PPrime.FixedPointElimination
 import PPrime.KloostermanSheafCalibration
 import PPrime.CatalanMoments
+import PPrime.ExactMomentBound
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -592,3 +593,14 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CatalanMoments.moment_k1_parsEval
 #print axioms PPrime.CatalanMoments.x33_refined_tensor_family
 #print axioms PPrime.CatalanMoments.catalan_moment_chain
+
+-- 核心卡点解决轮：显式Catalan分解/Katz精确常数1/2/k=2精确恒等式/相对误差无回涨/判定门
+#print axioms PPrime.ExactMomentBound.ballot_decomposition_k2
+#print axioms PPrime.ExactMomentBound.catalan_dim_identity
+#print axioms PPrime.ExactMomentBound.fourth_moment_closed
+#print axioms PPrime.ExactMomentBound.katz_constant_half
+#print axioms PPrime.ExactMomentBound.katz_linear_two
+#print axioms PPrime.ExactMomentBound.relative_error_kappa_half
+#print axioms PPrime.ExactMomentBound.parseval_k1_anchor
+#print axioms PPrime.ExactMomentBound.exact_moment_chain
+#print axioms PPrime.ExactMomentBound.exact_moment_gate
