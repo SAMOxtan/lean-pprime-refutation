@@ -157,7 +157,9 @@ theorem phase_uniform_lower {ι : Type*} [Fintype ι] [DecidableEq ι]
   let U : ι → ℝ := fun a => if a = a0 then g else 0
   have hUnn : ∀ a : ι, 0 ≤ U a := by
     intro a
-    simp [U, hg0]
+    by_cases h : a = a0
+    · simp [U, h, hg0]
+    · simp [U, h]
   have h := hbound U hUnn
   have hU : (∑ a : ι, (U a) ^ (2 * k)) = g ^ (2 * k) := by
     dsimp [U]
