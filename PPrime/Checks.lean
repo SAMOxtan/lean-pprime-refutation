@@ -74,6 +74,7 @@ import PPrime.PaperPrecision
 import PPrime.SpectralFixedPoint
 import PPrime.FixedPointElimination
 import PPrime.KloostermanSheafCalibration
+import PPrime.CatalanMoments
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -582,3 +583,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KloostermanSheafCalibration.fkm_conductor_square
 #print axioms PPrime.KloostermanSheafCalibration.k19_constant_bound
 #print axioms PPrime.KloostermanSheafCalibration.deligne_error_purity_chain
+
+-- Catalan 矩等分布轮：T1 小值/正性/OGF、T2 相对误差消去、T4 k=1 自洽、T5 X33 精确化、主核
+#print axioms PPrime.CatalanMoments.catalan_small_values
+#print axioms PPrime.CatalanMoments.catalan_pos
+#print axioms PPrime.CatalanMoments.catalan_ogf_identity
+#print axioms PPrime.CatalanMoments.relative_error_cancels
+#print axioms PPrime.CatalanMoments.moment_k1_parsEval
+#print axioms PPrime.CatalanMoments.x33_refined_tensor_family
+#print axioms PPrime.CatalanMoments.catalan_moment_chain
