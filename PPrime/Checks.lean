@@ -47,6 +47,7 @@ import PPrime.ExplicitFormula
 import PPrime.ZeroResonance
 import PPrime.ATGMoment
 import PPrime.AFDFailure
+import PPrime.ReadyTheoremGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -387,3 +388,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.AFDFailure.spike_kills_budget
 #print axioms PPrime.AFDFailure.cs_participation
 #print axioms PPrime.AFDFailure.peak_from_gauge
+
+-- 开放现成定理轮：挠贡献/预算吸收/Weil平方化/Weil⇒b/单值群二分/单位根z²/对角基线/全部矩
+#print axioms PPrime.ReadyTheoremGate.torsion_contribution
+#print axioms PPrime.ReadyTheoremGate.torsion_absorbed
+#print axioms PPrime.ReadyTheoremGate.weil_pointwise_sq
+#print axioms PPrime.ReadyTheoremGate.weil_implies_b
+#print axioms PPrime.ReadyTheoremGate.dichotomy_finite_or_weil
+#print axioms PPrime.ReadyTheoremGate.unit_root_theta_is_square
+#print axioms PPrime.ReadyTheoremGate.fourth_moment_diagonal
+#print axioms PPrime.ReadyTheoremGate.weil_supplies_all_moments
