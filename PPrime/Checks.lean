@@ -45,6 +45,7 @@ import PPrime.ResolventSplit
 import PPrime.ModulatedModel
 import PPrime.ExplicitFormula
 import PPrime.ZeroResonance
+import PPrime.ATGMoment
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -365,3 +366,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ZeroResonance.zeros_sup_le_moment
 #print axioms PPrime.ZeroResonance.moment_to_target_chain
 #print axioms PPrime.ZeroResonance.diag_of_off_zero
+
+-- ATG重看轮：C-S下界/Hölder插值/A幂/插值不可能/同相M_k/sup相位下界/每副本层/闭环消费
+#print axioms PPrime.ATGMoment.cs_lower_M2
+#print axioms PPrime.ATGMoment.holder_interp
+#print axioms PPrime.ATGMoment.A_pow_le
+#print axioms PPrime.ATGMoment.interp_impossible
+#print axioms PPrime.ATGMoment.flat_Mk
+#print axioms PPrime.ATGMoment.phase_uniform_lower
+#print axioms PPrime.ATGMoment.per_copy_implies_AR8
+#print axioms PPrime.ATGMoment.per_copy_to_target_chain
