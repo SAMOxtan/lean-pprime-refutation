@@ -55,6 +55,7 @@ import PPrime.CAxisFourier
 import PPrime.MomentClosure
 import PPrime.CertificationBoundary
 import PPrime.SparseConvolution
+import PPrime.CumulantAudit
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -445,3 +446,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SparseConvolution.ip_le_sup_sq_over_l2
 #print axioms PPrime.SparseConvolution.moment_interp_bound
 #print axioms PPrime.SparseConvolution.conv_trivial_scalar
+
+-- 归一化审计轮：中心化四阶展开/unit归一/Wick对角恒等
+#print axioms PPrime.CumulantAudit.centered_fourth_expansion
+#print axioms PPrime.CumulantAudit.unit_normalization
+#print axioms PPrime.CumulantAudit.wick_diagonal_identity
