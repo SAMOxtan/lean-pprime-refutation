@@ -69,6 +69,7 @@ import PPrime.ExactVarianceKernel
 import PPrime.ExplicitCoordinate
 import PPrime.PowerStructure
 import PPrime.EndpointCalibration
+import PPrime.FullConditionalChain
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -540,3 +541,7 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.EndpointCalibration.joint_worst_excluded_cB
 #print axioms PPrime.EndpointCalibration.endpoint_form_excluded
 #print axioms PPrime.EndpointCalibration.endpoint_chain_closes
+
+-- 完整条件式链轮：单文件 (b)⇒A1 链（12 条真消费）与 J3 根核
+#print axioms PPrime.FullConditionalChain.b_path_conditional_chain
+#print axioms PPrime.FullConditionalChain.j3_root_in_chain
