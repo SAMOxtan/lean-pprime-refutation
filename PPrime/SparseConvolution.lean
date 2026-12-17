@@ -96,9 +96,8 @@ theorem moment_interp_bound {ι : Type*} [Fintype ι] (v : ι → ℝ) (B : ℝ)
 theorem conv_trivial_scalar (T R g : ℝ) (hR : 0 < R) (hg : 1 < g)
     (hgap : T = R * Real.sqrt (g / Real.log g)) :
     T / R = Real.sqrt (g / Real.log g) := by
-  rw [hgap]
-  field_simp [ne_of_gt hR]
-  ring
+  rw [hgap, mul_comm R]
+  exact mul_div_cancel_right₀ _ (ne_of_gt hR)
 
 end SparseConvolution
 
