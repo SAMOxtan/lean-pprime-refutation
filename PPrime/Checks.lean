@@ -58,6 +58,7 @@ import PPrime.SparseConvolution
 import PPrime.CumulantAudit
 import PPrime.CumulantPath
 import PPrime.ClusterGate
+import PPrime.FubiniGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -463,3 +464,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ClusterGate.kl_fourier_prod
 #print axioms PPrime.ClusterGate.bernstein_threshold_exact
 #print axioms PPrime.ClusterGate.asymptotic_A_to_one
+
+-- Fubini奇点轮：EGF导数/HS标量核/beta有限实例/带宽阈值闭合
+#print axioms PPrime.FubiniGate.egf_derivative_scalar
+#print axioms PPrime.FubiniGate.hs_trace_scalar
+#print axioms PPrime.FubiniGate.beta_four_small_j
+#print axioms PPrime.FubiniGate.bandwidth_closes_threshold
