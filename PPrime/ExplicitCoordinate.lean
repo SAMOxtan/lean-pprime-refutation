@@ -57,8 +57,7 @@ namespace ExplicitCoordinate
     真证 `field_simp` + `ring`（`Real.pi_ne_zero`）。 -/
 theorem alpha_fourier_identity (gam L : ℝ) :
     2 * Real.pi * (gam * L / (2 * Real.pi)) = gam * L := by
-  field_simp [Real.pi_ne_zero]
-  ring
+  field_simp [Real.pi_ne_zero] <;> ring
 
 /-- **`migration_root_identity`**：(J3) 承重恒等式（精确，非拟合）。
     前件 `hdelta` 是 (G5) 的 $\delta=\frac{2\pi\sqrt{2\pi}}{\beta^*}\cdot0.708\cdot(1-V)$（$\beta^*=5/3$ 故 $3/5$）。
@@ -70,8 +69,7 @@ theorem migration_root_identity (L iv delta : ℝ) (hL : 0 < L)
     (708 / 1000 : ℝ) * Real.sqrt (2 * Real.pi) * iv / L =
       (5 / 3 : ℝ) * delta / (2 * Real.pi * L) := by
   rw [hdelta]
-  field_simp [hpi, ne_of_gt hL]
-  ring
+  field_simp [hpi, ne_of_gt hL] <;> ring
 
 /-- **`montgomery_linear_region`**：(J4) 值域核。由 $\delta=\frac{669}{100}(1-\alpha)$ 与 $\delta\in[1,2]$
     给 $\alpha\in[469/669,569/669]=[0.7009,0.8505]$（用 $7/10$ 与 $851/1000$ 作有理外界），
