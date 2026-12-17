@@ -46,7 +46,7 @@ namespace FubiniGate
     分母消去步。真证 `field_simp` + `ring`。 -/
 theorem egf_derivative_scalar (u : ℝ) (hu : u ≠ 2) :
     (u / (2 - u)) * (2 - u) = u := by
-  have h2 : (2 - u) ≠ 0 := sub_ne_zero.mpr hu
+  have h2 : (2 - u) ≠ 0 := sub_ne_zero.mpr (Ne.symm hu)
   field_simp [h2]
 
 /-- **`hs_trace_scalar`**：(T3) 的指数合并标量核，**真消费** `omega` 的 Nat 算术。
