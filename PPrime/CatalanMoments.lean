@@ -68,7 +68,7 @@ noncomputable def C (k : ℕ) : ℝ := (Nat.choose (2 * k) k : ℝ) / (k + 1)
     $C_1=1,C_2=2,C_3=5,C_4=14$；$C_1=1$ 正是 (T4) $k=1$ 与 (AO) Parseval 的自洽值。
     真证 `norm_num`。 -/
 theorem catalan_small_values : C 1 = 1 ∧ C 2 = 2 ∧ C 3 = 5 ∧ C 4 = 14 := by
-  norm_num [C]
+  norm_num [C, Nat.choose]
 
 /-- **`catalan_pos`**：(T1)/(T3) 的主项正性核（相对误差除法合法）。
     真证 `Nat.choose_pos` + `positivity`。 -/
@@ -104,7 +104,7 @@ theorem relative_error_cancels (Ck four_k sqrtp c spk : ℝ)
     与 Catalan 矩判据在 $k=1$ 完全一致。真证 `norm_num` + `field_simp`。 -/
 theorem moment_k1_parsEval (S : ℝ) (hS : S ≠ 0) : C 1 = 1 ∧ S / S = 1 := by
   constructor
-  · norm_num [C]
+  · norm_num [C, Nat.choose]
   · field_simp [hS]
 
 /-- **`x33_refined_tensor_family`**：(T5) 的 X33 精确化核。
@@ -113,7 +113,7 @@ theorem moment_k1_parsEval (S : ℝ) (hS : S ≠ 0) : C 1 = 1 ∧ S / S = 1 := b
     故 X33 只排除固定 rank 单层 $\operatorname{tr}$，不排除 $\mathrm{std}^{\otimes2k}$ 族。真证 `norm_num`。 -/
 theorem x33_refined_tensor_family :
     C 2 = 2 ∧ C 2 > C 1 ∧ 4 ^ 2 = C 2 + (4 ^ 2 - C 2) ∧ (4 ^ 2 - C 2 : ℝ) = 14 := by
-  norm_num [C]
+  norm_num [C, Nat.choose]
 
 /-- **`catalan_moment_chain`**：本轮主核，**真消费 7 条已证/本文件定理**。
     `catalan_small_values`(T1)、`catalan_pos`(T1/T3)、`catalan_ogf_identity`(T1)、
@@ -121,7 +121,7 @@ theorem x33_refined_tensor_family :
     `KloostermanSheafCalibration.primegaps_purity_identity`(`EJ` S1)、
     `FixedPointElimination.rthr_is_derived`（(b) 路径）。
     ⇒ Catalan 矩定理 + 相对误差订正 + K4.d 矩恒等式判据 + X33 精确化，与既有两个条件式链闭合。 -/
-theorem catalan_moment_chain (k x s Ck four_k sqrtp c spk S q p : ℝ)
+theorem catalan_moment_chain (k : ℕ) (x s Ck four_k sqrtp c spk S q p : ℝ)
     (hx : x ≠ 0) (hs : s ^ 2 = 1 - 4 * x)
     (hC : Ck * spk = four_k) (hCk : Ck ≠ 0) (hsqrtp : sqrtp ≠ 0)
     (hS : S ≠ 0) (hp : p ≠ 0)
