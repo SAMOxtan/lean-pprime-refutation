@@ -63,6 +63,7 @@ import PPrime.ExplicitThreshold
 import PPrime.ExplicitChain
 import PPrime.DeltaBernstein
 import PPrime.HigherCorrelation
+import PPrime.SpitzerUniformity
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -496,3 +497,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.HigherCorrelation.cluster_bernstein_three
 #print axioms PPrime.HigherCorrelation.cluster_bernstein_four
 #print axioms PPrime.HigherCorrelation.candidate_interval_closes
+
+-- Spitzer归一与方差迁移轮：kernel值域/组合枚举/归一化Bernstein/EGF指数界
+#print axioms PPrime.SpitzerUniformity.rs_spitzer_kernel_range
+#print axioms PPrime.SpitzerUniformity.spitzer_partition_norm_four
+#print axioms PPrime.SpitzerUniformity.normalized_kernel_bernstein_four
+#print axioms PPrime.SpitzerUniformity.egf_bound_exponential
