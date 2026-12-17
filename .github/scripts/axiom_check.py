@@ -3,7 +3,11 @@ import re
 import sys
 
 ALLOW = {'propext', 'Classical.choice', 'Quot.sound'}
-lines = [l for l in open('axioms_report.txt') if 'depends on axioms' in l]
+# Lean 的 #print axioms 会把较长的公理列表折行输出（续行以空格开头）；
+# 先压平续行再按句收集，避免 '[...]' 跨行导致 re.search 失配。
+text = open('axioms_report.txt').read()
+flat = re.sub(r'\n[ \t]+', ' ', text)
+lines = [l for l in flat.splitlines() if 'depends on axioms' in l]
 expected = sum(1 for l in open('PPrime/Checks.lean') if l.strip().startswith('#print axioms'))
 bad = []
 for l in lines:
