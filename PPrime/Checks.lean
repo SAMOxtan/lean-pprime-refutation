@@ -56,6 +56,7 @@ import PPrime.MomentClosure
 import PPrime.CertificationBoundary
 import PPrime.SparseConvolution
 import PPrime.CumulantAudit
+import PPrime.CumulantPath
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -451,3 +452,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CumulantAudit.centered_fourth_expansion
 #print axioms PPrime.CumulantAudit.unit_normalization
 #print axioms PPrime.CumulantAudit.wick_diagonal_identity
+
+-- 累积量路径轮：四阶递推/Bernstein四阶/阈值标量版
+#print axioms PPrime.CumulantPath.cumulant_fourth_recurrence
+#print axioms PPrime.CumulantPath.bernstein_fourth_moment
+#print axioms PPrime.CumulantPath.bernstein_implies_threshold
