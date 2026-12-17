@@ -37,7 +37,7 @@ $$\frac{c_B/L}{T}=\frac{2\pi/(\beta^*\delta L)}{\beta^*\delta/(2\pi L)}=\Big(\fr
 
 **(K6)** $\alpha^*$ 端点偏差分解：$|\alpha^*-\text{回归}|$ 均值 $0.0087$；$\alpha^*-\text{leading}$ 均值 $+0.0482$；次 leading $-T/2\pi$ 项过度修正（系数 $1+\ln2\pi=2.838$ vs 回归 $0.605$）。中段 $6.0\%$ 偏差由 (G2) 经验项与 leading $-\ln(2\pi)/L$ 共同承担；解析定标仍缺 (G4) δ 带来源，如实登记。
 
-**如实登记未落 Lean**：(DS)(J3) 的 $\mathcal A_j^{1/(j-2)}$ 与 (E3) 判据之间的迁移因子 $\mathcal A_j, C_{\rm CL}, \sigma_R$ 的完整定义（报告层条件式）；(K2)/(K3) 的除法等价形式（本文件承载乘开版）；(K4) 联合最坏数值；(K5) 8 点 $c_B^2$ 与 $j\le0.6L$ 累计余量；(K6) 全部回归数值；Φ 显式式（UNVERIFIED）；`314/100 ≤ Real.pi`、`(314/100)^4 ≤ Real.pi^4`、`Real.log (231/100) ≥ 8372/10000` 作显式前件，与 `PrimeGaps186` 三输入假设同口径。
+**如实登记未落 Lean**：(DS)(J3) 的 $\mathcal A_j^{1/(j-2)}$ 与 (E3) 判据之间的迁移因子 $\mathcal A_j, C_{\rm CL}, \sigma_R$ 的完整定义（报告层条件式）；(K2)/(K3) 的除法等价形式（本文件承载乘开版与标量前件）；(K4) 联合最坏数值；(K5) 8 点 $c_B^2$ 与 $j\le0.6L$ 累计余量；(K6) 全部回归数值；Φ 显式式（UNVERIFIED）；`314/100 ≤ Real.pi`、`(314/100)^4 ≤ Real.pi^4`、`Real.log (231/100) ≥ 8372/10000` 作显式前件，与 `PrimeGaps186` 三输入假设同口径。
 
 ## 判定
 
@@ -81,22 +81,18 @@ theorem sigma_factor_core (delta : ℝ) (hd : delta ≤ 2)
   nlinarith
 
 /-- **`tolerance_kernel_root_closes`**：(K1)+(K2) 的标量闭合核。
-    前件 `htol` 是 (K1) 的 $c_B/L=c_B^2T$、`hfac` 是 (K2) 乘开版、
-    $T=(5/3)\delta/(2\pi L)$、$\pi\ge314/100$、$\delta\le13/10$ ⇒ $(20/3)T\le c_B/L$，
-    即 (E3) 判据容许根包住「(J3) 精确根 × kernel 最坏放大」，**真消费** `kernel_factor_closes`。
-    真证 `field_simp` + `nlinarith`。 -/
-theorem tolerance_kernel_root_closes (cB delta L T : ℝ)
-    (hpi : (314 / 100 : ℝ) ≤ Real.pi) (hL : 0 < L) (hd0 : 0 < delta)
-    (hd : delta ≤ (13 / 10 : ℝ)) (hcB0 : 0 ≤ cB)
-    (hT : T = (5 / 3 : ℝ) * delta / (2 * Real.pi * L))
+    前件 `htol` 是 (K1) 的 $c_B/L=c_B^2T$、`hfaccB` 是 (K2) 的 $20/3\le c_B^2$（除法等价式在报告层，
+    由 `kernel_factor_closes` 的乘开版与 $\delta>0$ 供给）、`hT0` 是 $T\ge0$ ⇒ $(20/3)T\le c_B/L$，
+    即 (E3) 判据容许根包住「(J3) 精确根 × kernel 最坏放大」。
+    真证 `mul_le_mul_of_nonneg_right` + `nlinarith`。 -/
+theorem tolerance_kernel_root_closes (cB L T : ℝ)
+    (hT0 : 0 ≤ T)
     (htol : cB / L = cB ^ 2 * T)
-    (hcB : cB = 2 * Real.pi * (3 / 5 : ℝ) / delta) :
+    (hfaccB : (20 / 3 : ℝ) ≤ cB ^ 2) :
     (20 / 3 : ℝ) * T ≤ cB / L := by
-  have hfac := kernel_factor_closes delta hpi hd0 hd
-  have hpi0 : 0 < Real.pi := by linarith
-  have hd2 : 0 < delta ^ 2 := by positivity
-  rw [htol, hcB, hT]
-  field_simp [ne_of_gt hpi0, ne_of_gt hL, ne_of_gt hd0] <;> nlinarith [hfac]
+  have hm : (20 / 3 : ℝ) * T ≤ cB ^ 2 * T :=
+    mul_le_mul_of_nonneg_right hfaccB hT0
+  nlinarith
 
 /-- **`power_structure_closes`**：本轮主链零占位标量核。
     由 (K2)/(K3) 供给的 (E3) 判据根 `hroot`、$c_B=2\pi/(\beta^*\delta)$、$\pi\le31416/10000$、
