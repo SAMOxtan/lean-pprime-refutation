@@ -44,10 +44,6 @@ noncomputable section
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **`M_sq_of_three`**：(H2) 的抽象代数核。设 `M=F·G`，且
-    `G·F = p·P − J`、`F·P·G = p·I − J`、`F·J·G = J`（逐元素供给），
-    则 `M² = p²·I − (p+1)·J`。真证：结合律展开 + `ring`。
-    **`hGF`/`hFPG`/`hFJG` 逐元素真消费**（不是把结论塞进前提）。 -/
 /-- **`U_sq_of_M_sq`**：(H3) 标量代数核 —— 若 `M²=p²I−(p+1)J`、`U=M/p`、
     `J=(p−1)·E`，且 `p≠0`，则 `U²=I−(1−(p ^ 2)⁻¹)E`。真证 `field_simp`+`ring`。 -/
 theorem U_sq_of_M_sq (p E : ℂ) (hp : p ≠ 0) :
