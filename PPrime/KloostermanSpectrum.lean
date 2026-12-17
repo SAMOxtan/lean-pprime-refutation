@@ -136,15 +136,19 @@ theorem ramanujan_sq (P : Phase (A := A)) (I : InvSet A) (k k' : A) :
           P.psi ((k - t) * x) * P.psi ((t - k') * y) := by
           apply Finset.sum_congr rfl; intro x _
           rw [Finset.sum_comm]
+    _ = ∑ x in I.H, ∑ y in I.H, ∑ t : A,
+          P.psi (t * (y - x)) * P.psi (k * x - k' * y) := by
+          apply Finset.sum_congr rfl; intro x _
+          apply Finset.sum_congr rfl; intro y _
+          apply Finset.sum_congr rfl; intro t _
+          rw [← P.add]
+          congr 1
+          ring
     _ = ∑ x in I.H, ∑ y in I.H,
           (∑ t : A, P.psi (t * (y - x))) * P.psi (k * x - k' * y) := by
           apply Finset.sum_congr rfl; intro x _
           apply Finset.sum_congr rfl; intro y _
           rw [← Finset.sum_mul]
-          apply Finset.sum_congr rfl; intro t _
-          rw [← P.add]
-          congr 1
-          ring
     _ = ∑ x in I.H, ∑ y in I.H,
           (if y - x = 0 then (Fintype.card A : ℂ) else 0) * P.psi (k * x - k' * y) := by
           apply Finset.sum_congr rfl; intro x _
@@ -152,9 +156,9 @@ theorem ramanujan_sq (P : Phase (A := A)) (I : InvSet A) (k k' : A) :
           rw [P.orth]
     _ = (Fintype.card A : ℂ) * ∑ x in I.H, P.psi ((k - k') * x) := by
           rw [Finset.mul_sum]
-          apply Finset.sum_congr rfl; intro x _
+          apply Finset.sum_congr rfl; intro x hx
           simp only [sub_eq_zero]
-          rw [Finset.sum_ite_eq', Finset.mem_univ, if_true]
+          simp [Finset.sum_ite_eq', hx]
           congr 1
           ring
 
@@ -166,9 +170,17 @@ theorem gram_is_projection (P : Phase (A := A)) (I : InvSet A) (k k' : A) :
         ((Fintype.card A : ℂ) * ram P I k' t)) =
       (Fintype.card A : ℂ) ^ 2 *
         ((Fintype.card A : ℂ) * ram P I k' k) := by
-  rw [← Finset.mul_sum]
-  apply congrArg (fun z : ℂ => (Fintype.card A : ℂ) ^ 2 * z)
-  simpa [mul_comm, mul_left_comm, mul_assoc] using ramanujan_sq P I k' k
+  calc
+    (∑ t : A, ((Fintype.card A : ℂ) * ram P I t k) *
+        ((Fintype.card A : ℂ) * ram P I k' t))
+      = ∑ t : A, (Fintype.card A : ℂ) ^ 2 * (ram P I t k * ram P I k' t) := by
+          apply Finset.sum_congr rfl; intro t _; ring
+    _ = (Fintype.card A : ℂ) ^ 2 * (∑ t : A, ram P I t k * ram P I k' t) := by
+          rw [Finset.mul_sum]
+    _ = (Fintype.card A : ℂ) ^ 2 *
+          ((Fintype.card A : ℂ) * ram P I k' k) := by
+          congr 1
+          simpa [mul_comm] using ramanujan_sq P I k' k
 
 /-- **`spectral_no_saving`**：(G5) —— 若 Gram 是投影（`hgram` 供给
     `‖Mx‖²≤card²‖x‖²`），C–S 给 `|⟨x,Mx⟩|≤card‖x‖²`，**恰是平凡界 `S`**。
@@ -195,8 +207,8 @@ theorem spectral_no_saving (x y : A → ℂ) (card : ℝ)
       · positivity
     _ = Real.sqrt X * (card * Real.sqrt X) := by rw [hs]
     _ = card * X := by
-      rw [← mul_assoc, ← sq, Real.sq_sqrt hX]
-      ring
+      rw [show Real.sqrt X * (card * Real.sqrt X) = card * (Real.sqrt X) ^ 2 by ring]
+      rw [Real.sq_sqrt hX]
 
 end
 
