@@ -80,7 +80,13 @@ theorem gauge_theta {K : Type*} [Fintype K]
       = (fun χ : K => (u χ) ^ 2 * ((a χ) ^ 2 / (a χ * star (a χ)))) := by
   funext χ
   rw [star_mul]
-  field_simp [hunit χ, hw χ] <;> ring
+  have hden : (u χ * a χ) * (star (a χ) * star (u χ)) = a χ * star (a χ) := by
+    calc
+      (u χ * a χ) * (star (a χ) * star (u χ))
+          = (u χ * star (u χ)) * (a χ * star (a χ)) := by ring
+      _ = a χ * star (a χ) := by rw [hunit χ, one_mul]
+  rw [hden]
+  field_simp [hw χ] <;> ring
 
 /-- **`gauge_chain_invariant`**：若链 `F` 只消费模长谱（L1/C3），
     即 `F` 在 `|·|²` 相等时给同值，则 `F(u·â)=F(â)`。
