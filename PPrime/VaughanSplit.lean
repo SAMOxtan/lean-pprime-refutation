@@ -19,7 +19,7 @@ import PPrime.ReadyTheoremGate
   + 逐点四分 + `ring`），真证；
 - `log_sq_le_four_mul`：`(log N)² ≤ 4N`（`Real.log_sqrt` +
   `Real.log_le_sub_one_of_pos` 于 `√N`，真证）；
-- `typeI_log_budget`：S12 的 `(log N)^5 ≤ 4N(log N)^3`，**真消费**前者；
+- `triangle_over_d_no_gain`：S11 封路结论的代数核（粗链界不小于平凡界），独立真证；
 - `log_power_is_cost_not_saving`：S9/S15 符号结论 —— 若 Weil 的 `√N`
   幂次节省可被对数幂吸收（`√N ≤ C√L`，`L=log N`），则 `log N ≤ 4C²`，
   即只在有界 N 上可能；**真消费** `log_sq_le_four_mul`；
@@ -79,16 +79,21 @@ theorem log_sq_le_four_mul {N : ℝ} (hN : 1 ≤ N) : (Real.log N) ^ 2 ≤ 4 * N
   rw [← pow_two, ← pow_two] at hm
   nlinarith [Real.sq_sqrt hsN]
 
-/-- **`typeI_log_budget`**：S12 —— `(log N)^5 ≤ 4N·(log N)^3`，
-    即 Type I 误差 `(ln N)^{5/2}` 的平方化形态落在预算
-    `√N(ln N)^{3/2}` 之内。**真消费** `log_sq_le_four_mul`。 -/
-theorem typeI_log_budget {N : ℝ} (hN : 1 ≤ N) :
-    (Real.log N) ^ 5 ≤ 4 * N * (Real.log N) ^ 3 := by
-  have h := log_sq_le_four_mul hN
-  have hlog : 0 ≤ Real.log N := Real.log_nonneg hN
-  have h3 : 0 ≤ (Real.log N) ^ 3 := by positivity
-  have hm := mul_le_mul_of_nonneg_right h h3
-  nlinarith [hm]
+/-- **`triangle_over_d_no_gain`**：S11 封路结论的代数核 —— 逐 `d` 独立
+    三角控制给出的粗链界 `2·U·N·L²·√L` **不小于平凡界** `N·L²`
+    （`U≥1, L≥1` 即可），故该链零信息。真证 `mul_le_mul` + `mul_nonneg`。 -/
+theorem triangle_over_d_no_gain {N U L : ℝ}
+    (hN : 1 ≤ N) (hU : 1 ≤ U) (hL : 1 ≤ L) :
+    N * L ^ 2 ≤ 2 * U * N * L ^ 2 * Real.sqrt L := by
+  have hsL : 1 ≤ Real.sqrt L := by
+    have hsq := Real.sq_sqrt (by linarith : 0 ≤ L)
+    nlinarith [Real.sqrt_nonneg L]
+  have hyz : 1 ≤ U * Real.sqrt L := by
+    simpa using (mul_le_mul hU hsL (by norm_num : 0 ≤ (1 : ℝ)) (by linarith : 0 ≤ U))
+  have hx : 0 ≤ N * L ^ 2 := mul_nonneg (by linarith) (sq_nonneg L)
+  have hc : 0 ≤ 2 * (U * Real.sqrt L) - 1 := by linarith
+  have hp := mul_nonneg hx hc
+  nlinarith
 
 /-! ### 三、符号结论：`log` 因子是代价方，不是节省方（S9/S15） -/
 

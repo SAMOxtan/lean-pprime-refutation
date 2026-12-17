@@ -403,6 +403,6 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 -- 双曲线拆分轮：Vaughan划分核/对数幂账/符号结论/可分离行列式
 #print axioms PPrime.VaughanSplit.vaughan_partition
 #print axioms PPrime.VaughanSplit.log_sq_le_four_mul
-#print axioms PPrime.VaughanSplit.typeI_log_budget
+#print axioms PPrime.VaughanSplit.triangle_over_d_no_gain
 #print axioms PPrime.VaughanSplit.log_power_is_cost_not_saving
 #print axioms PPrime.VaughanSplit.separable_det_zero
