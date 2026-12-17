@@ -102,10 +102,10 @@ theorem b_path_conditional_chain (A cB L iv alpha delta T gam N d q eps : ℝ)
   have hps := PowerStructure.power_structure_closes A cB L ((20 / 3 : ℝ) * T) delta
     hL hcB0 hd0 hdelta13 hpi hlog hcB hroot hcrit hA
   have hcB_le : cB ≤ 2 * Real.pi * (3 / 5 : ℝ) / ((669 / 100 : ℝ) * iv) := by
-    rw [hcB, hdelta]
+    simpa [hcB, hdelta]
   have hec := EndpointCalibration.endpoint_chain_closes A cB L iv hiv hiv3 hpi hL hlog hcB0 hcB_le hA
   have hcc := ExplicitCoordinate.coordinate_chain_closes A cB L iv alpha delta
-    hiv hiv1' hpi hL hlog hcB0 ha hdelta (by rw [← hdelta]; exact le_of_eq hcB) hA
+    hiv hiv1' hpi hL hlog hcB0 ha hdelta (le_of_eq hcB) hA
   exact ⟨hps.2, hband.1, hband.2, hdelta13, hroot, hmont.1, hmont.2⟩
 
 /-- **`j3_root_in_chain`**：(DS)(J3) 精确根恒等式在链内的独立标量核。
