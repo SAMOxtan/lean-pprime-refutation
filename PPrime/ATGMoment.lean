@@ -15,7 +15,8 @@ import PPrime.ZeroResonance
 - (G2) ATG 式 (16.2) 求和律 `P(ΣV_j) ≤ max P(V_j)+Δ log m` ＝ Hölder 插值；
 - (G3) Def 16.1「每个复赋值」/ spectral §5.4「supremum over phases」＝相位上取上确界。
 
-记号 `M_k=Σ_a|θ̂(a)|^{2k}`，`A=C² ln g`，(AR8) ⇔ `M_k ≤ g·A^k` 于 `k≈ln g`。
+记号 `M_k=Σ_a|θ̂(a)|^{2k}`，`A:=C²ln g`（不含因子 g），`gA=C²g ln g`；
+(AR8) ⇔ `M_k ≤ g·(gA)^k = A^k g^{k+1}` 于 `k≈ln g`。
 
 ## 承载度
 
@@ -98,23 +99,23 @@ theorem A_pow_le (A g : ℝ) (k : ℕ) (hA : 0 ≤ A) (hA2 : A ^ 2 ≤ g) :
 
 /-- **定理 I**：`1<g`、`0≤A`、`A²≤g`（大 g 下 `A=C²ln g` 自动满足）、`k≥5`，
     且 `hmono` 是 `g^m` 对指数的单调性（`g>1` 的标准库实例）。
-    若 (AU1) 的上界足以推出 (AU2)，即除掉 `g` 后的
-    `g^{2k-2} ≤ A^k`（由 `g^{2k-4}M₂ ≤ gA^k` 与 `M₂≥g³` 供给），
-    则矛盾。
+    若 (AU1) 的上界足以推出 (AU2)，即
+    `g^{2k-4} ≤ A^k`（由 `g^{2k-4}M₂ ≤ g·(gA)^k` 与 `M₂≥g³` 供给，
+    其中 `A=C²ln g`、`gA=C²g ln g`），则矛盾。
 
-    证明：平方给 `g^{4k-4} ≤ A^{2k}`；由 `A_pow_le` 得 `A^{2k} ≤ g^k`；
-    故 `g^{4k-4} ≤ g^k` ⇒ `4k-4 ≤ k` ⇒ `k ≤ 4/3`，与 `k≥5` 矛盾。
+    证明：平方给 `g^{4k-8} ≤ A^{2k}`；由 `A_pow_le` 得 `A^{2k} ≤ g^k`；
+    故 `g^{4k-8} ≤ g^k` ⇒ `4k-8 ≤ k` ⇒ `k ≤ 8/3`，与 `k≥5` 矛盾。
     **纯代数、无 log API、无 sqrt**（平方两次避开开方）。 -/
 theorem interp_impossible (g A : ℝ) (k : ℕ)
     (hg : 1 < g) (hA : 0 ≤ A) (hA2 : A ^ 2 ≤ g) (hk : 5 ≤ k)
     (hmono : ∀ {m n : ℕ}, g ^ m ≤ g ^ n → m ≤ n)
-    (hneed : g ^ (2 * k - 2) ≤ A ^ k) : False := by
+    (hneed : g ^ (2 * k - 4) ≤ A ^ k) : False := by
   have hgpos : 0 < g := by linarith
-  have hsq : g ^ (2 * k - 2) * g ^ (2 * k - 2) ≤ A ^ k * A ^ k :=
+  have hsq : g ^ (2 * k - 4) * g ^ (2 * k - 4) ≤ A ^ k * A ^ k :=
     mul_le_mul hneed hneed (by positivity) (by positivity)
-  have h1 : g ^ (4 * k - 4) ≤ A ^ (2 * k) := by
+  have h1 : g ^ (4 * k - 8) ≤ A ^ (2 * k) := by
     calc
-      g ^ (4 * k - 4) = g ^ (2 * k - 2) * g ^ (2 * k - 2) := by
+      g ^ (4 * k - 8) = g ^ (2 * k - 4) * g ^ (2 * k - 4) := by
         rw [← pow_add]
         congr 1
         omega
@@ -123,8 +124,8 @@ theorem interp_impossible (g A : ℝ) (k : ℕ)
         rw [← pow_add]
         congr 1
         omega
-  have h2 : g ^ (4 * k - 4) ≤ g ^ k := le_trans h1 (A_pow_le A g k hA hA2)
-  have hk' : 4 * k - 4 ≤ k := hmono h2
+  have h2 : g ^ (4 * k - 8) ≤ g ^ k := le_trans h1 (A_pow_le A g k hA hA2)
+  have hk' : 4 * k - 8 ≤ k := hmono h2
   omega
 
 /-! ### 五、定理 II：同相输入的 `M_k=g^{2k}` 与 sup-over-phases 定价 -/
@@ -138,7 +139,7 @@ theorem flat_Mk {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [Finset.sum_eq_single a0]
   · simp
   · intro b _ hb
-    simp [hb, zero_pow hpos]
+    simp [hb, zero_pow (by omega : 2 * k ≠ 0)]
   · intro hc
     simp at hc
 
@@ -163,7 +164,7 @@ theorem phase_uniform_lower {ι : Type*} [Fintype ι] [DecidableEq ι]
     rw [Finset.sum_eq_single a0]
     · simp
     · intro b _ hb
-      simp [hb, zero_pow hpos]
+      simp [hb, zero_pow (by omega : 2 * k ≠ 0)]
     · intro hc
       simp at hc
   rwa [hU] at h
