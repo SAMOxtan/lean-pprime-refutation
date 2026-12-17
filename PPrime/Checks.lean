@@ -52,6 +52,7 @@ import PPrime.VaughanSplit
 import PPrime.KloostermanSpectrum
 import PPrime.SpectralInvolution
 import PPrime.CAxisFourier
+import PPrime.MomentClosure
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -426,3 +427,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CAxisFourier.parseval_sigma_sq
 #print axioms PPrime.CAxisFourier.cs_trivial_sq
 #print axioms PPrime.CAxisFourier.diag_offdiag_scalar
+
+-- 闭合轮：dc修正/C显式界/闭合传导/张量谱不足
+#print axioms PPrime.MomentClosure.dc_correction_bound
+#print axioms PPrime.MomentClosure.catalan_C_le_three
+#print axioms PPrime.MomentClosure.catalan_conducts_sigma
+#print axioms PPrime.MomentClosure.tensor_sigma2_insufficient
