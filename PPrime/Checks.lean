@@ -66,6 +66,7 @@ import PPrime.HigherCorrelation
 import PPrime.SpitzerUniformity
 import PPrime.SupportTransfer
 import PPrime.ExactVarianceKernel
+import PPrime.ExplicitCoordinate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -517,3 +518,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExactVarianceKernel.variance_kernel_ratio
 #print axioms PPrime.ExactVarianceKernel.alpha_invariant_bounds
 #print axioms PPrime.ExactVarianceKernel.montgomery_kernel_closes
+
+-- 显式公式坐标闭合轮：换元恒等式/迁移根精确恒等式/Montgomery线性区/主链消费
+#print axioms PPrime.ExplicitCoordinate.alpha_fourier_identity
+#print axioms PPrime.ExplicitCoordinate.migration_root_identity
+#print axioms PPrime.ExplicitCoordinate.montgomery_linear_region
+#print axioms PPrime.ExplicitCoordinate.coordinate_chain_closes
