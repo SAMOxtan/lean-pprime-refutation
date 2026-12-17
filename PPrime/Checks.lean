@@ -65,6 +65,7 @@ import PPrime.DeltaBernstein
 import PPrime.HigherCorrelation
 import PPrime.SpitzerUniformity
 import PPrime.SupportTransfer
+import PPrime.ExactVarianceKernel
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -510,3 +511,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SupportTransfer.comb_vs_factorial_eight
 #print axioms PPrime.SupportTransfer.kernel_closure_bounds
 #print axioms PPrime.SupportTransfer.closure_kernel_closes_threshold
+
+-- 精确方差核与Montgomery不变量轮：三角核同一性/方差比/alpha值域/主链双消费
+#print axioms PPrime.ExactVarianceKernel.triangle_kernel_identity
+#print axioms PPrime.ExactVarianceKernel.variance_kernel_ratio
+#print axioms PPrime.ExactVarianceKernel.alpha_invariant_bounds
+#print axioms PPrime.ExactVarianceKernel.montgomery_kernel_closes
