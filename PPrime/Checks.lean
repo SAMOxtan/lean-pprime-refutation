@@ -53,6 +53,7 @@ import PPrime.KloostermanSpectrum
 import PPrime.SpectralInvolution
 import PPrime.CAxisFourier
 import PPrime.MomentClosure
+import PPrime.CertificationBoundary
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -433,3 +434,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.MomentClosure.catalan_C_le_three
 #print axioms PPrime.MomentClosure.catalan_conducts_sigma
 #print axioms PPrime.MomentClosure.tensor_sigma2_insufficient
+
+-- 认证边界轮：Gauss平方纯相位/参与率差/阶乘次高斯
+#print axioms PPrime.CertificationBoundary.tau_sq_pure_phase
+#print axioms PPrime.CertificationBoundary.ip_ratio_of_l4_gap
+#print axioms PPrime.CertificationBoundary.factorial_le_subgaussian
