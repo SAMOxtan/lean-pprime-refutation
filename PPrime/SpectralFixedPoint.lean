@@ -87,6 +87,7 @@ theorem dyson_edge_identity (cB T delta L : ℝ)
     (hT : T = (5 / 3 : ℝ) * delta / (2 * Real.pi * L)) :
     2 * (cB * T) = 2 / L := by
   rw [cB_T_exact cB T delta L hpi hL hd hcB hT]
+  ring
 
 /-- **`dyson_discriminant_positive`**：(O5) 的判别式核。
     $L\ge5$、$z\ge1$ 时 $z^2-(2/L)^2>0$（因 $2/L\le2/5$），即固定点方程在 (M1) 带（下沿 $>1$）内两根实。
@@ -95,8 +96,10 @@ theorem dyson_discriminant_positive (z L : ℝ) (hL : (5 : ℝ) ≤ L) (hz : (1 
     0 < z ^ 2 - (2 / L) ^ 2 := by
   have hL0 : 0 < L := by linarith
   have hfrac : (2 / L : ℝ) ≤ (2 / 5 : ℝ) := by
-    have : (2 : ℝ) * 5 ≤ 2 * L := by nlinarith
-    exact (div_le_div_iff_of_pos_left (by norm_num : (0 : ℝ) < 2) hL0 (by norm_num : (0 : ℝ) < 5)).2 this
+    rw [div_le_iff₀ hL0]
+    nlinarith
+  have hfrac0 : 0 ≤ (2 / L : ℝ) := by positivity
+  have hsq := mul_self_le_mul_self hfrac0 hfrac
   nlinarith [sq_nonneg z]
 
 /-- **`gap_positive_core`**：(O5) 间隙定理的标量核。
@@ -106,11 +109,13 @@ theorem gap_positive_core (dmin L : ℝ) (hL : (5 : ℝ) ≤ L) (hd : (1 : ℝ) 
     2 / L ≤ (2 / 5 : ℝ) ∧ (2 / 5 : ℝ) < dmin + (2 / 5 : ℝ) ∧ 0 < dmin - 2 / L := by
   have hL0 : 0 < L := by linarith
   have hfrac : (2 / L : ℝ) ≤ (2 / 5 : ℝ) := by
-    have : (2 : ℝ) * 5 ≤ 2 * L := by nlinarith
-    exact (div_le_div_iff_of_pos_left (by norm_num : (0 : ℝ) < 2) hL0 (by norm_num : (0 : ℝ) < 5)).2 this
+    rw [div_le_iff₀ hL0]
+    nlinarith
   constructor
   · exact hfrac
-  constructor <;> nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **`egf_edge_excluded`**：(O7/X30) 的定理级排除核。
     [CE](T2) EGF 奇点 $\ln2\ge6931/10000$，若谱边 $2/L$ 与之相等（$L\ge5$）则 $2/L\le2/5$，矛盾。
@@ -119,10 +124,11 @@ theorem egf_edge_excluded (L : ℝ) (hL : (5 : ℝ) ≤ L)
     (hln : (6931 / 10000 : ℝ) ≤ Real.log 2)
     (heq : 2 / L = Real.log 2) : False := by
   have hL0 : 0 < L := by linarith
+  rw [heq] at hln
   have hfrac : (2 / L : ℝ) ≤ (2 / 5 : ℝ) := by
-    have : (2 : ℝ) * 5 ≤ 2 * L := by nlinarith
-    exact (div_le_div_iff_of_pos_left (by norm_num : (0 : ℝ) < 2) hL0 (by norm_num : (0 : ℝ) < 5)).2 this
-  norm_num at hln
+    rw [div_le_iff₀ hL0]
+    nlinarith
+  norm_num at hln hfrac
   nlinarith
 
 /-- **`spectral_fixedpoint_closes`**：本轮主核，**真消费 6 条已证定理**。
