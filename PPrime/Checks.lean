@@ -59,6 +59,7 @@ import PPrime.CumulantAudit
 import PPrime.CumulantPath
 import PPrime.ClusterGate
 import PPrime.FubiniGate
+import PPrime.ExplicitThreshold
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -470,3 +471,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FubiniGate.hs_trace_scalar
 #print axioms PPrime.FubiniGate.beta_four_small_j
 #print axioms PPrime.FubiniGate.bandwidth_closes_threshold
+
+-- 显式阈值轮：β*实例/β*带宽闭合/逐N显式条件式链
+#print axioms PPrime.ExplicitThreshold.beta_star_small_j
+#print axioms PPrime.ExplicitThreshold.bandwidth_closes_threshold_star
+#print axioms PPrime.ExplicitThreshold.explicit_r_bound_closes
