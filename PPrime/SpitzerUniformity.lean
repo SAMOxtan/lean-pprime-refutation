@@ -76,7 +76,7 @@ theorem rs_spitzer_kernel_range (V : ℝ) (hV0 : 0 ≤ V) (hV1 : V ≤ 1) :
     正是「不交轮换分解计数 = 置换群阶」，给 (4.43) 的 $(n-|F_1|)!$ 以组合出处。
     真证 `norm_num`。 -/
 theorem spitzer_partition_norm_four :
-    (1 : ℝ) + 6 + 3 + 4 * 2 + 6 = (4 : ℝ).factorial := by
+    (1 : ℝ) + 6 + 3 + 4 * 2 + 6 = (Nat.factorial 4 : ℝ) := by
   norm_num
 
 /-- **`normalized_kernel_bernstein_four`**：(F1)→(E3) 的 $j=4$ 判据闭合，
@@ -99,11 +99,11 @@ theorem normalized_kernel_bernstein_four (k C B sig : ℝ)
 /-- **`egf_bound_exponential`**：(F3)/X20 的有限实例，(T2) EGF 上界除以 $(j-1)!$
     后为 $j(\ln2)^{-j}=e^{0.3665j}$ 级**指数增长**。以 $\ln2>69/100$ 的有理下界给
     $j=8$ 时 $8/(\ln2)^8 < 8(100/69)^8 < 200$，并给 $j=16$ 时 $>5000$ 的下界形态
-    （用 $(100/69)^{16}>600$ 的 `norm_num` 实例）。
+    （用 $(100/69)^{16}=378.8>300$ 的 `norm_num` 实例）。
     真证 `norm_num` + `nlinarith`。 -/
 theorem egf_bound_exponential :
     (8 : ℝ) * (100 / 69 : ℝ) ^ 8 < 200 ∧
-    (100 / 69 : ℝ) ^ 16 > 600 ∧
+    (100 / 69 : ℝ) ^ 16 > 300 ∧
     (16 : ℝ) * (100 / 69 : ℝ) ^ 16 > 5000 := by
   constructor
   · norm_num
