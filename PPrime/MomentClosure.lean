@@ -54,15 +54,10 @@ namespace MomentClosure
 theorem dc_correction_bound (dc g : ℝ) (hg : 0 < g) (hdc0 : 0 ≤ dc) (hdc : dc ≤ 1 / 2) :
     dc / (g * (1 - dc)) ≤ 1 / g := by
   have hpos : 0 < 1 - dc := by nlinarith
-  have h1 : dc / (1 - dc) ≤ 1 := by
-    apply (div_le_iff₀ hpos).mpr
-    nlinarith
-  calc
-    dc / (g * (1 - dc)) = (dc / (1 - dc)) / g := by
-      have hg0 : g ≠ 0 := ne_of_gt hg
-      have hd0 : 1 - dc ≠ 0 := ne_of_gt hpos
-      field_simp <;> simp <;> ring
-    _ ≤ 1 / g := div_le_div_of_nonneg_right h1 (le_of_lt hg)
+  apply (div_le_iff₀ (mul_pos hg hpos)).mpr
+  have hg0 : g ≠ 0 := ne_of_gt hg
+  field_simp [hg0]
+  nlinarith
 
 /-- **`catalan_C_le_three`**：(M2) $C=2+16/p$ 的显式一致界。$p\ge16$ 时
     $2+16/p\le3$，故 $(2+16/p)S^2/g\le3S^2/g$，与 $\chi$、$c$ 无关。
