@@ -67,6 +67,7 @@ import PPrime.SpitzerUniformity
 import PPrime.SupportTransfer
 import PPrime.ExactVarianceKernel
 import PPrime.ExplicitCoordinate
+import PPrime.PowerStructure
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -524,3 +525,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExplicitCoordinate.migration_root_identity
 #print axioms PPrime.ExplicitCoordinate.montgomery_linear_region
 #print axioms PPrime.ExplicitCoordinate.coordinate_chain_closes
+
+-- 幂结构闭合与余量定理轮：容差恒等式/kernel因子/σ因子/根闭合/主链消费
+#print axioms PPrime.PowerStructure.tolerance_identity
+#print axioms PPrime.PowerStructure.kernel_factor_closes
+#print axioms PPrime.PowerStructure.sigma_factor_core
+#print axioms PPrime.PowerStructure.tolerance_kernel_root_closes
+#print axioms PPrime.PowerStructure.power_structure_closes
