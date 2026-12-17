@@ -578,7 +578,7 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KloostermanSheafCalibration.primegaps_purity_identity
 #print axioms PPrime.KloostermanSheafCalibration.gauss_monomial_normalization
 #print axioms PPrime.KloostermanSheafCalibration.moment_saturation_rank
-#print axioms PPrime.KloostermanSheafCalibration.x31_fixed_rank_excluded
+#print axioms PPrime.KloostermanSheafCalibration.x33_fixed_rank_excluded
 #print axioms PPrime.KloostermanSheafCalibration.fkm_conductor_square
 #print axioms PPrime.KloostermanSheafCalibration.k19_constant_bound
 #print axioms PPrime.KloostermanSheafCalibration.deligne_error_purity_chain

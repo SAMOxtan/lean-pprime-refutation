@@ -4,11 +4,11 @@ import PPrime.PaperPrecision
 import PPrime.FullConditionalChain
 
 /-!
-# PPrime.KloostermanSheafCalibration —— (S1)–(S7) Kloosterman 层精度落地、X31 排除、rank-矩-误差三角的条件式标量核
+# PPrime.KloostermanSheafCalibration —— (S1)–(S7) Kloosterman 层精度落地、X33 排除、rank-矩-误差三角的条件式标量核
 
 **本文件不证明也不证否 (P)，不接入 `PropPPhi Φ`。**
 
-对应 `/data/workspace/core/EH_Kloosterman层定标与认证边界.md`。
+对应 `/data/workspace/core/EJ_Kloosterman层定标与认证边界.md`。
 
 ## 本轮新查到的定理级精度公式
 
@@ -28,7 +28,7 @@ import PPrime.FullConditionalChain
   =\delta_{ab}\prod_j j^{a_j}a_j!$ 对 $r\ge\sum(a_j+b_j)$；特例 $\mathbb E|\operatorname{tr}U|^{2k}=k!$（$r\ge2k$）；
   Diaconis–Evans 修正 $\int|\operatorname{tr}U^m|^2=\min(r,m)$。
 
-## 推导结论（见 `EH` 正文）
+## 推导结论（见 `EJ` 正文）
 
 **(S1)** [Kat88 4.1.1] rank $n$ / 纯权 0 / $|\mathrm{Kl}_n|\le n$ 与 `PrimeGaps186` README 的
 rank 3 + weight 2 → raw $3p$、归一化 $\div p$ → 3 逐字一致 ⇒ **(AC) 自陈「4.1.1 原页未取得」缺口补上**，
@@ -39,8 +39,8 @@ $|\hat f(\chi_0)|=q^{-n/2}$ ⇒ 归一化 $\mathrm{Kl}_n$ 的 Fourier 变换是*
 即 (AO) $\theta=(\mathrm{sgn}_0\hat a)^2$ 的几何可实现版；(AC) 的「$z\mapsto z/|z|$ 不在封闭类」精确化为
 **几何侧相位源 $g(\psi,\chi)^n/q^{n/2}$ 与真实侧相位源 $\gamma_\rho$（AO4）不同**。
 
-**(S3/X31)** [DS] 矩饱和：rank $r$ 层只给到 $k\le r/2$ 的高斯型矩；固定 $n=O(1)$（如 $\mathrm{Kl}_3$ 在 $k>1.5$ 饱和）
-不能供 (AR8)/(AU4)/(K15) 的 $k\approx\ln g$ 一致矩 ⇒ **X31 定理级排除**：K4.d 的 $\mathrm{Kl}_n$ 型认证 rank 必须随 $\ln g$ 增长。
+**(S3/X33)** [DS] 矩饱和：rank $r$ 层只给到 $k\le r/2$ 的高斯型矩；固定 $n=O(1)$（如 $\mathrm{Kl}_3$ 在 $k>1.5$ 饱和）
+不能供 (AR8)/(AU4)/(K15) 的 $k\approx\ln g$ 一致矩 ⇒ **X33 定理级排除**：K4.d 的 $\mathrm{Kl}_n$ 型认证 rank 必须随 $\ln g$ 增长。
 
 **(S4)** rank-矩-误差三角：$\|f\|_\infty\le n^{2k}$、$\mathbf c(\mathcal{K}\ell_n)=n+1$、[FKM] $\mathbf c(\mathrm{FT})\le10(n+1)^2$
 ⇒ 可检验方程 $(2k+1)\ln(n+1)+\ln10<\frac12\ln p$；取 $n=\lceil2\ln g\rceil$ 给
@@ -82,17 +82,17 @@ theorem gauss_monomial_normalization (q rootq : ℝ)
   rw [hr]
   field_simp [ne_of_gt hq]
 
-/-- **`moment_saturation_rank`**：(S3/X31) 的 [DS] 矩饱和核。
+/-- **`moment_saturation_rank`**：(S3/X33) 的 [DS] 矩饱和核。
     $\mathbb E_{U(r)}|\operatorname{tr}U|^{2k}=k!$ 仅当 $r\ge2k$；
     故 $r<2k$ ⇒ 矩饱和、高斯型矩不可用。真证 `omega`。 -/
 theorem moment_saturation_rank (r k : ℕ) (h : r < 2 * k) : r / 2 < k := by
   omega
 
-/-- **`x31_fixed_rank_excluded`**：X31 定理级排除核。
+/-- **`x33_fixed_rank_excluded`**：X33 定理级排除核。
     固定 rank 3 的 $\mathrm{Kl}_3$ 认证在 $k\ge2$ 时 $3<2k$ 矩饱和；
     而 (AO) 需 $k\approx\ln g\ge6$（8 点最小 $\ln g=5.991$ 有理化为 $6$）⇒ 矛盾。
     真证 `omega`。 -/
-theorem x31_fixed_rank_excluded (k : ℕ) (hk : 6 ≤ k) :
+theorem x33_fixed_rank_excluded (k : ℕ) (hk : 6 ≤ k) :
     3 < 2 * k ∧ 3 / 2 < k := by
   constructor <;> omega
 
@@ -116,7 +116,7 @@ theorem k19_constant_bound (log4 : ℝ)
   · norm_num
 
 /-- **`deligne_error_purity_chain`**：本轮主核，**真消费 7 条已证/本文件定理**。
-    [Kat88 4.1.1] 归一化 (S1)、[Katz 4.0] 单位模 (S2)、[DS] 饱和 (S3)、X31 排除、
+    [Kat88 4.1.1] 归一化 (S1)、[Katz 4.0] 单位模 (S2)、[DS] 饱和 (S3)、X33 排除、
     [FKM] conductor 平方 (S4)、(BK)(K19) 精确常数 (S5)、
     `FixedPointElimination.freedom_absorbed_closes`（(b) 路径自由度吸收）。
     ⇒ (b) 路径闭合 + I1/K4.d 的认证边界被四条定理级公式与一条排除精确化。 -/
@@ -134,7 +134,7 @@ theorem deligne_error_purity_chain (p q rootq c log4 : ℝ) (k : ℕ)
       (5 / 3 : ℝ) * q / (2 * Real.pi * Real.sqrt (2 * Real.pi)) = (708 / 1000 : ℝ) := by
   have h1 := primegaps_purity_identity p hp
   have h2 := gauss_monomial_normalization q rootq hq hr
-  have h3 := x31_fixed_rank_excluded k hk
+  have h3 := x33_fixed_rank_excluded k hk
   have h4 := fkm_conductor_square c
   have h5 := k19_constant_bound log4 hlog4 hlog4b
   have h6 := FixedPointElimination.rthr_is_derived q hK hpi hs
