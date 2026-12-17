@@ -57,6 +57,7 @@ import PPrime.CertificationBoundary
 import PPrime.SparseConvolution
 import PPrime.CumulantAudit
 import PPrime.CumulantPath
+import PPrime.ClusterGate
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -457,3 +458,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CumulantPath.cumulant_fourth_recurrence
 #print axioms PPrime.CumulantPath.bernstein_fourth_moment
 #print axioms PPrime.CumulantPath.bernstein_implies_threshold
+
+-- 零点间距标度轮：Kl_j Fourier标量核/阈值反解/渐近闭合
+#print axioms PPrime.ClusterGate.kl_fourier_prod
+#print axioms PPrime.ClusterGate.bernstein_threshold_exact
+#print axioms PPrime.ClusterGate.asymptotic_A_to_one
