@@ -49,6 +49,7 @@ import PPrime.ATGMoment
 import PPrime.AFDFailure
 import PPrime.ReadyTheoremGate
 import PPrime.VaughanSplit
+import PPrime.KloostermanSpectrum
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -406,3 +407,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.VaughanSplit.triangle_over_d_no_gain
 #print axioms PPrime.VaughanSplit.log_power_is_cost_not_saving
 #print axioms PPrime.VaughanSplit.separable_det_zero
+
+-- Kloosterman谱归约轮：d解耦换元/Gram展开/Ramanujan投影/Gram是投影/谱无增益
+#print axioms PPrime.KloostermanSpectrum.kl_scale_invariance
+#print axioms PPrime.KloostermanSpectrum.gram_kloosterman
+#print axioms PPrime.KloostermanSpectrum.ramanujan_sq
+#print axioms PPrime.KloostermanSpectrum.gram_is_projection
+#print axioms PPrime.KloostermanSpectrum.spectral_no_saving
