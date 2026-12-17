@@ -97,10 +97,12 @@ theorem katz_linear_two (m2 m4 A2 A4 sp : ℝ)
     |m2 * A2 + m4 * A4| ≤ (3 * m2 + 5 * m4) / 2 * sp := by
   rcases abs_le.mp h2 with ⟨h2l, h2u⟩
   rcases abs_le.mp h4 with ⟨h4l, h4u⟩
+  have h2l' : -(3 / 2 : ℝ) * sp ≤ A2 := by nlinarith [h2l]
+  have h4l' : -(5 / 2 : ℝ) * sp ≤ A4 := by nlinarith [h4l]
   have u2 : m2 * A2 ≤ m2 * ((3 / 2 : ℝ) * sp) := mul_le_mul_of_nonneg_left h2u hm2
-  have l2 : m2 * (-(3 / 2 : ℝ) * sp) ≤ m2 * A2 := mul_le_mul_of_nonneg_left h2l hm2
+  have l2 : m2 * (-(3 / 2 : ℝ) * sp) ≤ m2 * A2 := mul_le_mul_of_nonneg_left h2l' hm2
   have u4 : m4 * A4 ≤ m4 * ((5 / 2 : ℝ) * sp) := mul_le_mul_of_nonneg_left h4u hm4
-  have l4 : m4 * (-(5 / 2 : ℝ) * sp) ≤ m4 * A4 := mul_le_mul_of_nonneg_left h4l hm4
+  have l4 : m4 * (-(5 / 2 : ℝ) * sp) ≤ m4 * A4 := mul_le_mul_of_nonneg_left h4l' hm4
   apply abs_le.mpr
   constructor <;> nlinarith
 
@@ -172,7 +174,10 @@ theorem exact_moment_gate (p : ℝ) (hp : 1 < p) :
       (2 * p ^ 3 - 3 * p ^ 2 - 3 * p - 1) / (p ^ 2 * (p - 1)) < 2 := by
   have hp0 : p ≠ 0 := by linarith
   have hp1 : p - 1 ≠ 0 := by linarith
-  have hden : 0 < p ^ 2 * (p - 1) := by positivity
+  have hp_pos : 0 < p := by linarith
+  have hp2 : 0 < p ^ 2 := pow_pos hp_pos 2
+  have hp1pos : 0 < p - 1 := by linarith
+  have hden : 0 < p ^ 2 * (p - 1) := mul_pos hp2 hp1pos
   have hnum : 0 < p ^ 2 + 3 * p + 1 := by nlinarith [sq_nonneg p]
   have hfrac : 0 < (p ^ 2 + 3 * p + 1) / (p ^ 2 * (p - 1)) := div_pos hnum hden
   have h := fourth_moment_closed p hp0 hp1
