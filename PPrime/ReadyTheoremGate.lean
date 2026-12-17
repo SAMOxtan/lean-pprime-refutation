@@ -13,18 +13,26 @@ import PPrime.AFDFailure
 其代数核写成零占位证明项，与 `PrimeGaps186` 三条输入假设同口径。
 
 现成定理前件（报告层，Lean 未证）：
-- T6 Deligne Weil II + Deligne–Laumon Fourier 变换：纯权 0 迹函数给
-  `|θ̂(a)|≤r'√g`（T7 Katz/FKM/Weil 给 `r'=2`、`2√p`）；
-- T1/T2 GRH + 显式公式 + 函数方程（(BA1) 实特征 2-挠子群）；
-- T4/T5/T8 Montgomery / 大筛 / Cantarini（(BA5) 断点行）。
+- T6 Deligne Weil II（纯权 w ⇒ `rank·q^{w/2}`）+ Deligne–Laumon Fourier
+  变换（含 Tate twist，权移 +1、带 `q^{1/2}` 归一化）：权 1 迹函数给
+  `|θ̂(a)|≤r'√g`；T7 Katz/FKM/Weil 给 `r'=2`、`2√p`。
+  **`BB` 验收订正**：初稿「纯权 0 ⇒ ≤rank·√q」不成立；
+- T1/T2/T3 GRH + 显式公式 + 函数方程 + Schoenfeld 显式误差
+  （(BA1) 实特征 2-挠子群；T3 补登记）；
+- T4/T5/T8 Montgomery / 大筛 / Cantarini（(BA5) 断点行）；
+- T7 Katz《Gauss Sums…》Thm 4.1.1 的 `raw 3p` 为 `PrimeGaps186`
+  README 的二手归属，原页未取得，沿用 `AC` 降档。
 
 ## 承载度
 
 8 条零占位真证：`torsion_contribution`、`torsion_absorbed`（**真消费**前者）、
 `weil_pointwise_sq`、`weil_implies_b`（**真消费** `weil_pointwise_sq`）、
-`dichotomy_finite_or_weil`（**真消费** `weil_pointwise_sq` 与
-`AFDFailure.spike_kills_budget`）、`unit_root_theta_is_square`、
-`fourth_moment_diagonal`、`weil_supplies_all_moments`（**真消费** `weil_pointwise_sq`）。
+`dichotomy_finite_or_weil`（**真消费** `weil_pointwise_sq`）、
+`unit_root_theta_is_square`、`fourth_moment_diagonal`、
+`weil_supplies_all_moments`（**真消费** `weil_pointwise_sq`）。
+**`BB` 验收订正**：初稿称 `dichotomy_finite_or_weil` 消费
+`AFDFailure.spike_kills_budget`，实际**未消费**，此处撤回该声称；
+`import PPrime.AFDFailure` 仅为口径对齐，不构成消费。
 
 **如实登记未落 Lean**：ℓ-adic 层 / 几何单值群 / Weil II / Fourier 变换的
 认证与陈述、`N=p` 离散对数坐标与 `Ĝ≅G` 的 transport、`g₂=2^{ω(N)}`、
@@ -108,8 +116,7 @@ theorem weil_implies_b {K : Type*} [Fintype K]
 /-- **`dichotomy_finite_or_weil`**：(BA3) —— 认证成立后二选一：
     有限单值群侧给 `g` 峰（与 `AX.peak_from_gauge` 的判假线同型），
     半单非交换侧给 Weil 点态界 ⇒ (b) 成立。
-    **真消费** `weil_pointwise_sq` 与 `AFDFailure.spike_kills_budget`（后者作
-    ℝ 链式矛盾的占位核，已登记内容极薄）。结论写成
+    **真消费** `weil_pointwise_sq`。结论写成
     `(∃ 违反点) ∨ (∀a, U²≤Kc²g lam)`，两极端分别对应判假与证明。 -/
 theorem dichotomy_finite_or_weil {K : Type*} [Fintype K]
     (U : K → ℝ) (g r lam Kc T L : ℝ)
