@@ -47,10 +47,10 @@ theorem parseval_sigma_sq (T C g S : ℝ)
     (hg : 0 < g) (hT : T ≤ C * g * S ^ 2) :
     T / g ^ 2 ≤ C * S ^ 2 / g := by
   have hg2 : 0 < g ^ 2 := sq_pos_of_pos hg
-  have h := div_le_div_of_nonneg_right hT (le_of_lt hg2)
-  rw [mul_assoc] at h
-  have heq : (C * g * S ^ 2) / g ^ 2 = C * S ^ 2 / g := by field_simp; ring
-  simpa [heq] using h
+  calc
+    T / g ^ 2 ≤ (C * g * S ^ 2) / g ^ 2 :=
+      div_le_div_of_nonneg_right hT (le_of_lt hg2)
+    _ = C * S ^ 2 / g := by field_simp; ring
 
 /-- **`cs_trivial_sq`**：(K7) 平凡界核的平方化。C–S 给
     $L^2\le gT$（$L=\|f\|_1$，$T=\|f\|_2^2$），则
@@ -59,9 +59,10 @@ theorem parseval_sigma_sq (T C g S : ℝ)
 theorem cs_trivial_sq (L g T : ℝ) (hg : 0 < g) (hcs : L ^ 2 ≤ g * T) :
     (L / g) ^ 2 ≤ T / g := by
   have hg2 : 0 < g ^ 2 := sq_pos_of_pos hg
-  have h := div_le_div_of_nonneg_right hcs (le_of_lt hg2)
-  field_simp at h ⊢
-  nlinarith
+  calc
+    (L / g) ^ 2 = L ^ 2 / g ^ 2 := by ring
+    _ ≤ (g * T) / g ^ 2 := div_le_div_of_nonneg_right hcs (le_of_lt hg2)
+    _ = T / g := by field_simp; ring
 
 /-- **`diag_offdiag_scalar`**：(K15) 标量比核。对角配对矩 $k!\sigma^{2k}$
     与厚尾矩 $g^{k-1}\sigma^{2k}$ 的比值由 $k!/g^{k-1}$ 定；当
