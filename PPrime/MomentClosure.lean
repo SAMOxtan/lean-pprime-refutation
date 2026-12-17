@@ -20,16 +20,19 @@ import PPrime.CAxisFourier
   一致 ⇒ 解决 `K6.d`。**真消费** `CAxisFourier.parseval_sigma_sq`。
 - **(M5)** $247.4\,t^{5/2}<e^{t/2}$ 对 $t\ge27.5$ ⇒ $\forall p\ge10^{13}$ 外部门槛
   自动满足（报告层 + 后台扫描）。
-- **(M7/X8)** 张量指示矩阵 $T_k$ 的第二奇异值 $\sigma_2\approx g^{k-1/2}$ 只省
-  $g^{-1/2}$，仍 $\ge k!\sigma^{2k}$ ⇒ 谱范数/张量 rank 不能给次高斯矩，
-  必须用 $f_\chi$ 相位 $2k$ 重关联相消。
+- **(M7/X8，本轮数值订正)** 张量指示矩阵 $T_k=g^{k-1}\Pi_k$，谱完全平坦
+  （$g$ 个相等奇异值 $g^{k-1}$、$\operatorname{rank}=g$、$\sigma_2=\|T_k\|_{\rm op}$，
+  初稿 $\sigma_2\approx g^{k-1/2}$ 由 SVD 实测订正）⇒ 谱范数/张量 rank 不能给
+  次高斯矩，必须用 $f_\chi$ 相位 $2k$ 重关联相消。定理
+  `tensor_sigma2_insufficient` 用显式前件 $k!\le g^{k-1}/\sqrt g$ 承载该标量比核。
 
 ## 承载度（如实）
 
 4 条零占位真证：`dc_correction_bound`（M1 精确修正核）、
 `catalan_C_le_three`（M2 $C$ 的显式一致界）、
 `catalan_conducts_sigma`（M2 闭合，**真消费** `parseval_sigma_sq` 与
-`catalan_C_le_three`）、`tensor_sigma2_insufficient`（M7/X8 标量比核）。
+`catalan_C_le_three`）、`tensor_sigma2_insufficient`（M7/X8 标量比核，
+显式前件版）。
 
 **如实登记未落 Lean**：(M3) Clebsch–Gordan 分解与 $\sum m_j(2j+1)=4^k$
 （报告层真推 + `BM_reptheory_check.py` 核验 $k=1\ldots12$）、(M4) Weil II
