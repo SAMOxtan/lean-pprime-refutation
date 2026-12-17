@@ -58,7 +58,7 @@ theorem vaughan_partition {α β : Type*}
     = (∑ x in P.filter (fun x => v x.2), φ x) := by
   dsimp only
   rw [Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter]
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]
+  rw [← Finset.sum_sub_distrib, ← Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro x hx
   by_cases hu : u x.1 <;> by_cases hv : v x.2 <;> simp [hu, hv]
