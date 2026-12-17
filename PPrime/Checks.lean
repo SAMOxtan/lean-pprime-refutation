@@ -68,6 +68,7 @@ import PPrime.SupportTransfer
 import PPrime.ExactVarianceKernel
 import PPrime.ExplicitCoordinate
 import PPrime.PowerStructure
+import PPrime.EndpointCalibration
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -532,3 +533,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PowerStructure.sigma_factor_core
 #print axioms PPrime.PowerStructure.tolerance_kernel_root_closes
 #print axioms PPrime.PowerStructure.power_structure_closes
+
+-- 端点定标与 contour 闭合轮：容许带/联合最坏精确代数/形态排除/主链消费
+#print axioms PPrime.EndpointCalibration.g4_f1_band
+#print axioms PPrime.EndpointCalibration.joint_worst_delta_four
+#print axioms PPrime.EndpointCalibration.joint_worst_excluded_cB
+#print axioms PPrime.EndpointCalibration.endpoint_form_excluded
+#print axioms PPrime.EndpointCalibration.endpoint_chain_closes
