@@ -71,6 +71,7 @@ import PPrime.PowerStructure
 import PPrime.EndpointCalibration
 import PPrime.FullConditionalChain
 import PPrime.PaperPrecision
+import PPrime.FixedPointElimination
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -554,3 +555,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PaperPrecision.crit_is_lower_track
 #print axioms PPrime.PaperPrecision.gm_form_excluded
 #print axioms PPrime.PaperPrecision.paper_precision_closes
+
+-- 固定点消元与自由度吸收轮：r_CE²=δ / r_thr 推论 / X30 排除 / 口径分解 / K3 宽松 / 主核
+#print axioms PPrime.FixedPointElimination.r_ce_square_identity
+#print axioms PPrime.FixedPointElimination.rthr_is_derived
+#print axioms PPrime.FixedPointElimination.naive_fixed_point_excluded
+#print axioms PPrime.FixedPointElimination.compensation_factor_identity
+#print axioms PPrime.FixedPointElimination.k3_loose_bound
+#print axioms PPrime.FixedPointElimination.freedom_absorbed_closes
