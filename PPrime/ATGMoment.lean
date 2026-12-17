@@ -31,7 +31,7 @@ import PPrime.ZeroResonance
 `g>1` 的幂严格单调性显式前件（标准库 `pow_le_pow_iff_left₀`/`StrictMono` 实例），
 不是自证；`θ̂` Fourier 归一化、`M_k` 的 k 重 χ 约束展开、`A=C² ln g` 与 `A²≤g`
 的解析实例化、`k≈ln g` 取整、`exp(Θ((ln g)²))` 渐近、Φ 显式式（UNVERIFIED）
-均未落 Lean，按 `PrimeGaps186` 三 axiom 同口径登记。
+均未落 Lean，按 `PrimeGaps186` 三条输入假设的同口径登记。
 
 ## 判定
 
