@@ -71,8 +71,10 @@ theorem bandwidth_closes_threshold_star (A r L : ℝ) (hL : 0 < L) (hr0 : 0 ≤ 
   have hs : (Real.sqrt L) ^ 2 = L := Real.sq_sqrt (le_of_lt hL)
   have hrL : r * Real.sqrt L ≤ (708 / 1000 : ℝ) := (le_div_iff₀ hsqrt).mp hr
   have hsq : (r * Real.sqrt L) ^ 2 = r ^ 2 * L := by rw [mul_pow, hs]
+  have hnonneg : 0 ≤ r * Real.sqrt L := mul_nonneg hr0 (le_of_lt hsqrt)
   have hr2L : r ^ 2 * L ≤ (708 / 1000 : ℝ) ^ 2 := by
-    nlinarith [sq_nonneg (r * Real.sqrt L - (708 / 1000 : ℝ))]
+    nlinarith [sq_nonneg (r * Real.sqrt L),
+      sq_nonneg (r * Real.sqrt L - (708 / 1000 : ℝ))]
   have hCt : 2 * ((((5 : ℝ) / 3) * r) ^ 2 * ((3 / 10 : ℝ) * L))
       ≤ Real.log (231 / 100 : ℝ) := by
     have hcalc : 2 * ((((5 : ℝ) / 3) * r) ^ 2 * ((3 / 10 : ℝ) * L))
