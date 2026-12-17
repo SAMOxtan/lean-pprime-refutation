@@ -71,6 +71,7 @@ import PPrime.PowerStructure
 import PPrime.EndpointCalibration
 import PPrime.FullConditionalChain
 import PPrime.PaperPrecision
+import PPrime.SpectralFixedPoint
 import PPrime.FixedPointElimination
 
 /-! # PPrime.Checks —— 验收输出
@@ -563,3 +564,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FixedPointElimination.compensation_factor_identity
 #print axioms PPrime.FixedPointElimination.k3_loose_bound
 #print axioms PPrime.FixedPointElimination.freedom_absorbed_closes
+
+-- Dyson 固定点轮：cB*T=1/L 精确恒等式 / 谱边 / 判别式 / 间隙 / X30 / 主核
+#print axioms PPrime.SpectralFixedPoint.cB_T_exact
+#print axioms PPrime.SpectralFixedPoint.dyson_edge_identity
+#print axioms PPrime.SpectralFixedPoint.dyson_discriminant_positive
+#print axioms PPrime.SpectralFixedPoint.gap_positive_core
+#print axioms PPrime.SpectralFixedPoint.egf_edge_excluded
+#print axioms PPrime.SpectralFixedPoint.spectral_fixedpoint_closes
