@@ -51,6 +51,7 @@ import PPrime.ReadyTheoremGate
 import PPrime.VaughanSplit
 import PPrime.KloostermanSpectrum
 import PPrime.SpectralInvolution
+import PPrime.CAxisFourier
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -420,3 +421,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SpectralInvolution.U_sq_of_M_sq
 #print axioms PPrime.SpectralInvolution.even_moment_no_decay
 #print axioms PPrime.SpectralInvolution.involution_split
+
+-- c轴Fourier轮：Parseval方差核/平凡界核/对角非对角标量比
+#print axioms PPrime.CAxisFourier.parseval_sigma_sq
+#print axioms PPrime.CAxisFourier.cs_trivial_sq
+#print axioms PPrime.CAxisFourier.diag_offdiag_scalar
