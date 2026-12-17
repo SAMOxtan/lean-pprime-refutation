@@ -73,6 +73,7 @@ import PPrime.FullConditionalChain
 import PPrime.PaperPrecision
 import PPrime.SpectralFixedPoint
 import PPrime.FixedPointElimination
+import PPrime.KloostermanSheafCalibration
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -572,3 +573,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SpectralFixedPoint.gap_positive_core
 #print axioms PPrime.SpectralFixedPoint.egf_edge_excluded
 #print axioms PPrime.SpectralFixedPoint.spectral_fixedpoint_closes
+
+-- Kloosterman 层定标轮：4.1.1 归一化 / Katz4.0 单位模 / DS 矩饱和 / X31 / FKM conductor / K19 常数 / 主核
+#print axioms PPrime.KloostermanSheafCalibration.primegaps_purity_identity
+#print axioms PPrime.KloostermanSheafCalibration.gauss_monomial_normalization
+#print axioms PPrime.KloostermanSheafCalibration.moment_saturation_rank
+#print axioms PPrime.KloostermanSheafCalibration.x31_fixed_rank_excluded
+#print axioms PPrime.KloostermanSheafCalibration.fkm_conductor_square
+#print axioms PPrime.KloostermanSheafCalibration.k19_constant_bound
+#print axioms PPrime.KloostermanSheafCalibration.deligne_error_purity_chain

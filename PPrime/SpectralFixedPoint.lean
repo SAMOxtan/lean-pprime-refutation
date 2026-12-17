@@ -4,7 +4,7 @@ import PPrime.PowerStructure
 import PPrime.FullConditionalChain
 
 /-!
-# PPrime.SpectralFixedPoint —— (Q1)–(Q7) Dyson 型固定点方程的显式解、谱边恒等式、间隙定理与 X30/X31 排除
+# PPrime.SpectralFixedPoint —— (Q1)–(Q7) Dyson 型固定点方程的显式解、谱边恒等式、间隙定理与 X31/X32 排除
 
 **本文件不证明也不证否 (P)，不接入 `PropPPhi Φ`。**
 
@@ -59,7 +59,7 @@ $2/L=\ln2$ 给 $L=2.88539$（低于实测窗口与 (W2) 临界 8.783）、$\delt
 ⇒ 组合层与几何层不同尺度，与 (DJ)(F3/X20) 三层分工、(EB)(X29) $\alpha_\infty^B\approx\ln2$ 排除逐字一致；
 正确对齐须经 (J3)×(K1)，即 (Q4) 的 $2/L$。
 
-**如实登记未落 Lean**：(O2) 的 GOE 斜率↔$F$ 结构对应、(Q3) $B(0)$ Euler 积数值与 $A(iu)$ 复数积分过程、
+**如实登记未落 Lean**：(Q2) 的 GOE 斜率↔$F$ 结构对应、(Q3) $B(0)$ Euler 积数值与 $A(iu)$ 复数积分过程、
 (Q5) $\sqrt L$ 下沿的连续最小值、(Q6) $\rho(L)$ 对齐、(Q7) $\ln2$ 显式常数；$\mathcal A_j$/$C_{\rm CL}$/$\sigma_R$ 完整定义、
 Φ 显式式（UNVERIFIED）。$\pi$ 作符号，$314/100\le\pi$ 与 $\pi\le31416/10000$ 作显式前件。
 -/
