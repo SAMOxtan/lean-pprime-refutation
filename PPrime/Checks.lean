@@ -409,8 +409,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.VaughanSplit.separable_det_zero
 
 -- Kloosterman谱归约轮：d解耦换元/Gram展开/Ramanujan投影/Gram是投影/谱无增益
-#print axioms PPrime.KloostermanSpectrum.kl_scale_invariance
-#print axioms PPrime.KloostermanSpectrum.gram_kloosterman
+#print axioms PPrime.KloostermanSpectrum.fubini_three
+#print axioms PPrime.KloostermanSpectrum.orth_delta
 #print axioms PPrime.KloostermanSpectrum.ramanujan_sq
 #print axioms PPrime.KloostermanSpectrum.gram_is_projection
 #print axioms PPrime.KloostermanSpectrum.spectral_no_saving
