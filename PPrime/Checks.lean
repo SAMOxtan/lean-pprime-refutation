@@ -70,6 +70,7 @@ import PPrime.ExplicitCoordinate
 import PPrime.PowerStructure
 import PPrime.EndpointCalibration
 import PPrime.FullConditionalChain
+import PPrime.PaperPrecision
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -545,3 +546,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 -- 完整条件式链轮：单文件 (b)⇒A1 链（12 条真消费）与 J3 根核
 #print axioms PPrime.FullConditionalChain.b_path_conditional_chain
 #print axioms PPrime.FullConditionalChain.j3_root_in_chain
+
+-- 论文精度落地轮：Ḣ1/2 谱核 / CL 常数恒等式 / α 带 / 临界下沿 / X29 排除 / 主核
+#print axioms PPrime.PaperPrecision.hhalf_spectral_kernel
+#print axioms PPrime.PaperPrecision.cl_constant_identity
+#print axioms PPrime.PaperPrecision.alpha_band_from_delta
+#print axioms PPrime.PaperPrecision.crit_is_lower_track
+#print axioms PPrime.PaperPrecision.gm_form_excluded
+#print axioms PPrime.PaperPrecision.paper_precision_closes
