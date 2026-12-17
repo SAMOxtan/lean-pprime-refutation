@@ -54,6 +54,7 @@ import PPrime.SpectralInvolution
 import PPrime.CAxisFourier
 import PPrime.MomentClosure
 import PPrime.CertificationBoundary
+import PPrime.SparseConvolution
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -439,3 +440,8 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CertificationBoundary.tau_sq_pure_phase
 #print axioms PPrime.CertificationBoundary.ip_ratio_of_l4_gap
 #print axioms PPrime.CertificationBoundary.factorial_le_subgaussian
+
+-- 稀疏卷积轮：参与率/矩插值/平凡界缺口标量核
+#print axioms PPrime.SparseConvolution.ip_le_sup_sq_over_l2
+#print axioms PPrime.SparseConvolution.moment_interp_bound
+#print axioms PPrime.SparseConvolution.conv_trivial_scalar
