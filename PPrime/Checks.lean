@@ -50,6 +50,7 @@ import PPrime.AFDFailure
 import PPrime.ReadyTheoremGate
 import PPrime.VaughanSplit
 import PPrime.KloostermanSpectrum
+import PPrime.SpectralInvolution
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -414,3 +415,9 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KloostermanSpectrum.ramanujan_sq
 #print axioms PPrime.KloostermanSpectrum.gram_is_projection
 #print axioms PPrime.KloostermanSpectrum.spectral_no_saving
+
+-- 谱幂恒等式轮：M²=p²I-(p+1)J / U² / 偶阶矩不衰减 / 对合分裂
+#print axioms PPrime.SpectralInvolution.M_sq_of_three
+#print axioms PPrime.SpectralInvolution.U_sq_of_M_sq
+#print axioms PPrime.SpectralInvolution.even_moment_no_decay
+#print axioms PPrime.SpectralInvolution.involution_split
