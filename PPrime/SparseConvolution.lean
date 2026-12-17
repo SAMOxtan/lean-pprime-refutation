@@ -65,8 +65,9 @@ theorem ip_le_sup_sq_over_l2 {ι : Type*} [Fintype ι] (v : ι → ℝ) (B L : �
         exact mul_le_mul_of_nonneg_right hs (sq_nonneg (v i)) |>.trans_eq (by ring)
       _ = B ^ 2 * ∑ i, (v i) ^ 2 := by rw [Finset.mul_sum]
   have hL2 : 0 < L ^ 2 := sq_pos_of_pos hLpos
-  exact (div_le_div_iff_of_pos_right hL2).mpr (by
-    rw [← div_le_iff₀' hLpos]; exact h4)
+  have hR : B ^ 2 / L = (B ^ 2 * L) / L ^ 2 := by field_simp; ring
+  rw [hR]
+  exact (div_le_div_iff_of_pos_right hL2).mpr h4
 
 /-- **`moment_interp_bound`**：(X11) 组合核。若 $|v_i|\le B$、$k\ge1$，则
     $\sum|v_i|^{2k}\le B^{2k-2}\sum v_i^2$。**要由此得次高斯矩必须
@@ -96,7 +97,8 @@ theorem conv_trivial_scalar (T R g : ℝ) (hR : 0 < R) (hg : 1 < g)
     (hgap : T = R * Real.sqrt (g / Real.log g)) :
     T / R = Real.sqrt (g / Real.log g) := by
   rw [hgap]
-  exact mul_div_cancel_right₀ _ (ne_of_gt hR)
+  field_simp [ne_of_gt hR]
+  ring
 
 end SparseConvolution
 
