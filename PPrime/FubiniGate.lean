@@ -46,7 +46,8 @@ namespace FubiniGate
     分母消去步。真证 `field_simp` + `ring`。 -/
 theorem egf_derivative_scalar (u : ℝ) (hu : u ≠ 2) :
     (u / (2 - u)) * (2 - u) = u := by
-  field_simp [hu]
+  have h2 : (2 - u) ≠ 0 := sub_ne_zero.mpr hu
+  field_simp [h2]
 
 /-- **`hs_trace_scalar`**：(T3) 的指数合并标量核，**真消费** `omega` 的 Nat 算术。
     由 $\lVert Kf^r\rVert_{\rm HS}\le\lVert f\rVert_\infty^{r-1}\sigma$、
@@ -66,13 +67,14 @@ theorem hs_trace_scalar (sig finf : ℝ) (j r s : ℕ) (hr : 1 ≤ r) (hs : 1 �
           have h : (r - 1) + (s - 1) + (j - r - s) = j - 2 := by omega
           rw [h]
 
-/-- **`beta_four_small_j`**：(T4) 的有限 $j$ 实例。$\beta=4$ 满足
-    $\beta^{j-2}\ge 2/(j(\ln2)^j)$ 在 $j=3,4,5$ 的**代数替身**
-    （把 $(\ln2)^{-1}$ 放大为整数 $2$，即 $\beta^{j-2}\ge 2^{j+1}/j$）：
-    $j=3$ 给 $4\ge16/3$、$j=4$ 给 $16\ge8$、$j=5$ 给 $64\ge64/5$。
+/-- **`beta_four_small_j`**：(T4)/(T9) 的有限 $j$ 实例。$\beta=4$ 满足
+    $\beta^{j-2}\ge 2C_j/j!$ 在 $j=3,4,5$（$C_3=5,C_4=25,C_5=149$）：
+    $4\ge10/6$、$16\ge50/24$、$64\ge298/120$。
+    （初稿用替身 $2^{j+1}/j$ 在 $j=3$ 给 $4\ge16/3$ **为假**，已订正为精确 $C_j$。）
     真证 `interval_cases` + `norm_num`。 -/
 theorem beta_four_small_j (j : ℕ) (hj3 : 3 ≤ j) (hj5 : j ≤ 5) :
-    (4 : ℝ) ^ (j - 2) ≥ (2 : ℝ) ^ (j + 1) / j := by
+    (4 : ℝ) ^ (j - 2) ≥
+      (2 : ℝ) * (if j = 3 then (5 : ℝ) else if j = 4 then 25 else 149) / (Nat.factorial j : ℝ) := by
   interval_cases j <;> norm_num
 
 /-- **`bandwidth_closes_threshold`**：(T5) 的阈值闭合，**真消费**
@@ -88,8 +90,11 @@ theorem bandwidth_closes_threshold (A r L : ℝ) (hL : 0 < L) (hr0 : 0 ≤ r)
   have hsqrt : 0 < Real.sqrt L := Real.sqrt_pos.mpr hL
   have hs : (Real.sqrt L) ^ 2 = L := Real.sq_sqrt (le_of_lt hL)
   have hrL : r * Real.sqrt L ≤ (295 / 1000 : ℝ) := (le_div_iff₀ hsqrt).mp hr
+  have hsq : (r * Real.sqrt L) ^ 2 = r ^ 2 * L := by rw [mul_pow, hs]
+  have hnonneg : 0 ≤ r * Real.sqrt L := mul_nonneg hr0 (le_of_lt hsqrt)
   have hr2L : r ^ 2 * L ≤ (295 / 1000 : ℝ) ^ 2 := by
-    nlinarith [sq_nonneg (r * Real.sqrt L)]
+    nlinarith [sq_nonneg (r * Real.sqrt L),
+      sq_nonneg (r * Real.sqrt L - (295 / 1000 : ℝ))]
   have hCt : 2 * ((4 * r) ^ 2 * ((3 / 10 : ℝ) * L)) ≤ Real.log (231 / 100 : ℝ) := by
     have hcalc : 2 * ((4 * r) ^ 2 * ((3 / 10 : ℝ) * L))
         = (96 / 10 : ℝ) * (r ^ 2 * L) := by ring
