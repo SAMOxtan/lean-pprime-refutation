@@ -40,8 +40,9 @@ theorem catalan_multiplicity_kernel (v0 v1 v2 w0 w1 : ℝ)
     真证 `linarith`（abs 由 `abs_le` 拆）。 -/
 theorem normal_dichotomy_kernel (S M B : ℝ) (hB : 0 ≤ B) (hM : 0 ≤ M)
     (h : |S - M| ≤ B) : |S| ≤ M + B := by
-  rw [abs_sub_le_iff] at h
-  constructor <;> linarith
+  have h' := (abs_le.mp h)
+  rw [abs_le]
+  constructor <;> linarith [h'.1, h'.2]
 
 /-- **拟正交标量核**（[FKM 1712.03173 (5.1)(5.2)]）：
     C_n(F,G) = tr + E、|E| ≤ C(F)C(G)/q^{n/2}、C(F⊗D(G)) ≤ C(F)C(G)。
