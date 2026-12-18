@@ -86,6 +86,7 @@ import PPrime.NConsistency
 import PPrime.CertificationDichotomy
 import PPrime.ExplicitFormulaBridge
 import PPrime.NewtonHilbertBridge
+import PPrime.HistoricalClosure
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -707,3 +708,16 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.NewtonHilbertBridge.noncrossing_basis_kernel
 #print axioms PPrime.NewtonHilbertBridge.pascadi_exponent_kernel
 #print axioms PPrime.NewtonHilbertBridge.fh_chain
+
+-- Historical-gap closure round
+#print axioms PPrime.HistoricalClosure.complex_fourier_completeness_kernel
+#print axioms PPrime.HistoricalClosure.gram_kloosterman_kernel
+#print axioms PPrime.HistoricalClosure.magic_square_equivalence_kernel
+#print axioms PPrime.HistoricalClosure.l2_suffices_kernel
+#print axioms PPrime.HistoricalClosure.unconditional_montgomery_kernel
+#print axioms PPrime.HistoricalClosure.secular_moment_kernel
+#print axioms PPrime.HistoricalClosure.I15_saving_kernel
+#print axioms PPrime.HistoricalClosure.chebyshev_sylvester_kernel
+#print axioms PPrime.HistoricalClosure.weingarten_orthogonality_kernel
+#print axioms PPrime.HistoricalClosure.kappa_numeric_kernel
+#print axioms PPrime.HistoricalClosure.fi_chain
