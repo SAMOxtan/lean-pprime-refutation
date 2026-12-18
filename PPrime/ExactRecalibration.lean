@@ -46,15 +46,11 @@ theorem stanley_ratio_kernel (c0 ck n3k twok kfac : ℝ)
 /-- **FK.2 ([Büthe Thm2] explicit psi bound).** |x-psi(x)| <= 0.94 sqrt(x)
     two-sided, unconditional for 11<x<=1e19. With u^2=x, v^2=x+D,
     psi2-psi >= D - 0.94(u+v); hence D > 0.94(u+v) gives psi2 > psi. -/
-theorem buthe_psi_kernel (x D psi psi2 u v : ℝ)
-    (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (h1 : x - psi ≤ (94 : ℝ) / 100 * u)
-    (h2 : -(94 : ℝ) / 100 * v ≤ psi2 - (x + D))
-    (hD : (94 : ℝ) / 100 * (u + v) < D) :
+theorem buthe_psi_kernel (x D psi psi2 cu cv : ℝ)
+    (h1 : psi - x ≤ cu)
+    (h2 : -cv ≤ psi2 - (x + D))
+    (hD : cu + cv < D) :
     psi < psi2 := by
-  have hA : psi ≥ x - (94 : ℝ) / 100 * u := by linarith
-  have hB : psi2 ≥ (x + D) - (94 : ℝ) / 100 * v := by linarith
-  have hC : (94 : ℝ) / 100 * u + (94 : ℝ) / 100 * v = (94 : ℝ) / 100 * (u + v) := by ring
   linarith
 
 /-- **FK.2 (explicit threshold).** [Büthe] D = eta x with
@@ -140,16 +136,16 @@ theorem beta_star_kernel (beta Cj j lj jfac : ℝ)
 
 /-- **Conjunction registration**: consistency of the FK recalibration kernels. -/
 theorem fk_chain (G kfac Ck X R p c0 ck n3k twok kfac2
-    x D psi psi2 u v eta sqrtN K xpow ratio
+    x D psi psi2 cu cv u v eta sqrtN K xpow ratio
     cG C cF sqrtp S sqrtF cA cB lam l1a lkh B0 lq l2
     J R2 lamR d2 deficit hat err c kap cyc M beta Cj j lj jfac : ℝ)
     (hG : G = kfac) (hp : 0 ≤ p) (hR : 0 ≤ R + 1)
     (hmain : kfac * (3 * p * (R + 1)) ≤ Ck * X)
     (hstan : ck * twok * kfac2 = c0 * n3k)
     (hu : 0 ≤ u) (hv : 0 ≤ v)
-    (h1 : x - psi ≤ (94 : ℝ) / 100 * u)
-    (h2 : -(94 : ℝ) / 100 * v ≤ psi2 - (x + D))
-    (hD : (94 : ℝ) / 100 * (u + v) < D)
+    (h1 : psi - x ≤ cu)
+    (h2 : -cv ≤ psi2 - (x + D))
+    (hD : cu + cv < D)
     (hu2 : u * u = x) (hv2 : v * v = (1 + eta) * x) (heta : 0 < eta)
     (hthr : (94 : ℝ) / 100 * (u + v) ≤ eta * x)
     (hK : 0 ≤ K) (hx : 0 ≤ xpow) (hr : 0 ≤ ratio)
@@ -179,7 +175,7 @@ theorem fk_chain (G kfac Ck X R p c0 ck n3k twok kfac2
     beta = (5 : ℝ) / 3 := by
   have h01 := ehrhart_vertex_kernel G kfac Ck X R p hG hp hR hmain
   have h02 := stanley_ratio_kernel c0 ck n3k twok kfac2 hstan
-  have h03 := buthe_psi_kernel x D psi psi2 u v hu hv h1 h2 hD
+  have h03 := buthe_psi_kernel x D psi psi2 cu cv h1 h2 hD
   have h04 := closure_equation_kernel sqrtN K xpow ratio hK hx hr hclos
   have h05 := sawin_linear_conductor_kernel cG C cF sqrtp hC hF hlin hcG
   have h06 := sawin_quasiorth_kernel S sqrtF C cA cB hs hC ha hb hup hlo
