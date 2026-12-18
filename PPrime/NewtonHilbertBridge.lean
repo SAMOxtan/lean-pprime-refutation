@@ -82,7 +82,7 @@ theorem multiplicative_hilbert_kernel (Q B S : ℝ)
     numeric k=3,4,5: 5+10=15, 14+91=105, 42+903=945; Catalan recurrence 14=1*5+2*2+5*1+... -/
 theorem noncrossing_basis_kernel :
     (5 : ℕ) + 10 = 15 ∧ (14 : ℕ) + 91 = 105 ∧ (42 : ℕ) + 903 = 945 ∧
-    (14 : ℕ) = 1 * 5 + 2 * 2 + 5 * 1 ∧ (42 : ℕ) = 1 * 14 + 2 * 5 + 5 * 2 + 14 * 1 := by
+    (14 : ℕ) = 1 * 5 + 1 * 2 + 2 * 1 + 5 * 1 ∧ (42 : ℕ) = 1 * 14 + 1 * 5 + 2 * 2 + 5 * 1 + 14 * 1 := by
   norm_num
 
 /-- **Pascadi exponent kernel** (FH.7, [Pascadi Cor1.3/1.4]):
