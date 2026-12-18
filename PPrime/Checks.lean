@@ -948,3 +948,20 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FUCertification.chebyshev_coefficient_kernel
 #print axioms PPrime.FUCertification.cseg_1e5_kernel
 #print axioms PPrime.FUCertification.fu_chain
+
+-- FV certification round
+#print axioms PPrime.FVCertification.support_rank_kernel
+#print axioms PPrime.FVCertification.pg_incidence_kernel
+#print axioms PPrime.FVCertification.singer_orbit_kernel
+#print axioms PPrime.FVCertification.pair_T_kernel
+#print axioms PPrime.FVCertification.joint_DP_kernel
+#print axioms PPrime.FVCertification.phase_deficit_kernel
+#print axioms PPrime.FVCertification.schur256_kernel
+#print axioms PPrime.FVCertification.resolution_exclusion_kernel
+#print axioms PPrime.FVCertification.erfc_1e12_kernel
+#print axioms PPrime.FVCertification.talpha_bridge_kernel
+#print axioms PPrime.FVCertification.empty_window_III_kernel
+#print axioms PPrime.FVCertification.E18_E20_anchor_kernel
+#print axioms PPrime.FVCertification.chebyshev_C9C10_kernel
+#print axioms PPrime.FVCertification.cseg_1e6_kernel
+#print axioms PPrime.FVCertification.fv_chain
