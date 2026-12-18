@@ -1,0 +1,1405 @@
+⚠ [6783/6804] Built PPrime.FourierSquareReading
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:56:0: automatically included section variable(s) unused in theorem 'PPrime.sum_inv_g':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:66:0: automatically included section variable(s) unused in theorem 'PPrime.hat_eq_sum_conj':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierSquareReading.lean:75:0: automatically included section variable(s) unused in theorem 'PPrime.hat_inv_eq_sum':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6784/6805] Built PPrime.GroupU
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:50:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.sum_inv':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:54:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.sum_inv_mul':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.estar_three_term':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/GroupU.lean:91:0: automatically included section variable(s) unused in theorem 'PPrime.GroupU.estar_self_pair':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6785/6806] Built PPrime.Basic
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Basic.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.l2_delta':
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6786/6807] Built PPrime.AddCharDecomp
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:145:0: automatically included section variable(s) unused in theorem 'PPrime.hat_trivial_eq_total':
+  [AddCommGroup A]
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddCommGroup A] [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:166:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:167:6: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖Bfreq S w k‖
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:169:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, starRingEnd ℂ (S.ψ k c) * Bfreq S w k
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:170:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖starRingEnd ℂ (S.ψ k c) * Bfreq S w k‖
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AddCharDecomp.lean:173:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ s, ‖Bfreq S w k‖
+✔ [6787/6807] Built PPrime.SparkGate
+⚠ [6788/6807] Built PPrime.FiberGate
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:31:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ i ∈ Finset.univ.filter (fun i => f i = k), w i
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:33:0: automatically included section variable(s) unused in theorem 'PPrime.fiberPart_eq_sum_ite':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:49:6: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ k ∈ Finset.univ.erase k0, fiberPart f w k
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FiberGate.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.sum_le_card_mul_bound':
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6789/6809] Built PPrime.CouplingBarrier
+⚠ [6790/6809] Built PPrime.Compensator
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:47:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.gap_formula':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Compensator.lean:76:0: automatically included section variable(s) unused in theorem 'PPrime.Compensator.unitary_compensator_no_gain':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6791/6810] Built PPrime.Statement
+⚠ [6792/6811] Built PPrime.StructureLift
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:45:0: automatically included section variable(s) unused in theorem 'PPrime.StructureLift.mass_readout_phaseBlind':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:53:0: automatically included section variable(s) unused in theorem 'PPrime.StructureLift.phaseBlind_cannot_resolve_NF1':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:88:0: automatically included section variable(s) unused in theorem 'PPrime.StructureLift.lift1_bindingPreserving':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/StructureLift.lean:93:0: automatically included section variable(s) unused in theorem 'PPrime.StructureLift.lifted_bound_same_order':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6793/6811] Built PPrime.Interpolation
+⚠ [6794/6812] Built PPrime.FourierIdentity
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierIdentity.lean:29:0: automatically included section variable(s) unused in theorem 'PPrime.sum_convolution_char_eq_sq':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6795/6816] Built PPrime.TraceFormula
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:36:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.Conj.refl':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:45:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.mem_conjClass':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:55:3: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, f x
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:59:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.oneStepDeath_classAverage':
+  [Group G]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:69:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, f x
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:69:22: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, |g x|
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:71:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, f x
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:71:22: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, |f x|
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:73:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ S, |g x|
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:67:0: automatically included section variable(s) unused in theorem 'PPrime.PGL2Trace.modulusBlind':
+  [Group G]
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/TraceFormula.lean:80:57: unused variable `hR`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6796/6823] Built PPrime.BilinearLock
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/BilinearLock.lean:43:0: automatically included section variable(s) unused in theorem 'PPrime.BilinearLock.sum_le_bound_mul_sum_abs':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6797/6824] Built PPrime.HeterogeneousReadout
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:58:0: automatically included section variable(s) unused in theorem 'PPrime.HeterogeneousReadout.rho_closed_form':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:68:0: automatically included section variable(s) unused in theorem 'PPrime.HeterogeneousReadout.rho_homogeneous_degenerate':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:79:0: automatically included section variable(s) unused in theorem 'PPrime.HeterogeneousReadout.rho_homogeneous_value':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:88:0: automatically included section variable(s) unused in theorem 'PPrime.HeterogeneousReadout.rho_mul_factor':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:91:5: unused variable `hp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:91:31: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HeterogeneousReadout.lean:106:0: automatically included section variable(s) unused in theorem 'PPrime.HeterogeneousReadout.lambdaSelection_cyclic':
+  [Fintype α]
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype α] [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6798/6825] Built PPrime.Refutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Refutation.lean:48:28: unused variable `hΓ`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6799/6826] Built PPrime.BridgeGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/BridgeGate.lean:41:0: automatically included section variable(s) unused in theorem 'PPrime.BridgeGate.half_mass_no_overflow':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/BridgeGate.lean:51:13: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ : Finset ι).erase i, mass j
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/BridgeGate.lean:54:16: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ j ∈ (Finset.univ : Finset ι).erase i, mass j
+✔ [6800/6826] Built PPrime.SignedGram
+ℹ [6801/6827] Built PPrime.MinorantBridge
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MinorantBridge.lean:46:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ n ∈ I, ϱ n * w n
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MinorantBridge.lean:46:28: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ n ∈ I, (if Nat.Prime n then (1 : ℝ) else 0) * w n
+✔ [6802/6829] Built PPrime.Relation
+⚠ [6803/6830] Built PPrime.SpectralPrice
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/SpectralPrice.lean:210:0: automatically included section variable(s) unused in theorem 'PPrime.SpectralPrice.coupling_survives_spectral_price':
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6804/6830] Built PPrime.CharOrthogonality
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CharOrthogonality.lean:165:2: 'push_cast' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [6805/6830] Built PPrime.MomentOrder
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MomentOrder.lean:45:0: automatically included section variable(s) unused in theorem 'PPrime.MomentOrder.even_pow_nonneg':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6806/6830] Built PPrime.PhaseSum
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:52:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseSum.decomp_sq_sum':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:83:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseSum.a1_implies_spectrum':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:115:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseSum.flat_spectrum_reduce':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:116:5: unused variable `w`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:118:46: unused variable `hL`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:176:5: unused variable `hKc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:176:20: unused variable `hlam`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseSum.lean:210:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseSum.global_twist_sq':
+  [Fintype κ]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6807/6832] Built PPrime.Permutation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:40:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_sq_sigma':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Permutation.lean:73:5: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6808/6833] Built PPrime.PhaseGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:42:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_l2':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:52:0: automatically included section variable(s) unused in theorem 'PPrime.phaseInvariant_flat_pair':
+  [Fintype G]
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:59:0: automatically included section variable(s) unused in theorem 'PPrime.conv_ones_eq_card':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:64:0: automatically included section variable(s) unused in theorem 'PPrime.l2_ones':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseGate.lean:70:0: automatically included section variable(s) unused in theorem 'PPrime.bucket_id':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6809/6833] Built PPrime.ConstChain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:66:30: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:72:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:28: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:117:83: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ConstChain.lean:123:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6810/6833] Built PPrime.CorrelationFourth
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.CorrelationFourth.fubini_four':
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:85:0: automatically included section variable(s) unused in theorem 'PPrime.CorrelationFourth.proj_of_ortho':
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:164:0: automatically included section variable(s) unused in theorem 'PPrime.CorrelationFourth.ip_upper':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:214:29: try 'simp at hsumlt' instead of 'simpa using hsumlt'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:183:0: automatically included section variable(s) unused in theorem 'PPrime.CorrelationFourth.spike_of_ip_one':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CorrelationFourth.lean:185:5: unused variable `hpos`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6811/6833] Built PPrime.InverseSpectrum
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InverseSpectrum.lean:60:0: automatically included section variable(s) unused in theorem 'PPrime.InverseSpectrum.invSpec_fourier':
+  [DecidableEq ι]
+  [AddCommGroup ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [AddCommGroup ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InverseSpectrum.lean:84:0: automatically included section variable(s) unused in theorem 'PPrime.InverseSpectrum.specInv_fourier':
+  [DecidableEq ι]
+  [AddCommGroup ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [AddCommGroup ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InverseSpectrum.lean:115:0: automatically included section variable(s) unused in theorem 'PPrime.InverseSpectrum.theta_hat_eq_conv':
+  [DecidableEq ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InverseSpectrum.lean:152:0: automatically included section variable(s) unused in theorem 'PPrime.InverseSpectrum.flat_invSpec_is_delta':
+  [Fintype ι]
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InverseSpectrum.lean:199:0: automatically included section variable(s) unused in theorem 'PPrime.InverseSpectrum.cs_energy_trivial':
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6812/6833] Built PPrime.IntermediateBridge
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:56:0: automatically included section variable(s) unused in theorem 'PPrime.IntermediateBridge.fubini_weight':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:68:0: automatically included section variable(s) unused in theorem 'PPrime.IntermediateBridge.expand_bridge':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:120:5: unused variable `heps`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:144:0: automatically included section variable(s) unused in theorem 'PPrime.IntermediateBridge.parseval_cannot_exclude_spike':
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:162:5: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/IntermediateBridge.lean:162:18: unused variable `hlam`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6813/6833] Built PPrime.WeilPointGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/WeilPointGate.lean:179:0: automatically included section variable(s) unused in theorem 'PPrime.WeilPointGate.flat_spectrum_A1_reduction':
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6814/6833] Built PPrime.BilinearSide
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/BilinearSide.lean:39:0: automatically included section variable(s) unused in theorem 'PPrime.BilinearSide.l1_conservation':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6815/6833] Built PPrime.PhaseRigid
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PhaseRigid.lean:28:0: automatically included section variable(s) unused in theorem 'PPrime.PhaseRigid.phase_pair_eq':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6816/6834] Built PPrime.DCFloor
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:50:0: automatically included section variable(s) unused in theorem 'PPrime.DCFloor.sum_shift':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:56:0: automatically included section variable(s) unused in theorem 'PPrime.DCFloor.sum_convR_all':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:76:0: automatically included section variable(s) unused in theorem 'PPrime.DCFloor.convR_one_le_energy':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:106:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ (Finset.univ.erase (1 : G) : Finset G), convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:131:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:133:43: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:145:18: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:145:41: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, K
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:149:16: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, K
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:150:14: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ _c ∈ s, K
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:168:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:170:14: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, convR a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:170:37: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ s, B
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:175:16: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ _c ∈ s, B
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:176:14: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ _c ∈ s, B
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DCFloor.lean:233:0: automatically included section variable(s) unused in theorem 'PPrime.DCFloor.centered_mass_eq_zero':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6817/6834] Built PPrime.OffdiagMean
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:35:0: automatically included section variable(s) unused in theorem 'PPrime.sum_conv_all':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:59:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ (Finset.univ.erase 1 : Finset G), conv a a c
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:64:12: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ c ∈ (Finset.univ.erase 1 : Finset G), conv a a c
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:66:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OffdiagMean.lean:80:37: unused variable `hK`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6818/6835] Built PPrime.OrbitSplit
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:31:0: automatically included section variable(s) unused in theorem 'PPrime.sigma_fixed_iff':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:61:10: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ m ∈ (Finset.univ : Finset G), a m * a (m⁻¹ * c)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:70:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_one_inv':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:80:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_bound_le_cs':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:80:39: unused variable `c`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/OrbitSplit.lean:84:0: automatically included section variable(s) unused in theorem 'PPrime.orbit_pair_re':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6819/6835] Built PPrime.ModulatedModel
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:71:25: unused variable `hz0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:91:5: unused variable `hden`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:92:5: unused variable `hzS`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:142:5: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:156:47: unused variable `ht1`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:181:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ModulatedModel.lean:181:44: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6820/6835] Built PPrime.ResolventSplit
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:56:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.eps_real_nonneg_lower':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:65:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.one_add_eps_eq':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:75:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.rhat_eq_neg_eps_over':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:80:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:80:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:124:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.resolvent_pole_eq_zero':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:133:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.resolvent_eq_pole_sum':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:142:28: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:142:28: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ResolventSplit.lean:147:0: automatically included section variable(s) unused in theorem 'PPrime.ResolventSplit.resolvent_pole_sign':
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6821/6835] Built PPrime.ATGDec14
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGDec14.lean:46:0: automatically included section variable(s) unused in theorem 'PPrime.beta_phase_invariant':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGDec14.lean:57:0: automatically included section variable(s) unused in theorem 'PPrime.sum_norm_mul_unit':
+  [DecidableEq G]
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [Group G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6822/6835] Built PPrime.FourierEquiv
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FourierEquiv.lean:113:0: automatically included section variable(s) unused in theorem 'PPrime.freq_bound_iff_time_bound':
+  [DecidableEq G]
+  [DecidableEq K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [DecidableEq K] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6823/6835] Built PPrime.Alpoge41
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Alpoge41.lean:42:0: automatically included section variable(s) unused in theorem 'PPrime.Alpoge41.supp_phase_invariant':
+  [CommGroup G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CommGroup G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Alpoge41.lean:61:0: automatically included section variable(s) unused in theorem 'PPrime.Alpoge41.conv_phase_response':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6824/6836] Built PPrime.CoreAttack
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CoreAttack.lean:72:0: automatically included section variable(s) unused in theorem 'PPrime.CoreAttack.exists_linf_sq_ge_mean':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6825/6837] Built PPrime.CoreReduction
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CoreReduction.lean:52:0: automatically included section variable(s) unused in theorem 'PPrime.CoreReduction.energy_le_bound_mul_mass':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CoreReduction.lean:71:0: automatically included section variable(s) unused in theorem 'PPrime.CoreReduction.hLower_iff_participation_gt':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CoreReduction.lean:86:0: automatically included section variable(s) unused in theorem 'PPrime.CoreReduction.participation_ge_mass_div_bound':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6826/6838] Built PPrime.MovingEndpoint
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MovingEndpoint.lean:57:0: automatically included section variable(s) unused in theorem 'PPrime.MovingEndpoint.pointwise_decomp':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MovingEndpoint.lean:84:0: automatically included section variable(s) unused in theorem 'PPrime.MovingEndpoint.trunc_all_eq_total':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6827/6839] Built PPrime.ExplicitFormula
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitFormula.lean:156:24: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6828/6869] Built PPrime.Energy4
+⚠ [6830/6877] Built PPrime.EquivBridge
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:50:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, a τ * a (τ⁻¹ * c)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:54:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, a (τ⁻¹) * a (τ⁻¹ * c)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:59:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ τ ∈ T, (a τ - lam * a (τ⁻¹)) * a (τ⁻¹ * c)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:66:0: automatically included section variable(s) unused in theorem 'PPrime.crossTerm_eq_three_term':
+  [Fintype G]
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:106:0: automatically included section variable(s) unused in theorem 'PPrime.Xr_univ_eq_Qr':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:114:0: automatically included section variable(s) unused in theorem 'PPrime.reflFormC_phase':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/EquivBridge.lean:125:0: automatically included section variable(s) unused in theorem 'PPrime.conv_phase':
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [6831/6877] Built PPrime.ZeroResonance
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ZeroResonance.lean:141:42: unused variable `hD`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6832/6877] Built PPrime.WeakInput
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/WeakInput.lean:111:0: automatically included section variable(s) unused in theorem 'PPrime.WeakInput.hthr_of_relax':
+  [DecidableEq G]
+  [CommGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] [CommGroup G] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6833/6877] Built PPrime.InstanceLogic
+⚠ [6834/6877] Built PPrime.ATGMoment
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGMoment.lean:92:36: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGMoment.lean:180:5: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ATGMoment.lean:180:35: unused variable `hR`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6835/6877] Built PPrime.AFDFailure
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AFDFailure.lean:78:5: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/AFDFailure.lean:89:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [6836/6877] Built PPrime.Connection
+✔ [6837/6877] Built PPrime.ChebWindow
+✔ [6838/6877] Built PPrime.InstanceBridge
+⚠ [6839/6877] Built PPrime.ReadyTheoremGate
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ReadyTheoremGate.lean:60:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ χ ∈ S, E χ
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ReadyTheoremGate.lean:62:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ χ ∈ S, E χ
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ReadyTheoremGate.lean:62:22: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ _χ ∈ S, (1 : ℝ)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ReadyTheoremGate.lean:74:11: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ χ ∈ S, E χ
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ReadyTheoremGate.lean:92:18: unused variable `hlam`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [6840/6877] Built PPrime.VaughanSplit
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/VaughanSplit.lean:55:5: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ P.filter (fun x => u x.1), φ x
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/VaughanSplit.lean:56:9: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ P.filter (fun x => u x.1 ∧ ¬v x.2), φ x
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/VaughanSplit.lean:57:9: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ P.filter (fun x => ¬u x.1 ∧ v x.2), φ x
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/VaughanSplit.lean:58:7: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ P.filter (fun x => v x.2), φ x
+⚠ [6841/6877] Built PPrime.KloostermanSpectrum
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:81:2: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, P.psi ((k - k') * x)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:87:0: automatically included section variable(s) unused in theorem 'PPrime.KloostermanSpectrum.fubini_three':
+  [DecidableEq A]
+  [CommRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [CommRing A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:125:15: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, P.psi ((k - t) * x)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:126:9: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:127:17: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ y in I.H, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:127:29: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:133:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ t : A, ∑ y in I.H, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:133:29: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:135:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ y in I.H, ∑ t : A, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:135:20: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, ∑ t : A, P.psi ((k - t) * x) * P.psi ((t - k') * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:139:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ y in I.H, ∑ t : A, P.psi (t * (y - x)) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:139:20: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, ∑ t : A, P.psi (t * (y - x)) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:146:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ y in I.H, (∑ t : A, P.psi (t * (y - x))) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:146:20: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, (∑ t : A, P.psi (t * (y - x))) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:151:8: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, ∑ y in I.H, (if y - x = 0 then (Fintype.card A : ℂ) else 0) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:151:20: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ y ∈ I.H, (if y - x = 0 then (Fintype.card A : ℂ) else 0) * P.psi (k * x - k' * y)
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:156:31: The '∑ x in s, f x' notation is deprecated: please use '∑ x ∈ s, f x' instead:
+∑ x ∈ I.H, P.psi ((k - k') * x)
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/KloostermanSpectrum.lean:188:0: automatically included section variable(s) unused in theorem 'PPrime.KloostermanSpectrum.spectral_no_saving':
+  [DecidableEq A]
+  [CommRing A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] [CommRing A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [6842/6877] Built PPrime.SpectralInvolution
+✔ [6843/6877] Built PPrime.CAxisFourier
+⚠ [6844/6877] Built PPrime.MomentClosure
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/MomentClosure.lean:54:53: unused variable `hdc0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6845/6877] Built PPrime.CertificationBoundary
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CertificationBoundary.lean:59:18: unused variable `hlam`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CertificationBoundary.lean:59:35: unused variable `hB4`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6846/6877] Built PPrime.SparseConvolution
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/SparseConvolution.lean:77:5: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/SparseConvolution.lean:96:54: unused variable `hg`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6847/6877] Built PPrime.CumulantAudit
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CumulantAudit.lean:53:36: unused variable `hu`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CumulantAudit.lean:67:59: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6848/6877] Built PPrime.CumulantPath
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CumulantPath.lean:57:5: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6849/6877] Built PPrime.ClusterGate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ClusterGate.lean:86:42: unused variable `hc`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ClusterGate.lean:86:55: unused variable `hcB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6850/6877] Built PPrime.DeltaBernstein
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/DeltaBernstein.lean:58:58: unused variable `hcB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6851/6877] Built PPrime.HigherCorrelation
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HigherCorrelation.lean:65:5: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HigherCorrelation.lean:65:18: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HigherCorrelation.lean:65:33: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HigherCorrelation.lean:79:5: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/HigherCorrelation.lean:79:33: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6852/6877] Built PPrime.FubiniGate
+✔ [6853/6877] Built PPrime.SpitzerUniformity
+✔ [6854/6877] Built PPrime.ExplicitThreshold
+✔ [6855/6877] Built PPrime.SupportTransfer
+✔ [6856/6877] Built PPrime.ExplicitChain
+⚠ [6857/6877] Built PPrime.ExactVarianceKernel
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExactVarianceKernel.lean:73:33: unused variable `hA`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6858/6877] Built PPrime.ExplicitCoordinate
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitCoordinate.lean:60:35: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitCoordinate.lean:60:35: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitCoordinate.lean:67:5: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitCoordinate.lean:72:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6859/6877] Built PPrime.PowerStructure
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:54:5: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:59:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:103:47: unused variable `hd0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:104:5: unused variable `hd`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:105:5: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:106:5: unused variable `hlog`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PowerStructure.lean:107:5: unused variable `hcB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6860/6877] Built PPrime.EndpointCalibration
+⚠ [6861/6877] Built PPrime.FullConditionalChain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FullConditionalChain.lean:105:4: try 'simp' instead of 'simpa'
+note: this linter can be disabled with `set_option linter.unnecessarySimpa false`
+⚠ [6862/6877] Built PPrime.PaperPrecision
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PaperPrecision.lean:70:5: unused variable `hk0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PaperPrecision.lean:70:33: unused variable `hd0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PaperPrecision.lean:79:38: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PaperPrecision.lean:81:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/PaperPrecision.lean:99:18: unused variable `hL`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6863/6877] Built PPrime.FixedPointElimination
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:69:5: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:70:5: unused variable `hsCE`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:71:5: unused variable `hstrue`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:85:5: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:85:25: unused variable `hs`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:88:23: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:95:5: unused variable `hx`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:110:19: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/FixedPointElimination.lean:110:32: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [6864/6877] Built PPrime.SpectralFixedPoint
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/SpectralFixedPoint.lean:74:5: unused variable `hpi`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6865/6877] Built PPrime.KloostermanSheafCalibration
+✔ [6866/6877] Built PPrime.CatalanMoments
+⚠ [6867/6877] Built PPrime.ExactMomentBound
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExactMomentBound.lean:95:35: unused variable `hsp`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6868/6877] Built PPrime.InstanceFront
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:55:18: unused variable `hS`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:55:31: unused variable `hC0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:55:46: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:77:5: unused variable `hd0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:111:5: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:111:18: unused variable `hr`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceFront.lean:132:57: unused variable `hh`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6869/6877] Built PPrime.InstanceExplicit
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/InstanceExplicit.lean:60:58: unused variable `M`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6870/6877] Built PPrime.ClosedFormMain
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ClosedFormMain.lean:57:31: unused variable `hw`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6871/6877] Built PPrime.ExplicitRemainder
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitRemainder.lean:41:64: unused variable `hq0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitRemainder.lean:67:40: unused variable `h0`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+✔ [6872/6877] Built PPrime.EnergyDecomposition
+⚠ [6873/6877] Built PPrime.NConsistency
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/NConsistency.lean:80:28: unused variable `a`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/NConsistency.lean:80:30: unused variable `A`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/NConsistency.lean:81:36: unused variable `hC`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6874/6877] Built PPrime.CertificationDichotomy
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/CertificationDichotomy.lean:41:45: unused variable `hB`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6875/6877] Built PPrime.ExplicitFormulaBridge
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitFormulaBridge.lean:65:32: unused variable `C`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/ExplicitFormulaBridge.lean:65:46: unused variable `ht`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [6876/6877] Built PPrime.NewtonHilbertBridge
+warning: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/NewtonHilbertBridge.lean:61:22: unused variable `hcE`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+ℹ [6877/6877] Built PPrime.Checks
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:94:0: 'PPrime.conv_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:95:0: 'PPrime.conv_delta_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:96:0: 'PPrime.l2_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:97:0: 'PPrime.gamma_gt_one_of_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:98:0: 'PPrime.gap_eq_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:99:0: 'PPrime.not_PropP'' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:100:0: 'PPrime.pprime_implies_P' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:101:0: 'PPrime.pprime_implies_instance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:102:0: 'PPrime.delta_tightness' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:103:0: 'PPrime.refutation_is_about_Pprime_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:104:0: 'PPrime.phaseInvariant_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:105:0: 'PPrime.phaseInvariant_flat_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:106:0: 'PPrime.conv_ones_eq_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:107:0: 'PPrime.l2_ones' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:108:0: 'PPrime.bucket_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:109:0: 'PPrime.sqrt_lt_of_sq_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:110:0: 'PPrime.sq_lt_of_sqrt_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:111:0: 'PPrime.const_chain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:112:0: 'PPrime.const_chain_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:113:0: 'PPrime.bound_scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:114:0: 'PPrime.dft_sq_eq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:115:0: 'PPrime.freq_bound_iff_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:116:0: 'PPrime.sum_norm_sq_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:117:0: 'PPrime.conv_le_l2_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:118:0: 'PPrime.gapP_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:119:0: 'PPrime.sigma_fixed_iff' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:120:0: 'PPrime.mem_freePart_iff' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:121:0: 'PPrime.sigma_maps_freePart' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:122:0: 'PPrime.conv_orbit_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:123:0: 'PPrime.orbit_one_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:124:0: 'PPrime.conv_orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:125:0: 'PPrime.orbit_bound_le_cs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:126:0: 'PPrime.orbit_pair_re' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:127:0: 'PPrime.energy4_offdiag_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:128:0: 'PPrime.offdiag_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:129:0: 'PPrime.offdiag_le_of_S4a' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:130:0: 'PPrime.sum_conv_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:131:0: 'PPrime.conv_one_le_l2_I' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:132:0: 'PPrime.sum_offdiag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:133:0: 'PPrime.a1_a2_narrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:134:0: 'PPrime.a1_a2_contradicts_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:135:0: 'PPrime.sum_convolution_char_eq_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:136:0: 'PPrime.PhaseRigid.phase_pair_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:137:0: 'PPrime.PhaseRigid.phase_conj_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:138:0: 'PPrime.PhaseRigid.phase_conj_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:139:0: 'PPrime.PhaseRigid.chain4_trivial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:140:0: 'PPrime.Alpoge41.supp_phase_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:141:0: 'PPrime.Alpoge41.suppCard_phase_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:142:0: 'PPrime.Alpoge41.conv_phase_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:143:0: 'PPrime.Alpoge41.conv_phase_response_hom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:144:0: 'PPrime.Alpoge41.conv_phase_abs_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:145:0: 'PPrime.GroupU.sum_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:146:0: 'PPrime.GroupU.sum_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:147:0: 'PPrime.GroupU.estar_three_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:148:0: 'PPrime.GroupU.estar_orthogonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:149:0: 'PPrime.GroupU.estar_self_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:150:0: 'PPrime.beta_phase_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:151:0: 'PPrime.sum_norm_mul_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:152:0: 'PPrime.atg_phase_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:153:0: 'PPrime.atg_cannot_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:154:0: 'PPrime.crossTerm_eq_three_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:155:0: 'PPrime.crossTerm_eq_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:156:0: 'PPrime.a4star_iff_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:157:0: 'PPrime.full_change_of_var_eq_reflForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:158:0: 'PPrime.Xr_univ_eq_Qr' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:159:0: 'PPrime.reflFormC_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:160:0: 'PPrime.conv_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:161:0: 'PPrime.bridge_cannot_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:163:0: 'PPrime.hat_inv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:164:0: 'PPrime.hat_inv_eq_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:165:0: 'PPrime.absSq_eq_hatSq_of_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:166:0: 'PPrime.hatSq_eq_absSq_iff_hat_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:167:0: 'PPrime.sum_char_eq_card_or_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:168:0: 'PPrime.sum_char_conj_mul_char_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:169:0: 'PPrime.addChar_decomp_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:170:0: 'PPrime.norm_addChar_decomp_F' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:171:0: 'PPrime.B0_eq_total_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:172:0: 'PPrime.hat_trivial_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:173:0: 'PPrime.norm_gap_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:174:0: 'PPrime.trivial_completion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:176:0: 'PPrime.psi_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:177:0: 'PPrime.psi_mul_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:178:0: 'PPrime.psi_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:179:0: 'PPrime.coupling_survives_mixed_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:180:0: 'PPrime.coupling_nontrivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:182:0: 'PPrime.convR_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:183:0: 'PPrime.convR_abs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:184:0: 'PPrime.single_side_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:185:0: 'PPrime.balance_poly' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:186:0: 'PPrime.balance_eq_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:188:0: 'PPrime.sum_fiberPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:190:0: 'PPrime.residual_eq_other_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:192:0: 'PPrime.sum_le_card_mul_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:194:0: 'PPrime.quad_roots_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:197:0: 'PPrime.Compensator.gap_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:198:0: 'PPrime.Compensator.gap_homogeneous_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:199:0: 'PPrime.Compensator.unitary_compensator_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:200:0: 'PPrime.Interpolation.rho_theta_indep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:201:0: 'PPrime.Interpolation.absorb_gap_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:202:0: 'PPrime.Interpolation.theta_star_lt_one_is_relaxation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:203:0: 'PPrime.StructureLift.phaseBlind_cannot_resolve_NF1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:204:0: 'PPrime.StructureLift.gap_homogeneous_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:205:0: 'PPrime.PGL2Trace.oneStepDeath_classAverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:206:0: 'PPrime.PGL2Trace.a1_iff_localized_when_classFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:209:0: 'PPrime.HeterogeneousReadout.rho_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:210:0: 'PPrime.HeterogeneousReadout.rho_homogeneous_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:211:0: 'PPrime.HeterogeneousReadout.rho_homogeneous_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:212:0: 'PPrime.HeterogeneousReadout.rho_mul_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:213:0: 'PPrime.HeterogeneousReadout.lambdaSelection_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:214:0: 'PPrime.BilinearLock.sum_le_bound_mul_sum_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:215:0: 'PPrime.BilinearLock.esFinite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:216:0: 'PPrime.BilinearLock.oneside_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:217:0: 'PPrime.BilinearLock.two_sided_vs_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:218:0: 'PPrime.BilinearSide.l1_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:219:0: 'PPrime.BilinearSide.const_signed_readout_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:222:0: 'PPrime.DCFloor.sum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:223:0: 'PPrime.DCFloor.sum_convR_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:224:0: 'PPrime.DCFloor.convR_one_le_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:225:0: 'PPrime.DCFloor.sum_offdiag_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:226:0: 'PPrime.DCFloor.exists_offdiag_ge_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:227:0: 'PPrime.DCFloor.necessary_of_uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:228:0: 'PPrime.DCFloor.necessary_of_a1_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:229:0: 'PPrime.DCFloor.dc_term_eq_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:230:0: 'PPrime.DCFloor.centered_mass_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:231:0: 'PPrime.DCFloor.centered_conv_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:232:0: 'PPrime.DCFloor.centered_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:233:0: 'PPrime.DCFloor.dcFloor_contradicts_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:234:0: 'PPrime.DCFloor.abs_mass_le_sqrt_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:237:0: 'PPrime.MovingEndpoint.pointwise_decomp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:238:0: 'PPrime.MovingEndpoint.sum_partial_eq_total_sub_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:239:0: 'PPrime.MovingEndpoint.trunc_all_eq_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:240:0: 'PPrime.MovingEndpoint.uniform_endpoint_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:241:0: 'PPrime.MovingEndpoint.endpoint_only_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:244:0: 'PPrime.BridgeGate.half_mass_no_overflow' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:245:0: 'PPrime.BridgeGate.half_mass_le_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:246:0: 'PPrime.BridgeGate.increment_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:247:0: 'PPrime.BridgeGate.increment_deviation_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:248:0: 'PPrime.BridgeGate.increment_eq_zero_of_cost_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:251:0: 'PPrime.CoreReduction.energy_le_bound_mul_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:252:0: 'PPrime.CoreReduction.hLower_iff_participation_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:253:0: 'PPrime.CoreReduction.participation_ge_mass_div_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:254:0: 'PPrime.CoreReduction.hLower_of_weak_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:255:0: 'PPrime.CoreReduction.weak_input_contradicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:256:0: 'PPrime.CoreAttack.D4_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:257:0: 'PPrime.CoreAttack.exists_linf_sq_ge_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:260:0: 'PPrime.WeakInput.lambdaPhi_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:261:0: 'PPrime.WeakInput.hE_of_lambdaPhi_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:262:0: 'PPrime.WeakInput.participation_ge_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:263:0: 'PPrime.WeakInput.hthr_of_relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:264:0: 'PPrime.WeakInput.hLower_of_WAP' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:265:0: 'PPrime.WeakInput.WAP_contradicts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:268:0: 'PPrime.Connection.mem_windowFinset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:269:0: 'PPrime.Connection.window_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:270:0: 'PPrime.Connection.weightA_eq_sum_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:271:0: 'PPrime.Connection.weightA_term_eq_alphaHat_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:272:0: 'PPrime.Connection.weight_index_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:273:0: 'PPrime.Connection.weightA_eq_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:274:0: 'PPrime.Connection.weightA_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:275:0: 'PPrime.Connection.weightA_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:278:0: 'PPrime.InstanceBridge.WAP_contradicts_weightA' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:279:0: 'PPrime.InstanceBridge.weightA_hE' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:282:0: 'PPrime.ChebWindow.four_pow_log_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:283:0: 'PPrime.ChebWindow.window_mass_lower_of_binom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:284:0: 'PPrime.ChebWindow.mass_lower_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:285:0: 'PPrime.ChebWindow.hCross_of_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:286:0: 'PPrime.ChebWindow.hCross_of_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:287:0: 'PPrime.ChebWindow.hCross_of_mass_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:290:0: 'PPrime.SignedGram.gram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:291:0: 'PPrime.SignedGram.pp_twistI' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:292:0: 'PPrime.SignedGram.pd_twistI' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:293:0: 'PPrime.SignedGram.positivity_modulus_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:294:0: 'PPrime.SignedGram.crossTerm_phase_sensitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:295:0: 'PPrime.SignedGram.orbitCross_eq_pd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:296:0: 'PPrime.SignedGram.orbitCross_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:297:0: 'PPrime.SignedGram.sqNorm_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:298:0: 'PPrime.SignedGram.orbitCross_phase_sensitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:299:0: 'PPrime.SignedGram.participation_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:302:0: 'PPrime.SpectralPrice.one_step_price_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:303:0: 'PPrime.SpectralPrice.two_step_price_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:304:0: 'PPrime.SpectralPrice.unit_price_of_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:305:0: 'PPrime.SpectralPrice.coupling_survives_spectral_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:308:0: 'PPrime.CharOrthogonality.mulChar_sum_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:309:0: 'PPrime.CharOrthogonality.additive_orthogonality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:310:0: 'PPrime.CharOrthogonality.additive_orthogonality_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:311:0: 'PPrime.CharOrthogonality.sum_ne_zero_eq_neg_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:312:0: 'PPrime.CharOrthogonality.psi_neg_eq_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:313:0: 'PPrime.CharOrthogonality.gauss_product_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:314:0: 'PPrime.CharOrthogonality.pairEquiv_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:317:0: 'PPrime.PhaseSum.decomp_sq_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:318:0: 'PPrime.PhaseSum.participation_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:319:0: 'PPrime.PhaseSum.a1_implies_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:320:0: 'PPrime.PhaseSum.flat_spectrum_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:321:0: 'PPrime.PhaseSum.reduce_to_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:322:0: 'PPrime.PhaseSum.global_twist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:325:0: 'PPrime.IntermediateBridge.fubini_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:326:0: 'PPrime.IntermediateBridge.expand_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:327:0: 'PPrime.IntermediateBridge.expand_bridge_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:328:0: 'PPrime.IntermediateBridge.coeff_bound_of_fluctuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:329:0: 'PPrime.IntermediateBridge.two_valued_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:330:0: 'PPrime.IntermediateBridge.parseval_cannot_exclude_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:331:0: 'PPrime.IntermediateBridge.lambda_moment_implies_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:334:0: 'PPrime.MomentOrder.even_pow_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:335:0: 'PPrime.MomentOrder.moment_point_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:336:0: 'PPrime.MomentOrder.factor_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:337:0: 'PPrime.MomentOrder.moment_order_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:338:0: 'PPrime.MomentOrder.fourth_moment_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:339:0: 'PPrime.MomentOrder.moment_closes_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:340:0: 'PPrime.MomentOrder.k1_parseval_no_spike' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:343:0: 'PPrime.CorrelationFourth.fubini_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:344:0: 'PPrime.CorrelationFourth.proj_of_ortho' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:345:0: 'PPrime.CorrelationFourth.u_norm_of_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:346:0: 'PPrime.CorrelationFourth.T4_eq_g3_moment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:347:0: 'PPrime.CorrelationFourth.ip_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:348:0: 'PPrime.CorrelationFourth.spike_of_ip_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:349:0: 'PPrime.CorrelationFourth.T4_bounded_by_sup' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:352:0: 'PPrime.WeilPointGate.weil_identity_double_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:353:0: 'PPrime.WeilPointGate.weil_point_implies_all_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:354:0: 'PPrime.WeilPointGate.weil_moment_is_subgaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:355:0: 'PPrime.WeilPointGate.weil_point_closes_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:356:0: 'PPrime.WeilPointGate.flat_spectrum_A1_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:359:0: 'PPrime.InverseSpectrum.invSpec_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:360:0: 'PPrime.InverseSpectrum.specInv_fourier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:361:0: 'PPrime.InverseSpectrum.theta_hat_eq_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:362:0: 'PPrime.InverseSpectrum.flat_invSpec_is_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:363:0: 'PPrime.InverseSpectrum.flat_theta_is_Q' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:364:0: 'PPrime.InverseSpectrum.cs_energy_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:365:0: 'PPrime.InverseSpectrum.energy_method_trivial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:368:0: 'PPrime.ResolventSplit.eps_real_nonneg_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:369:0: 'PPrime.ResolventSplit.one_add_eps_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:370:0: 'PPrime.ResolventSplit.rhat_eq_neg_eps_over' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:371:0: 'PPrime.ResolventSplit.neumann_first_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:372:0: 'PPrime.ResolventSplit.resolvent_pole_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:373:0: 'PPrime.ResolventSplit.resolvent_eq_pole_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:374:0: 'PPrime.ResolventSplit.resolvent_pole_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:375:0: 'PPrime.ResolventSplit.sign_preserved_by_positive_multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:376:0: 'PPrime.ResolventSplit.positive_multiplier_preserves_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:377:0: 'PPrime.ResolventSplit.theta_hat_phase_carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:380:0: 'PPrime.ModulatedModel.geom_sum_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:381:0: 'PPrime.ModulatedModel.unit_root_geom' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:382:0: 'PPrime.ModulatedModel.geometric_l1' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:383:0: 'PPrime.ModulatedModel.phase_ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:384:0: 'PPrime.ModulatedModel.orbit_weil_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:385:0: 'PPrime.ModulatedModel.B_is_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:386:0: 'PPrime.ModulatedModel.W_holds_for_modulated' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:387:0: 'PPrime.ModulatedModel.rhat_is_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:390:0: 'PPrime.ExplicitFormula.mellin_fubini' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:391:0: 'PPrime.ExplicitFormula.zero_pair_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:392:0: 'PPrime.ExplicitFormula.sum_sq_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:393:0: 'PPrime.ExplicitFormula.Q_pair_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:394:0: 'PPrime.ExplicitFormula.dc_term_from_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:395:0: 'PPrime.ExplicitFormula.pair_constraint_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:396:0: 'PPrime.ExplicitFormula.theta_is_phase_of_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:399:0: 'PPrime.ZeroResonance.sum_product_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:400:0: 'PPrime.ZeroResonance.diag_is_modulus_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:401:0: 'PPrime.ZeroResonance.pair_delta_internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:402:0: 'PPrime.ZeroResonance.group_cancel_right' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:403:0: 'PPrime.ZeroResonance.T4_offdiag_small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:404:0: 'PPrime.ZeroResonance.structural_IP_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:405:0: 'PPrime.ZeroResonance.sq_sum_le_card_mul_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:406:0: 'PPrime.ZeroResonance.zeros_sup_le_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:407:0: 'PPrime.ZeroResonance.moment_to_target_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:408:0: 'PPrime.ZeroResonance.diag_of_off_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:411:0: 'PPrime.ATGMoment.cs_lower_M2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:412:0: 'PPrime.ATGMoment.holder_interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:413:0: 'PPrime.ATGMoment.A_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:414:0: 'PPrime.ATGMoment.interp_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:415:0: 'PPrime.ATGMoment.flat_Mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:416:0: 'PPrime.ATGMoment.phase_uniform_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:417:0: 'PPrime.ATGMoment.per_copy_implies_AR8' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:418:0: 'PPrime.ATGMoment.per_copy_to_target_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:421:0: 'PPrime.AFDFailure.gauge_preserves_w' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:422:0: 'PPrime.AFDFailure.gauge_conj_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:423:0: 'PPrime.AFDFailure.gauge_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:424:0: 'PPrime.AFDFailure.gauge_chain_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:425:0: 'PPrime.AFDFailure.align_re_sum_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:426:0: 'PPrime.AFDFailure.spike_kills_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:427:0: 'PPrime.AFDFailure.cs_participation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:428:0: 'PPrime.AFDFailure.peak_from_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:431:0: 'PPrime.ReadyTheoremGate.torsion_contribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:432:0: 'PPrime.ReadyTheoremGate.torsion_absorbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:433:0: 'PPrime.ReadyTheoremGate.weil_pointwise_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:434:0: 'PPrime.ReadyTheoremGate.weil_implies_b' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:435:0: 'PPrime.ReadyTheoremGate.dichotomy_finite_or_weil' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:436:0: 'PPrime.ReadyTheoremGate.unit_root_theta_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:437:0: 'PPrime.ReadyTheoremGate.fourth_moment_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:438:0: 'PPrime.ReadyTheoremGate.weil_supplies_all_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:441:0: 'PPrime.VaughanSplit.vaughan_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:442:0: 'PPrime.VaughanSplit.log_sq_le_four_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:443:0: 'PPrime.VaughanSplit.triangle_over_d_no_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:444:0: 'PPrime.VaughanSplit.log_power_is_cost_not_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:445:0: 'PPrime.VaughanSplit.separable_det_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:448:0: 'PPrime.KloostermanSpectrum.fubini_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:449:0: 'PPrime.KloostermanSpectrum.orth_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:450:0: 'PPrime.KloostermanSpectrum.ramanujan_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:451:0: 'PPrime.KloostermanSpectrum.gram_is_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:452:0: 'PPrime.KloostermanSpectrum.spectral_no_saving' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:455:0: 'PPrime.SpectralInvolution.U_sq_of_M_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:456:0: 'PPrime.SpectralInvolution.even_moment_no_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:457:0: 'PPrime.SpectralInvolution.involution_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:460:0: 'PPrime.CAxisFourier.parseval_sigma_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:461:0: 'PPrime.CAxisFourier.cs_trivial_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:462:0: 'PPrime.CAxisFourier.diag_offdiag_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:465:0: 'PPrime.MomentClosure.dc_correction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:466:0: 'PPrime.MomentClosure.catalan_C_le_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:467:0: 'PPrime.MomentClosure.catalan_conducts_sigma' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:468:0: 'PPrime.MomentClosure.tensor_sigma2_insufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:471:0: 'PPrime.CertificationBoundary.tau_sq_pure_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:472:0: 'PPrime.CertificationBoundary.ip_ratio_of_l4_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:473:0: 'PPrime.CertificationBoundary.factorial_le_subgaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:476:0: 'PPrime.SparseConvolution.ip_le_sup_sq_over_l2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:477:0: 'PPrime.SparseConvolution.moment_interp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:478:0: 'PPrime.SparseConvolution.conv_trivial_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:481:0: 'PPrime.CumulantAudit.centered_fourth_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:482:0: 'PPrime.CumulantAudit.unit_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:483:0: 'PPrime.CumulantAudit.wick_diagonal_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:486:0: 'PPrime.CumulantPath.cumulant_fourth_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:487:0: 'PPrime.CumulantPath.bernstein_fourth_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:488:0: 'PPrime.CumulantPath.bernstein_implies_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:491:0: 'PPrime.ClusterGate.kl_fourier_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:492:0: 'PPrime.ClusterGate.bernstein_threshold_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:493:0: 'PPrime.ClusterGate.asymptotic_A_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:496:0: 'PPrime.FubiniGate.egf_derivative_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:497:0: 'PPrime.FubiniGate.hs_trace_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:498:0: 'PPrime.FubiniGate.beta_four_small_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:499:0: 'PPrime.FubiniGate.bandwidth_closes_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:502:0: 'PPrime.ExplicitThreshold.beta_star_small_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:503:0: 'PPrime.ExplicitThreshold.bandwidth_closes_threshold_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:504:0: 'PPrime.ExplicitThreshold.explicit_r_bound_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:507:0: 'PPrime.ExplicitChain.cs_lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:508:0: 'PPrime.ExplicitChain.cs_lower_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:509:0: 'PPrime.ExplicitChain.gamma_factor_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:510:0: 'PPrime.ExplicitChain.lee_grh_constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:511:0: 'PPrime.ExplicitChain.selfconsistent_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:514:0: 'PPrime.DeltaBernstein.delta_closes_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:515:0: 'PPrime.DeltaBernstein.critical_L_of_cB_3_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:518:0: 'PPrime.HigherCorrelation.rs_mayer_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:519:0: 'PPrime.HigherCorrelation.cluster_bernstein_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:520:0: 'PPrime.HigherCorrelation.cluster_bernstein_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:521:0: 'PPrime.HigherCorrelation.candidate_interval_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:524:0: 'PPrime.SpitzerUniformity.rs_spitzer_kernel_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:525:0: 'PPrime.SpitzerUniformity.spitzer_partition_norm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:526:0: 'PPrime.SpitzerUniformity.normalized_kernel_bernstein_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:527:0: 'PPrime.SpitzerUniformity.egf_bound_exponential' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:530:0: 'PPrime.SupportTransfer.cs_exponent_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:531:0: 'PPrime.SupportTransfer.comb_vs_factorial_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:532:0: 'PPrime.SupportTransfer.kernel_closure_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:533:0: 'PPrime.SupportTransfer.closure_kernel_closes_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:536:0: 'PPrime.ExactVarianceKernel.triangle_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:537:0: 'PPrime.ExactVarianceKernel.variance_kernel_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:538:0: 'PPrime.ExactVarianceKernel.alpha_invariant_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:539:0: 'PPrime.ExactVarianceKernel.montgomery_kernel_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:542:0: 'PPrime.ExplicitCoordinate.alpha_fourier_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:543:0: 'PPrime.ExplicitCoordinate.migration_root_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:544:0: 'PPrime.ExplicitCoordinate.montgomery_linear_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:545:0: 'PPrime.ExplicitCoordinate.coordinate_chain_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:548:0: 'PPrime.PowerStructure.tolerance_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:549:0: 'PPrime.PowerStructure.kernel_factor_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:550:0: 'PPrime.PowerStructure.sigma_factor_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:551:0: 'PPrime.PowerStructure.tolerance_kernel_root_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:552:0: 'PPrime.PowerStructure.power_structure_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:555:0: 'PPrime.EndpointCalibration.g4_f1_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:556:0: 'PPrime.EndpointCalibration.joint_worst_delta_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:557:0: 'PPrime.EndpointCalibration.joint_worst_excluded_cB' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:558:0: 'PPrime.EndpointCalibration.endpoint_form_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:559:0: 'PPrime.EndpointCalibration.endpoint_chain_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:562:0: 'PPrime.FullConditionalChain.b_path_conditional_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:563:0: 'PPrime.FullConditionalChain.j3_root_in_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:566:0: 'PPrime.PaperPrecision.hhalf_spectral_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:567:0: 'PPrime.PaperPrecision.cl_constant_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:568:0: 'PPrime.PaperPrecision.alpha_band_from_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:569:0: 'PPrime.PaperPrecision.crit_is_lower_track' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:570:0: 'PPrime.PaperPrecision.gm_form_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:571:0: 'PPrime.PaperPrecision.paper_precision_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:574:0: 'PPrime.FixedPointElimination.r_ce_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:575:0: 'PPrime.FixedPointElimination.rthr_is_derived' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:576:0: 'PPrime.FixedPointElimination.naive_fixed_point_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:577:0: 'PPrime.FixedPointElimination.compensation_factor_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:578:0: 'PPrime.FixedPointElimination.k3_loose_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:579:0: 'PPrime.FixedPointElimination.freedom_absorbed_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:582:0: 'PPrime.SpectralFixedPoint.cB_T_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:583:0: 'PPrime.SpectralFixedPoint.dyson_edge_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:584:0: 'PPrime.SpectralFixedPoint.dyson_discriminant_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:585:0: 'PPrime.SpectralFixedPoint.gap_positive_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:586:0: 'PPrime.SpectralFixedPoint.egf_edge_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:587:0: 'PPrime.SpectralFixedPoint.spectral_fixedpoint_closes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:590:0: 'PPrime.KloostermanSheafCalibration.primegaps_purity_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:591:0: 'PPrime.KloostermanSheafCalibration.gauss_monomial_normalization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:592:0: 'PPrime.KloostermanSheafCalibration.moment_saturation_rank' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:593:0: 'PPrime.KloostermanSheafCalibration.x33_fixed_rank_excluded' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:594:0: 'PPrime.KloostermanSheafCalibration.fkm_conductor_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:595:0: 'PPrime.KloostermanSheafCalibration.k19_constant_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:596:0: 'PPrime.KloostermanSheafCalibration.deligne_error_purity_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:599:0: 'PPrime.CatalanMoments.catalan_small_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:600:0: 'PPrime.CatalanMoments.catalan_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:601:0: 'PPrime.CatalanMoments.catalan_ogf_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:602:0: 'PPrime.CatalanMoments.relative_error_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:603:0: 'PPrime.CatalanMoments.moment_k1_parsEval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:604:0: 'PPrime.CatalanMoments.x33_refined_tensor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:605:0: 'PPrime.CatalanMoments.catalan_moment_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:608:0: 'PPrime.ExactMomentBound.ballot_decomposition_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:609:0: 'PPrime.ExactMomentBound.catalan_dim_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:610:0: 'PPrime.ExactMomentBound.fourth_moment_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:611:0: 'PPrime.ExactMomentBound.katz_constant_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:612:0: 'PPrime.ExactMomentBound.katz_linear_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:613:0: 'PPrime.ExactMomentBound.relative_error_kappa_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:614:0: 'PPrime.ExactMomentBound.parseval_k1_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:615:0: 'PPrime.ExactMomentBound.exact_moment_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:616:0: 'PPrime.ExactMomentBound.exact_moment_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:619:0: 'PPrime.InstanceFront.participation_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:620:0: 'PPrime.InstanceFront.hlower_contradicts_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:621:0: 'PPrime.InstanceFront.main_term_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:622:0: 'PPrime.InstanceFront.threshold_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:623:0: 'PPrime.InstanceFront.ratio_divergence_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:624:0: 'PPrime.InstanceFront.gcd_count_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:625:0: 'PPrime.InstanceFront.b_clause_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:626:0: 'PPrime.InstanceFront.instance_front_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:629:0: 'PPrime.InstanceLogic.instance_refutation_implies_universal' does not depend on any axioms
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:630:0: 'PPrime.InstanceLogic.refutation_direction' does not depend on any axioms
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:631:0: 'PPrime.InstanceLogic.refutation_direction_not_reversible' does not depend on any axioms
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:632:0: 'PPrime.InstanceLogic.universal_refutation_registered' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:633:0: 'PPrime.InstanceLogic.independent_refutations_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:636:0: 'PPrime.InstanceExplicit.pmin_from_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:637:0: 'PPrime.InstanceExplicit.explicit_threshold_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:638:0: 'PPrime.InstanceExplicit.explicit_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:641:0: 'PPrime.ClosedFormMain.closed_form_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:642:0: 'PPrime.ClosedFormMain.closed_form_ge_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:643:0: 'PPrime.ClosedFormMain.geometric_expansion_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:644:0: 'PPrime.ClosedFormMain.deltaA_cancel_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:645:0: 'PPrime.ClosedFormMain.layer_stitch_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:646:0: 'PPrime.ClosedFormMain.closed_form_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:649:0: 'PPrime.ExplicitRemainder.closed_form_ratio_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:650:0: 'PPrime.ExplicitRemainder.closed_form_error_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:651:0: 'PPrime.ExplicitRemainder.weighted_tv_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:652:0: 'PPrime.ExplicitRemainder.deltaA_improvement_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:653:0: 'PPrime.ExplicitRemainder.zero_sum_suppression_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:654:0: 'PPrime.ExplicitRemainder.moment_sequence_discrimination' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:655:0: 'PPrime.ExplicitRemainder.explicit_remainder_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:658:0: 'PPrime.EnergyDecomposition.energy_holder_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:659:0: 'PPrime.EnergyDecomposition.additive_energy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:660:0: 'PPrime.EnergyDecomposition.uncertainty_support_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:661:0: 'PPrime.EnergyDecomposition.catalan_scale_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:662:0: 'PPrime.EnergyDecomposition.n_uniformity_gap_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:663:0: 'PPrime.EnergyDecomposition.scale_separation_numeric' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:664:0: 'PPrime.EnergyDecomposition.energy_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:667:0: 'PPrime.NConsistency.ell0_exact_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:668:0: 'PPrime.NConsistency.explicit_error_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:669:0: 'PPrime.NConsistency.relative_error_correction_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:670:0: 'PPrime.NConsistency.chebyshev_coeff_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:671:0: 'PPrime.NConsistency.factorial_vs_sqrt_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:672:0: 'PPrime.NConsistency.mobius_lattice_numeric' depends on axioms: [propext, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:673:0: 'PPrime.NConsistency.support_bound_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:674:0: 'PPrime.NConsistency.margin_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:675:0: 'PPrime.NConsistency.fe_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:678:0: 'PPrime.CertificationDichotomy.catalan_multiplicity_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:679:0: 'PPrime.CertificationDichotomy.normal_dichotomy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:680:0: 'PPrime.CertificationDichotomy.quasi_orthogonality_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:681:0: 'PPrime.CertificationDichotomy.gowers_uniform_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:682:0: 'PPrime.CertificationDichotomy.conductor_three_scales_kernel' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:683:0: 'PPrime.CertificationDichotomy.unit_modulus_energy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:684:0: 'PPrime.CertificationDichotomy.fourier_support_duality_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:685:0: 'PPrime.CertificationDichotomy.sato_tate_direction_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:686:0: 'PPrime.CertificationDichotomy.ff_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:689:0: 'PPrime.ExplicitFormulaBridge.weil_explicit_formula_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:690:0: 'PPrime.ExplicitFormulaBridge.weil_quadratic_cauchy_schwarz' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:691:0: 'PPrime.ExplicitFormulaBridge.gaussian_wick_divergence_kernel' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:692:0: 'PPrime.ExplicitFormulaBridge.multiplicative_additive_duality_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:693:0: 'PPrime.ExplicitFormulaBridge.ck_dependency_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:694:0: 'PPrime.ExplicitFormulaBridge.moment_rate_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:695:0: 'PPrime.ExplicitFormulaBridge.formfactor_linear_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:696:0: 'PPrime.ExplicitFormulaBridge.conductor_overconservative_kernel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:697:0: 'PPrime.ExplicitFormulaBridge.fg_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:700:0: 'PPrime.NewtonHilbertBridge.newton_recursion_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:701:0: 'PPrime.NewtonHilbertBridge.newton_exponential_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:702:0: 'PPrime.NewtonHilbertBridge.mv_hilbert_diagonal_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:703:0: 'PPrime.NewtonHilbertBridge.gamma_catalan_kernel' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:704:0: 'PPrime.NewtonHilbertBridge.moment_rate_cauchy_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:705:0: 'PPrime.NewtonHilbertBridge.kappa_consolidation_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:706:0: 'PPrime.NewtonHilbertBridge.multiplicative_hilbert_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:707:0: 'PPrime.NewtonHilbertBridge.noncrossing_basis_kernel' depends on axioms: [propext]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:708:0: 'PPrime.NewtonHilbertBridge.pascadi_exponent_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: /home/runner/work/lean-pprime-refutation/lean-pprime-refutation/PPrime/Checks.lean:709:0: 'PPrime.NewtonHilbertBridge.fh_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+--- olean 数量校验 ---
+olean_count=94
