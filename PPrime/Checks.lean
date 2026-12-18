@@ -96,6 +96,7 @@ import PPrime.FOCertification
 import PPrime.FPCertification
 import PPrime.FQCertification
 import PPrime.FRCertification
+import PPrime.FSCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -897,3 +898,18 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FRCertification.xi_general_identity_kernel
 #print axioms PPrime.FRCertification.second_order_correction_kernel
 #print axioms PPrime.FRCertification.fr_chain
+-- FS certification round
+#print axioms PPrime.FSCertification.thm46_degree_k2_kernel
+#print axioms PPrime.FSCertification.thm46_rank_slope_kernel
+#print axioms PPrime.FSCertification.vandermonde_closed_kernel
+#print axioms PPrime.FSCertification.ar_collapse_kernel
+#print axioms PPrime.FSCertification.gevrey_two_sided_kernel
+#print axioms PPrime.FSCertification.sylvester_64_kernel
+#print axioms PPrime.FSCertification.eta_ceiling_kernel
+#print axioms PPrime.FSCertification.E12_anchor_kernel
+#print axioms PPrime.FSCertification.chebyshev_budget_kernel
+#print axioms PPrime.FSCertification.erfc_rate_kernel
+#print axioms PPrime.FSCertification.two_term_excess_kernel
+#print axioms PPrime.FSCertification.coefficient_correction_kernel
+#print axioms PPrime.FSCertification.backend_kwin_kernel
+#print axioms PPrime.FSCertification.fs_chain
