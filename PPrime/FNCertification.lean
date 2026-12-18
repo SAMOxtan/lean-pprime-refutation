@@ -109,7 +109,10 @@ theorem hindov_kernel (C Bd Bc a : ℝ)
 theorem alekseyev_kernel (ri rd w : ℝ)
     (h1 : ri = w * rd) (h2 : rd = w * ri) :
     ri = w^2 * ri := by
-  nlinarith
+  calc
+    ri = w * rd := h1
+    _ = w * (w * ri) := by rw [h2]
+    _ = w^2 * ri := by ring
 
 /-- **FN.5 [Zhuang-Li-Cai-Yang Thm1.6]** exact extremal capacity
     V_G(nu;d)=B_G(nu;d)=max{S(d), d*delta_G(nu), max_p P_p(d)} for every finite
