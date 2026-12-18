@@ -85,6 +85,7 @@ import PPrime.EnergyDecomposition
 import PPrime.NConsistency
 import PPrime.CertificationDichotomy
 import PPrime.ExplicitFormulaBridge
+import PPrime.NewtonHilbertBridge
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -694,3 +695,15 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExplicitFormulaBridge.formfactor_linear_kernel
 #print axioms PPrime.ExplicitFormulaBridge.conductor_overconservative_kernel
 #print axioms PPrime.ExplicitFormulaBridge.fg_chain
+
+-- Newton--Hilbert diagonalization round
+#print axioms PPrime.NewtonHilbertBridge.newton_recursion_kernel
+#print axioms PPrime.NewtonHilbertBridge.newton_exponential_kernel
+#print axioms PPrime.NewtonHilbertBridge.mv_hilbert_diagonal_kernel
+#print axioms PPrime.NewtonHilbertBridge.gamma_catalan_kernel
+#print axioms PPrime.NewtonHilbertBridge.moment_rate_cauchy_kernel
+#print axioms PPrime.NewtonHilbertBridge.kappa_consolidation_kernel
+#print axioms PPrime.NewtonHilbertBridge.multiplicative_hilbert_kernel
+#print axioms PPrime.NewtonHilbertBridge.noncrossing_basis_kernel
+#print axioms PPrime.NewtonHilbertBridge.pascadi_exponent_kernel
+#print axioms PPrime.NewtonHilbertBridge.fh_chain
