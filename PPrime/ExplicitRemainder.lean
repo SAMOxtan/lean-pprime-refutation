@@ -51,8 +51,9 @@ theorem closed_form_error_kernel (N I1 c w q eps : ℝ)
     have h1 : |eps| / (N * I1) ≤ (c * w) / (N * I1) :=
       div_le_div_of_nonneg_right heps (le_of_lt hden)
     have heq : (c * w) / (N * I1) = c / (I1 * w) := by
-      field_simp [ne_of_gt hN, ne_of_gt hI1, ne_of_gt hw]
-      nlinarith [hw2]
+      rw [← hw2]
+      field_simp [ne_of_gt hw, ne_of_gt hI1]
+      ring
     rw [heq] at h1
     exact h1
   have htlo : -q ≤ eps / (N * I1) := (abs_le.mp ht).1
