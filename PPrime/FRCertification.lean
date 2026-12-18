@@ -90,10 +90,10 @@ theorem cstar_ceiling_kernel (c : ℝ)
     0 < c ∧ c ≤ (444 : ℝ) / 1000 := by
   constructor <;> linarith
 
-/-- **FR.5** exact 2^{-64} rounding lemma: Delta(T)=1.0703e-13 < 1e-12,
+/-- **FR.5** exact 2^{-64} rounding lemma: Delta(T)=3.4821e-13 < 1e-12,
     so the 20-block Rosser recomputation is sufficient at that precision. -/
 theorem rounding_lemma_kernel (D : ℝ)
-    (h : 100000000000000000 * D = 10703) :
+    (h : 100000000000000000 * D = 34821) :
     D < (1 : ℝ) / 1000000000000 := by
   linarith
 
@@ -146,7 +146,7 @@ theorem fr_chain
     (h05 : 1000000000 * off = 804576760)
     (h06 : 1000000 * m = 147423)
     (h07 : 1000000000000 * c = 443940883013)
-    (h08 : 100000000000000000 * D = 10703)
+    (h08 : 100000000000000000 * D = 34821)
     (h09 : 100000000000 * c1 = 119521563910)
     (h10 : 100000000000 * c2 = 113897019726)
     (h11 : 50421 * M = 1693163)
