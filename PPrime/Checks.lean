@@ -92,6 +92,8 @@ import PPrime.ExactRecalibration
 import PPrime.FLCertification
 import PPrime.FMCertification
 import PPrime.FNCertification
+import PPrime.FOCertification
+import PPrime.FPCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
