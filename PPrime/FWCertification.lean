@@ -61,8 +61,7 @@ theorem k6_landing_kernel (n T : ℝ)
     (h3 : T = 1708 * n * 4826809 - 168 * 16388835840)
     (h4 : 1708 * 355 * 4826809 - 168 * 16388835840 = 173362947940) :
     T <= 173362947940 ∧ 0 <= T ∧ n <= 355 := by
-  constructor <;> nlinarith
-  constructor <;> nlinarith
+  repeat' constructor <;> nlinarith
 
 /-- **FW.14 / X74** deficits are CONGRUENCE COMPLEMENTS, not additive phase
     repairs: (Rph-Rforced)/1708 + Delta/1708 = 240 (k=6), 1 (k=7). -/
@@ -120,9 +119,9 @@ theorem E22_E24_anchor_kernel (C11 C12 D11 D12 : ℝ)
     (h3 : D11 = 4 ^ 11 - C11) (h4 : D12 = 4 ^ 12 - C12) :
     D11 = 4135518 ∧ D12 = 16569204 ∧ C11 < C12 ∧ 0 < C11 := by
   constructor
-  · norm_num at h3 ⊢; exact h3
+  · norm_num at h3 ⊢
   constructor
-  · norm_num at h4 ⊢; exact h4
+  · norm_num at h4 ⊢
   constructor <;> nlinarith
 
 /-- **FW.6** 10^7-block receipt: ratio 1.000000427572171171129231 < 1.000001. -/
@@ -163,9 +162,9 @@ theorem fw_chain
     (h44 : 1000000000000000000 * (cr - 1) = 427572171)
     (h45 : 100 * c1 = 85 * w) (h46 : 100 * c2 = 81 * w)
     (h47 : 81 * c1 = 85 * c2) (h48 : 0 < w) :
-    dim = 110 ∧ rp = 6 ∧ rpsi <= rph ∧ R - 122 = 1708 * n ∧
+    dim = 110 ∧ rp = 6 ∧ rpsi <= rph ∧ R - 122 = 14 * 122 * n ∧
     0 <= R ∧ T <= 173362947940 ∧ b = 240 ∧ np2 = 1024 ∧ 0 < lb ∧
-    d12 < d18 ∧ e18 < e12 ∧ need < ceiling ∧
+    d12 < d18 ∧ e18 < e15 ∧ need < ceiling ∧
     D11 = 4135518 ∧ D12 = 16569204 ∧ cr < 1000001 / 1000000 := by
   have k01 := second_grading_code_kernel r6 r18 rj dim rp h01 h02 h03 h04 h05
   have k02 := phase_sum_kernel rph rpsi N h06 h07 h08 h09
