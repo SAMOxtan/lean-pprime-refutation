@@ -6,7 +6,7 @@ import PPrime.ExplicitRemainder
 对应《主线证明文档.md》1.12 与《解决的缺口表格.md》A 节（本轮增量 FD）。
 
 **报告层结论落 Lean 的部分（全部条件式标量核，零占位）**：
-1. `energy_hölder_lower`：$E_k(\beta)=\\frac1g\\sum|f|^{2k}\\ge(\\frac1g\\sum|f|^2)^k=1$ 的 $k=2$ 标量核
+1. `energy_holder_lower`：$E_k(\beta)=\\frac1g\\sum|f|^{2k}\\ge(\\frac1g\\sum|f|^2)^k=1$ 的 $k=2$ 标量核
    （$0\\le m_2\\le m_4$、$m_2=1$ ⇒ $1\\le m_4$）；反例边界：$|f|$ 恒定给最小值 1，非 Catalan。
 2. `additive_energy_kernel`：$M=D+R$、$|R|\\le B$ ⇒ $D-B\\le M\\le D+B$（对角配对主项 + 非对角余项）。
 3. `uncertainty_support_kernel`：[Tao 2005] $|\\mathrm{supp}f|+|\\mathrm{supp}\\beta|\\ge g+1$ 的标量形式
@@ -24,7 +24,7 @@ namespace EnergyDecomposition
 
 /-- **能量 Hölder 下界核（$k=2$）**：$\\frac1g\\sum|f|^2=m_2=1$、$\\frac1g\\sum|f|^4=m_4$ 且 $m_2^2\\le m_4$
     ⇒ $1\\le m_4$。真证 `nlinarith`。反例边界：$|f|\\equiv1$ 给 $m_4=1$（最小），故 Catalan $C_2=2$ 不是能量下界。 -/
-theorem energy_hölder_lower (m2 m4 : ℝ) (hm2 : m2 = 1) (hm24 : m2 ^ 2 ≤ m4) :
+theorem energy_holder_lower (m2 m4 : ℝ) (hm2 : m2 = 1) (hm24 : m2 ^ 2 ≤ m4) :
     1 ≤ m4 := by nlinarith
 
 /-- **additive energy 分解核**：$M=D+R$、$|R|\\le B$ ⇒ $D-B\\le M\\le D+B$。
@@ -71,7 +71,7 @@ theorem energy_chain (m2 m4 M D R B s t g : ℝ)
     (hst : g + 1 ≤ s + t) (hsg : s ≤ g) :
     (1 ≤ m4) ∧ (D - B ≤ M ∧ M ≤ D + B) ∧
     (g + 1 - s ≤ t ∧ 1 ≤ t) ∧ (5 : ℕ) < 4 ^ 3 := by
-  have h1 := energy_hölder_lower m2 m4 hm2 hm24
+  have h1 := energy_holder_lower m2 m4 hm2 hm24
   have h2 := additive_energy_kernel M D R B hM hR
   have h3 := uncertainty_support_kernel s t g hst hsg
   have h4 := catalan_scale_numeric

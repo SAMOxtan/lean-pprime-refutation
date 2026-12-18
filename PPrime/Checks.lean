@@ -652,7 +652,7 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExplicitRemainder.explicit_remainder_chain
 
 -- additive energy 分解 / n一致性缺口 / toy model 边界轮
-#print axioms PPrime.EnergyDecomposition.energy_hölder_lower
+#print axioms PPrime.EnergyDecomposition.energy_holder_lower
 #print axioms PPrime.EnergyDecomposition.additive_energy_kernel
 #print axioms PPrime.EnergyDecomposition.uncertainty_support_kernel
 #print axioms PPrime.EnergyDecomposition.catalan_scale_numeric
