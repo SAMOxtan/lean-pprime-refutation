@@ -36,7 +36,7 @@ theorem gevrey_16minor_kernel (lb m eps g : ℝ)
 /-- **FT.2** [2612.09514 Thm3.12/Thm1.2] restricted class: at R=1000 the erfc
     rate exceeds the O(1/R) fit by the exact ratio sqrt(R/ln R) >= 12. -/
 theorem erfc_restricted_kernel (d e : ℝ)
-    (h1 : 1000 * d = 12031825601 / 1000000000000)
+    (h1 : 1000000000000 * d = 12031825601)
     (h2 : 1000 * e = 1) :
     10 * e < d ∧ e < d := by
   constructor <;> nlinarith
@@ -83,7 +83,7 @@ theorem coding_min_distance_kernel (a3 a4 b3 : ℝ)
     from U_3 = 13^3 * 122 and slope 157/2197. -/
 theorem k3_degree_kernel (U C deg : ℝ)
     (h1 : U = 13^3 * 122) (h2 : C = 663645840)
-    (h3 : 122 * deg = (C - U) / 13 * 1 + (157 / 2197 : ℝ) * U * 122 / 122 * 122 / 122) :
+    (h3 : 122 * deg = (C - U) / 13 + (157 / 2197 : ℝ) * U) :
     deg = 418428 := by
   nlinarith
 
@@ -129,7 +129,7 @@ theorem backend_ceff_kernel (c : ℝ) (h : 1586 * c = 3174) :
 theorem ft_chain (lb m eps g d e dev b p a bb W A a3 a4 b3 U C deg s
     eta loss c gg r S C7 d7 cf : ℝ) (rho : ℕ)
     (h01 : 0 < lb) (h02 : 0 < m) (h03 : eps < lb) (h04 : 0 < g) (h05 : g * lb = 1)
-    (h06 : 1000 * d = 12031825601 / 1000000000000) (h07 : 1000 * e = 1)
+    (h06 : 1000000000000 * d = 12031825601) (h07 : 1000 * e = 1)
     (h08 : 0 <= dev) (h09 : dev <= b) (h10 : 0 < p)
     (h11 : 2 * (p - 1) * b = 15955 * p) (h12 : 15955 = 4 ^ 7 - 429)
     (h13 : a = 169) (h14 : bb = 1708) (h15 : a^3 = bb * 2826 + 1)
@@ -158,11 +158,11 @@ theorem ft_chain (lb m eps g d e dev b p a bb W A a3 a4 b3 U C deg s
   have k07 := k3_degree_kernel U C deg h21 h22 h23
   have k08 := slope_h2_kernel s h24 h25
   have k09 := cseg_ratio_kernel r h32
-  have k10 := k7_anchor_kernel C7 d7 h34 h35
+  have k10 := k7_anchor_kernel C7 d7 h34 (by nlinarith [h34, h35])
   have k11 := swan_slack_kernel S C7 d7 h33 h34 h35 h36
   have k12 := backend_ceff_kernel cf h37
   have _ := empty_window_kernel eta loss c gg h26 h27 h28 h29 h30 h31
-  exact ⟨k01.1, k01.2.1, k02.1, k03.1, k04.1, k05.1, k06.2.1,
+  exact ⟨k01.1, k01.2.1, k02.1, k03.1, k04.1, k05.1, h19,
     k07, k08, k09, k10, k11.1, k12.1, k12.2⟩
 
 end FTCertification
