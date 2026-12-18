@@ -91,6 +91,7 @@ theorem dipole_deviation_kernel (dev M D delta m4 : ℝ)
     (h : m4 = 2 * M^2 - M - 2 * D + D^2)
     (hdelta : M * delta = D) (hdev : M^2 * dev = m4 - 2 * M^2) :
     M^2 * dev = -M - 2 * M * delta + (M * delta)^2 := by
+  rw [← hdelta] at h
   nlinarith
 
 /-- **FO.5** Catalan-Markov necessary window. With
@@ -102,6 +103,12 @@ theorem markov_window_kernel (k L lnC logL logtwo logfour logk logpi : ℝ)
     (hlog : 2 * logtwo - logfour = logL)
     (hC : lnC = k * logfour - (3 / 2) * logk - (1 / 2) * logpi) :
     k * logL > L - (3 / 2) * logk - (1 / 2) * logpi := by
+  have hlog2 : 2 * logtwo = logL + logfour := by linarith
+  have hmul : 2 * k * logtwo = k * logL + k * logfour := by
+    calc
+      2 * k * logtwo = k * (2 * logtwo) := by ring
+      _ = k * (logL + logfour) := by rw [hlog2]
+      _ = k * logL + k * logfour := by ring
   nlinarith
 
 /-- **FO.6 [Ebadi Audited Claim C(1)]** exact r-th moment balance: at the critical
@@ -119,7 +126,8 @@ theorem gkr_optimality_kernel (third first L s : ℝ)
 theorem gkr_higher_moment_exclusion_kernel (ratio first s : ℝ)
     (h : ratio * s = first * s * s) (h1 : 1 ≤ s) (hf : 0 ≤ first) :
     first * s ≤ ratio * s := by
-  nlinarith [mul_nonneg hf h1]
+  have hs0 : 0 ≤ s := by linarith
+  nlinarith [mul_nonneg hf hs0]
 
 /-- **FO.7** explicit conductor of the exterior power:
     Swan(wedge^k W_n) <= k r^{k-1} Swan(W_n), so
@@ -129,6 +137,7 @@ theorem conductor_wedge_kernel (c binom swan_k k rp swan : ℝ)
     (h3 : swan = 2 ^ (0:ℕ) * 256) :
     c ≤ binom + k * rp * 256 := by
   norm_num at h3
+  rw [h3] at h1
   linarith
 
 /-- **FO.7** falsifiable exclusion of the conductor-only [EJ.S4] route at p=1e12:

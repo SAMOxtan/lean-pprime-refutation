@@ -94,6 +94,7 @@ import PPrime.FMCertification
 import PPrime.FNCertification
 import PPrime.FOCertification
 import PPrime.FPCertification
+import PPrime.FQCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -862,3 +863,19 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FPCertification.wedge_invariant_kernel
 #print axioms PPrime.FPCertification.plunge_width_kernel
 #print axioms PPrime.FPCertification.fp_chain
+
+-- FQ certification round
+#print axioms PPrime.FQCertification.swan_coefficient_correction_kernel
+#print axioms PPrime.FQCertification.symmetric_degree_kernel
+#print axioms PPrime.FQCertification.exterior_degree_kernel
+#print axioms PPrime.FQCertification.slavic_constant_kernel
+#print axioms PPrime.FQCertification.kershaw_constant_kernel
+#print axioms PPrime.FQCertification.wallis_ratio_bracket_kernel
+#print axioms PPrime.FQCertification.eighth_moment_exclusion_kernel
+#print axioms PPrime.FQCertification.linearization_bound_kernel
+#print axioms PPrime.FQCertification.conductor_lin_identity_kernel
+#print axioms PPrime.FQCertification.erdos_turan_threshold_kernel
+#print axioms PPrime.FQCertification.gevrey_positivity_kernel
+#print axioms PPrime.FQCertification.gram_receipt_kernel
+#print axioms PPrime.FQCertification.c_axis_exclusion_kernel
+#print axioms PPrime.FQCertification.fq_chain
