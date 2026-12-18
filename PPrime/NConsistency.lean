@@ -27,6 +27,7 @@ namespace NConsistency
 theorem ell0_exact_kernel (C p : ℝ) (hp : p ≠ 0) (hp1 : p - 1 ≠ 0) :
     (C * p * (p - 1)) / ((p - 1) * p) = C := by
   field_simp [hp, hp1]
+  ring
 
 /-- **显式误差核**：$M=C_k+R$、$|R|\le B$、$B=D\sqrt p/(2(p-1))$ 的标量形式
     ⇒ $|M-C_k|\le B$。对应 [Xi (10)] + [Iw Thm 4.6] 逐项 Chebyshev 界。真证 `linarith`。 -/
@@ -40,9 +41,7 @@ theorem explicit_error_kernel (M C R B : ℝ) (hM : M = C + R) (hR : |R| ≤ B) 
     且 $a/C_k\le A$ ⇔ $a\le A C_k$。真证 `field_simp`+`linarith`。 -/
 theorem relative_error_correction_kernel (a C A : ℝ) (hC : 0 < C) :
     (a / C ≤ A) ↔ (a ≤ A * C) := by
-  constructor
-  · intro h; nlinarith [mul_le_mul_of_nonneg_right h (le_of_lt hC)]
-  · intro h; exact (div_le_iff₀ hC).2 (by nlinarith)
+  exact div_le_iff₀ hC
 
 /-- **Chebyshev 系数上界核**：$0\le r_\ell\le1$、$D=\frac12\sum_\ell w_\ell r_\ell$、$\sum w_\ell\le W$
     ⇒ $D\le W/2$。对应 $D_k/(2C_k)=\frac12\sum(2\ell+1)^2 r_\ell$ 的 $r_\ell\le1$ 压制。真证 `nlinarith`。 -/
@@ -50,8 +49,8 @@ theorem chebyshev_coeff_kernel (D W r1 r2 w1 w2 : ℝ)
     (hD : D = (w1 * r1 + w2 * r2) / 2) (hW : w1 + w2 ≤ W)
     (hw1 : 0 ≤ w1) (hw2 : 0 ≤ w2) (hr1 : r1 ≤ 1) (hr2 : r2 ≤ 1) :
     D ≤ W / 2 := by
-  have h1 : w1 * r1 ≤ w1 := mul_le_mul_of_nonneg_left hr1 hw1
-  have h2 : w2 * r2 ≤ w2 := mul_le_mul_of_nonneg_left hr2 hw2
+  have h1 : w1 * r1 ≤ w1 := by simpa using mul_le_mul_of_nonneg_left hr1 hw1
+  have h2 : w2 * r2 ≤ w2 := by simpa using mul_le_mul_of_nonneg_left hr2 hw2
   nlinarith
 
 /-- **阶乘型常数登记核**（[RS] 排除的标量形式）：$A\ge\sqrt p$ 时 $A\cdot e\ge p$ 的登记；
