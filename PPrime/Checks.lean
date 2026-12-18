@@ -79,6 +79,7 @@ import PPrime.ExactMomentBound
 import PPrime.InstanceFront
 import PPrime.InstanceLogic
 import PPrime.InstanceExplicit
+import PPrime.ClosedFormMain
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -629,3 +630,11 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.InstanceExplicit.pmin_from_kernel
 #print axioms PPrime.InstanceExplicit.explicit_threshold_kernel
 #print axioms PPrime.InstanceExplicit.explicit_chain
+
+-- 闭式主项/几何余项/分段拼接轮
+#print axioms PPrime.ClosedFormMain.closed_form_kernel
+#print axioms PPrime.ClosedFormMain.closed_form_ge_main
+#print axioms PPrime.ClosedFormMain.geometric_expansion_kernel
+#print axioms PPrime.ClosedFormMain.deltaA_cancel_kernel
+#print axioms PPrime.ClosedFormMain.layer_stitch_kernel
+#print axioms PPrime.ClosedFormMain.closed_form_chain
