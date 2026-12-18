@@ -28,8 +28,11 @@ theorem second_grading_code_kernel (r6 r18 rj dim rp : ℝ)
     (h1 : r6 = 6) (h2 : r18 = 6) (h3 : rj = 12) (h4 : dim = 122 - rj)
     (h5 : rp = rj - r6) :
     dim = 110 ∧ rp = 6 ∧ rj > r6 := by
-  constructor <;> nlinarith
-  constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.7** F_169^× additive-character orthogonality:
     168 (kappa=0) / -1 (kappa!=0) => Rpsi = Rph - N/13^4, 13^4=28561. -/
@@ -147,9 +150,9 @@ theorem E22_E24_anchor_kernel (C11 C12 D11 D12 : ℝ)
     (h3 : D11 = 4 ^ 11 - C11) (h4 : D12 = 4 ^ 12 - C12) :
     D11 = 4135518 ∧ D12 = 16569204 ∧ C11 < C12 ∧ 0 < C11 := by
   constructor
-  · norm_num at h3 ⊢
+  · norm_num at h3; nlinarith
   constructor
-  · norm_num at h4 ⊢
+  · norm_num at h4; nlinarith
   constructor <;> nlinarith
 
 /-- **FW.6** 10^7-block receipt: ratio 1.000000427572171171129231 < 1.000001. -/

@@ -171,7 +171,7 @@ theorem E18_E20_anchor_kernel (dev bb p : ℝ)
   constructor
   · nlinarith
   constructor
-  · norm_num at h5 ⊢
+  · norm_num at h5; nlinarith
   · nlinarith
 
 /-- **FV.5** Catalan/Chebyshev coefficient identities:
