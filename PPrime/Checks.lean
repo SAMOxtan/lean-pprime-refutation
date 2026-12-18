@@ -91,6 +91,7 @@ import PPrime.MasterClosure
 import PPrime.ExactRecalibration
 import PPrime.FLCertification
 import PPrime.FMCertification
+import PPrime.FNCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -791,3 +792,28 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FMCertification.segmented_sieve_kernel
 #print axioms PPrime.FMCertification.xi_toeplitz_kernel
 #print axioms PPrime.FMCertification.fm_chain
+
+-- FN certification round
+#print axioms PPrime.FNCertification.ch_main_kernel
+#print axioms PPrime.FNCertification.amberger_K_kernel
+#print axioms PPrime.FNCertification.ch_buethe_complement_kernel
+#print axioms PPrime.FNCertification.ramare_l2gap_kernel
+#print axioms PPrime.FNCertification.ramare_parseval_kernel
+#print axioms PPrime.FNCertification.li_tail_kernel
+#print axioms PPrime.FNCertification.li_order4_exclusion_kernel
+#print axioms PPrime.FNCertification.zhilova_kernel
+#print axioms PPrime.FNCertification.hindov_kernel
+#print axioms PPrime.FNCertification.alekseyev_kernel
+#print axioms PPrime.FNCertification.zhuang_budget_kernel
+#print axioms PPrime.FNCertification.zhuang_constants_kernel
+#print axioms PPrime.FNCertification.elkaouni_kernel
+#print axioms PPrime.FNCertification.kumar_kernel
+#print axioms PPrime.FNCertification.amri_exponent_kernel
+#print axioms PPrime.FNCertification.adriazola_kernel
+#print axioms PPrime.FNCertification.gabeta_kernel
+#print axioms PPrime.FNCertification.bour_gade_kernel
+#print axioms PPrime.FNCertification.sono_exclusion_kernel
+#print axioms PPrime.FNCertification.gonzalez_kernel
+#print axioms PPrime.FNCertification.trust_base_kernel
+#print axioms PPrime.FNCertification.conductor_kernel
+#print axioms PPrime.FNCertification.fn_chain
