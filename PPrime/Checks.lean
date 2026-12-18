@@ -83,6 +83,7 @@ import PPrime.ClosedFormMain
 import PPrime.ExplicitRemainder
 import PPrime.EnergyDecomposition
 import PPrime.NConsistency
+import PPrime.CertificationDichotomy
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -670,3 +671,14 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.NConsistency.support_bound_kernel
 #print axioms PPrime.NConsistency.margin_kernel
 #print axioms PPrime.NConsistency.fe_chain
+
+-- 认证二分判据轮
+#print axioms PPrime.CertificationDichotomy.catalan_multiplicity_kernel
+#print axioms PPrime.CertificationDichotomy.normal_dichotomy_kernel
+#print axioms PPrime.CertificationDichotomy.quasi_orthogonality_kernel
+#print axioms PPrime.CertificationDichotomy.gowers_uniform_kernel
+#print axioms PPrime.CertificationDichotomy.conductor_three_scales_kernel
+#print axioms PPrime.CertificationDichotomy.unit_modulus_energy_kernel
+#print axioms PPrime.CertificationDichotomy.fourier_support_duality_kernel
+#print axioms PPrime.CertificationDichotomy.sato_tate_direction_kernel
+#print axioms PPrime.CertificationDichotomy.ff_chain
