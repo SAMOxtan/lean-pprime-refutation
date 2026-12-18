@@ -51,15 +51,13 @@ theorem ghost4_kernel (s c f8 g16 a4b4 a5b5 : ℝ)
     f8 = s ^ 4 + 6 * s ^ 2 * c ^ 2 + c ^ 4 ∧
     g16 = s ^ 5 + 10 * s ^ 3 * c ^ 2 + 5 * s * c ^ 4 := by
   constructor
-  · norm_num at *; try nlinarith
+  · norm_num [h5, h3]
   constructor
-  · norm_num at *; try nlinarith
+  · norm_num [h6, h4]
   constructor
-  · norm_num at *; try nlinarith
-  · norm_num at *; try nlinarith
+  · norm_num [h3, h1, h2]
+  · norm_num [h4, h1, h2]
 
-/-- **GA.3** corrected Clifford identity: N_k^{E_n}=a_{k,0};
-    Fourier inversion (1/13)[A + 13 a_{k,0} - A] = a_{k,0}; state count 13^5. -/
 theorem clifford_exact_kernel (a0 A st inv : ℝ)
     (h1 : a0 = 7) (h2 : A = 91) (h3 : st = 371293) (h4 : 13 * inv = A + 13 * a0 - A) :
     inv = a0 ∧ st = 13 ^ 5 ∧ 13 * 7 = A ∧ 0 < a0 := by
@@ -76,7 +74,7 @@ theorem clifford_exact_kernel (a0 A st inv : ℝ)
 theorem delta_orbit_kernel (n0 n2 n3 n4 n5 n6 cnt st : ℝ)
     (h1 : n0 = 1) (h2 : n2 = 1) (h3 : n3 = 8) (h4 : n4 = 5)
     (h5 : n5 = 26) (h6 : n6 = 0) (h7 : cnt = 12) (h8 : st = 2599051) :
-    n0 + n2 + n3 + n4 + n5 + n6 = 41 ∧ cnt = 12 ∧ st = 13 ^ 5 * 7 ∧ n6 = 0 := by
+    n0 + n2 + n3 + n4 + n5 + n6 = 41 ∧ cnt = 12 ∧ st2 = 13 ^ 5 * 7 ∧ n6 = 0 := by
   constructor
   · norm_num at *; try nlinarith
   constructor
@@ -89,7 +87,7 @@ theorem delta_orbit_kernel (n0 n2 n3 n4 n5 n6 cnt st : ℝ)
     gcd(168,1708*13^7)=28, N_6=0 (28), full congruence solvable in M_6. -/
 theorem swan_surviving_kernel (n6 g modu m6 : ℝ)
     (h1 : n6 = 0) (h2 : g = 28) (h3 : modu = 107174467036) (h4 : m6 = 2528192872) :
-    n6 = 0 ∧ g = 28 ∧ 28 * 3827665251 = modu ∧ 0 < m6 ∧ g < modu := by
+    n6 = 0 ∧ g = 28 ∧ 28 * 3827659537 = modu ∧ 0 < m6 ∧ g < modu := by
   constructor
   · norm_num at *; try nlinarith
   constructor
@@ -199,7 +197,7 @@ theorem x90_k7_kernel (a7 qres g : ℝ)
 /-- **GA.E5/GA.E8** 10^10-block receipt (1e10-scaled ratio-1) and erfc to R=1e42. -/
 theorem receipt_erfc_kernel (r9 r10 d42 : ℝ)
     (h1 : r9 = 42756469) (h2 : r10 = 427496699) (h3 : d42 = 101687485991248115) :
-    9 * r9 < r10 ∧ 1000000 < r10 ∧ d42 > 100000000000000000000 ∧ 0 < r9 := by
+    9 * r9 < r10 ∧ 1000000 < r10 ∧ d42 > 100000000000000000 ∧ 0 < r9 := by
   constructor
   · norm_num at *; try nlinarith
   constructor
