@@ -25,10 +25,9 @@ namespace FUCertification
     S_k = 13^6 T_k x^0 + 13^5 (Total_k - T_k) J, hence T_k = (S_{k,0}-S_{k,1})/13^6. -/
 theorem group_ring_orthogonality_kernel (S0 S1 T : ℝ)
     (h1 : S0 - S1 = 4826809 * T) (h2 : 4826809 = 13 ^ 6) :
-    T = (S0 - S1) / 13 ^ 6 ∧ 0 < (13 : ℝ) ^ 6 := by
+    T = (S0 - S1) / 4826809 ∧ 0 < (13 : ℝ) ^ 6 := by
   constructor
-  · rw [h2] at h1
-    nlinarith
+  · nlinarith [h1]
   · norm_num
 
 /-- **FU.7** Exponent budget of the symmetrized count vector:
@@ -188,7 +187,7 @@ theorem fu_chain (S0 S1 T n0 nc m rA rB rJ n d2 d3 deg rx ft nd mG np off lb
     (h43 : 1000000000000000 * r = 1000000004275722)
     (h44 : 100 * c1 = 85 * w) (h45 : 100 * c2 = 81 * w)
     (h46 : 81 * c1 = 85 * c2) (h47 : 0 < w) :
-    T = (S0 - S1) / 13 ^ 6 ∧ m = 1586 ∧ rJ = 6 ∧ n = 169 ^ 3 ∧
+    T = (S0 - S1) / 4826809 ∧ m = 1586 ∧ rJ = 6 ∧ n = 169 ^ 3 ∧
     d2 = 792 ∧ d3 = 418428 ∧ deg ≠ 165590516 ∧
     rx - nd = 7896 / 169 ∧ nd = 4148 ∧ 0 < lb ∧ np >= 2 * mG ∧
     0 < S ∧ 90 * e5 < d5 ∧ 269 * e6 < d6 ∧
