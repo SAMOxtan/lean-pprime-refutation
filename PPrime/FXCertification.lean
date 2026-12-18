@@ -1,6 +1,6 @@
 import PPrime.FWCertification
 
-set_option maxHeartbeats 400000
+set_option maxHeartbeats 2000000
 
 /-!
 # PPrime.FXCertification -- FX round conditional scalar kernels
@@ -173,7 +173,7 @@ theorem E26_E28_anchor_kernel (C13 C14 D13 D14 : ℝ)
     1.000001 < ratio < 1.00001 (valid only up to 10^7 blocks). -/
 theorem receipt_1e8_kernel (r : ℝ)
     (h1 : 1000000000000000000 * (r - 1) = 4275721711) :
-    1000001 / 1000000 < r ∧ r < 10000001 / 1000000 := by
+    1 < 1000000 * (r - 1) ∧ 100000000 * (r - 1) < 1000 := by
   constructor
   · norm_num at *; try nlinarith
   · norm_num at *; try nlinarith
@@ -205,37 +205,22 @@ theorem fx_chain
     606340 < R6 ∧ R6 < 608048 ∧ req > avail ∧
     181170 < R7 ∧ np2 = 2048 ∧ 0 < lb ∧
     1 < ck ∧ ck < fw ∧ d18 < d24 ∧
-    D13 = 66365964 ∧ D14 = 265761016 ∧ 1000001 / 1000000 < cr := by
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  constructor
-  · norm_num at *; try nlinarith
-  · norm_num at *; try nlinarith
+    D13 = 66365964 ∧ D14 = 265761016 ∧ 1 < 1000000 * (cr - 1) := by
+  have k01 := cwe_local_kernel a b c h01 h02 h03
+  have k02 := lee_parity_kernel g1 g2 g3 g4 g5 g6 h04 h05 h06 h07 h08 h09
+  have k03 := zero_codeword_kernel T lo hi h10 h11 h12 h13
+  have k04 := mitm_kernel p1 p2 p3 p4 n h14 h15 h16 h17 h18
+  have k05 := swan_k6_kernel R6 h19 h20 h21 h22
+  have k06 := phase_budget_kernel req avail h23 h24
+  have k07 := swan_k7_kernel R7 N7 Delta7 h25 h26 h27
+  have k08 := schur1024_kernel m2 np2 off lbg lb min16 h28 h29 h30 h31 h32 h33
+  have k09 := effective_CK_kernel ck fw h34 h35
+  have k10 := erfc_1e24_kernel d18 d24 h36 h37
+  have k11 := E26_E28_anchor_kernel C13 C14 D13 D14 h38 h39 h40 h41
+  have k12 := receipt_1e8_kernel cr h42
+  exact ⟨k01.1, k02.1, k03.1, k04.1, k05.1, k05.2.1, k06.1,
+    k07.1, k08.1, k08.2.2.1, k09.1, k09.2.1, k10.2.1,
+    k11.1, k11.2.1, k12.1⟩
+
 end FXCertification
 end PPrime
