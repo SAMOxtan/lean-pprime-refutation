@@ -99,6 +99,7 @@ import PPrime.FRCertification
 import PPrime.FSCertification
 import PPrime.FTCertification
 import PPrime.FUCertification
+import PPrime.FVCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
