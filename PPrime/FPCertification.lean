@@ -115,8 +115,8 @@ theorem ebadi_three_interval_kernel (dev H p : ℝ)
 theorem markov_chernoff_kernel (kmin margin L lnln : ℝ)
     (h1 : kmin * lnln = L) (h2 : kmin * margin = (3 / 10) * L) (hk : 0 < kmin) :
     margin = (3 / 10) * lnln := by
-  apply mul_left_cancel₀ (ne_of_gt hk)
-  nlinarith
+  have heq : kmin * margin = kmin * ((3 / 10) * lnln) := by nlinarith
+  exact mul_left_cancel₀ (ne_of_gt hk) heq
 
 /-- **FP.5** [Connes-Kastoris] localization estimate (66) versus gamma(N)=46.7364(ln N)^2:
     eps <= delta, 1000*delta <= 1, gamma <= 1000, eps >= 0 imply eps*gamma <= 1. -/
