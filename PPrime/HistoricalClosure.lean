@@ -84,7 +84,7 @@ theorem I15_saving_kernel (L s : ℝ) (hL : 0 ≤ L) (hs : 0 ≤ s) (h : L ≤ s
 /-- **FI.7: Chebyshev--Sylvester interval lower bound kernel**
     ([Gantumur Thm/eq(35),(102)]): a*x + O(ln x) <= psi(x) <= b*x + O(ln^2 x);
     if a*d >= (b-a)*x then a*(x+d) >= b*x, giving WAP(ii)' interval lower bound. -/
-theorem chebyshev_sylvester_kernel (a b x d : ℝ) (ha : 0 ≤ a) (h : a * d ≥ (b - a) * x) :
+theorem chebyshev_sylvester_kernel (a b x d : ℝ) (h : a * d ≥ (b - a) * x) :
     a * (x + d) ≥ b * x := by
   nlinarith
 
@@ -122,7 +122,7 @@ theorem fi_chain (fRe fIm hatRe hatIm SRe SIm g a b M sigma2 eps F alpha e A L s
   have h4 := unconditional_montgomery_kernel F alpha eps e hF he
   have h5 := secular_moment_kernel A hA
   have h6 := I15_saving_kernel L s hL hs hS
-  have h7 := chebyshev_sylvester_kernel a b x d hg hCS
+  have h7 := chebyshev_sylvester_kernel a b x d hCS
   have h8 := weingarten_orthogonality_kernel u u' rho hW hu hu'
   have h9 := kappa_numeric_kernel
   exact ⟨h1.1, h2, h3.1, h4.1, h5.2.1, h6, h7, h8, h9.1⟩
