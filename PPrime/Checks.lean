@@ -817,3 +817,23 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FNCertification.trust_base_kernel
 #print axioms PPrime.FNCertification.conductor_kernel
 #print axioms PPrime.FNCertification.fn_chain
+
+-- FO certification round
+#print axioms PPrime.FOCertification.dk_closed_form_kernel
+#print axioms PPrime.FOCertification.gautschi_bracket_kernel
+#print axioms PPrime.FOCertification.chebyshev_coefficient_kernel
+#print axioms PPrime.FOCertification.diagonal_orbit_anchor_kernel
+#print axioms PPrime.FOCertification.paired_orbit_exclusion_kernel
+#print axioms PPrime.FOCertification.dipole_free_kernel
+#print axioms PPrime.FOCertification.dipole_deviation_kernel
+#print axioms PPrime.FOCertification.markov_window_kernel
+#print axioms PPrime.FOCertification.gkr_optimality_kernel
+#print axioms PPrime.FOCertification.gkr_higher_moment_exclusion_kernel
+#print axioms PPrime.FOCertification.conductor_wedge_kernel
+#print axioms PPrime.FOCertification.conductor_exclusion_kernel
+#print axioms PPrime.FOCertification.c_seg_bracket_kernel
+#print axioms PPrime.FOCertification.truncation_window_kernel
+#print axioms PPrime.FOCertification.v1_boundary_kernel
+#print axioms PPrime.FOCertification.parseval_LN_kernel
+#print axioms PPrime.FOCertification.three_term_budget_kernel
+#print axioms PPrime.FOCertification.fo_chain
