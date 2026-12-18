@@ -52,7 +52,10 @@ theorem buthe_psi_kernel (x D psi psi2 u v : ℝ)
     (h2 : -(94 : ℝ) / 100 * v ≤ psi2 - (x + D))
     (hD : (94 : ℝ) / 100 * (u + v) < D) :
     psi < psi2 := by
-  nlinarith
+  have hA : psi ≥ x - (94 : ℝ) / 100 * u := by linarith
+  have hB : psi2 ≥ (x + D) - (94 : ℝ) / 100 * v := by linarith
+  have hC : (94 : ℝ) / 100 * u + (94 : ℝ) / 100 * v = (94 : ℝ) / 100 * (u + v) := by ring
+  linarith
 
 /-- **FK.2 (explicit threshold).** [Büthe] D = eta x with
     sqrt(x) >= 0.94(1+sqrt(1+eta))/eta; scalar registration. -/
