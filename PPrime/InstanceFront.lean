@@ -78,7 +78,9 @@ theorem main_term_kernel (N I1 I2 L delta eps A1 S : ℝ)
     (hA1 : N * I1 * (1 - delta) ≤ A1)
     (hS : S ≤ N * I2 * L * (1 + eps)) (hSpos : 0 < S) :
     (I1 ^ 2 / I2) * (N / L) * ((1 - delta) ^ 2 / (1 + eps)) ≤ A1 ^ 2 / S := by
-  have hApos : 0 ≤ N * I1 * (1 - delta) := by positivity
+  have hdm : 0 ≤ 1 - delta := by linarith
+  have hApos : 0 ≤ N * I1 * (1 - delta) := by
+    exact mul_nonneg (mul_nonneg (le_of_lt hN) (le_of_lt hI1)) hdm
   have hA2 : (N * I1 * (1 - delta)) ^ 2 ≤ A1 ^ 2 := by nlinarith
   have hden : 0 < N * I2 * L * (1 + eps) := by positivity
   have hdiv : A1 ^ 2 / (N * I2 * L * (1 + eps)) ≤ A1 ^ 2 / S := by
@@ -102,17 +104,17 @@ theorem threshold_kernel (g h C0 s : ℝ) (hC0 : 0 ≤ C0)
   nlinarith
 
 /-- **`ratio_divergence_kernel`**：(ES W5) 的**比值发散代数核**。
-    若 $\mathfrak P\ge B\cdot r$、$T\le1+C_0s$、$s\le C_0^{-1}B r/2$（即门槛被比值吞没）、
+    若 $\mathfrak P\ge B\cdot r$、$T\le1+C_0s$、$2C_0(1+C_0s)\le Br$（即门槛被比值吞没）、
     $B,r,C_0>0$、$T>0$，则 $\mathfrak P/T\ge 2C_0$，即比值随 $r=\sqrt N/(\ln N)^{3/2}$ 发散。
     真证 `nlinarith` + `div_le_iff₀`。 -/
 theorem ratio_divergence_kernel (P T B r C0 s : ℝ)
     (hB : 0 < B) (hr : 0 < r) (hC0 : 0 < C0) (hT : 0 < T)
     (hP : B * r ≤ P) (hTup : T ≤ 1 + C0 * s)
-    (hs : C0 * s ≤ B * r / 2 - 1) : 2 * C0 ≤ P / T := by
-  have hTu : T ≤ B * r / 2 := by nlinarith
-  have hmul : 2 * C0 * T ≤ P := by
-    have : 2 * C0 * T ≤ 2 * C0 * (B * r / 2) := mul_le_mul_of_nonneg_left hTu (by positivity)
-    nlinarith
+    (hs : 2 * C0 * (1 + C0 * s) ≤ B * r) : 2 * C0 ≤ P / T := by
+  have h2C0 : 0 ≤ 2 * C0 := by nlinarith [le_of_lt hC0p]
+  have hTu : 2 * C0 * T ≤ 2 * C0 * (1 + C0 * s) :=
+    mul_le_mul_of_nonneg_left hTup h2C0
+  have hmul : 2 * C0 * T ≤ P := by nlinarith
   exact (le_div_iff₀ hT).mpr (by nlinarith)
 
 /-- **`gcd_count_kernel`**：(ES W3 步骤 3) 的 $(n,N)>1$ 计数界核。
@@ -150,7 +152,8 @@ theorem instance_front_chain
     (hA1 : N * I1 * (1 - delta) ≤ A1) (hSbd : S ≤ N * I2 * L * (1 + eps))
     (hSpos : 0 < S) (hC0 : 0 ≤ C0) (hgh : (g - 1) * h ≤ s)
     (hB : 0 < B) (hr : 0 < r) (hC0p : 0 < C0) (hT : 0 < T)
-    (hPmain : B * r ≤ P) (hTup : T ≤ 1 + C0 * s) (hs : C0 * s ≤ B * r / 2 - 1)
+    (hPmain : B * r ≤ P) (hTup : T ≤ 1 + C0 * s)
+    (hs : 2 * C0 * (1 + C0 * s) ≤ B * r)
     (hc : c ≠ 0) (hhp : 0 < h) (hgp : 0 < gamma) (hsmall : gamma * h < 1 / C0)
     (hp0 : p ≠ 0) (hp1 : p - 1 ≠ 0)
     (hK : q = 2 * Real.pi * Real.sqrt (2 * Real.pi) * (3 / 5 : ℝ) * (708 / 1000 : ℝ))
