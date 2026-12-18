@@ -89,7 +89,15 @@ theorem kim_weyl_kernel (emu cgamma k N w : ℝ)
     (h2 : (N + 1/2) * w = 2 * emu)
     (hw : w = 2 * cgamma) (hc : 0 < cgamma) :
     N = k - 1 := by
-  nlinarith
+  have hzero : cgamma * (N - (k - 1)) = 0 := by
+    rw [h1] at h2
+    nlinarith
+  have hcne : cgamma ≠ 0 := ne_of_gt hc
+  have hN : N - (k - 1) = 0 := by
+    rcases mul_eq_zero.mp hzero with hc0 | hN0
+    · exact (hcne hc0).elim
+    · exact hN0
+  linarith
 
 /-- **FM.5 [Huang 2611.25844]** local Paley-Wiener: normalized off-diagonal
     kernel converges to |A_x|^{-1} int_{A_x} e^{i(u-v).xi} dxi (sinc-type);
