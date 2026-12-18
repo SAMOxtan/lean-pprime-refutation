@@ -837,3 +837,26 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FOCertification.parseval_LN_kernel
 #print axioms PPrime.FOCertification.three_term_budget_kernel
 #print axioms PPrime.FOCertification.fo_chain
+
+-- FP certification round
+#print axioms PPrime.FPCertification.cheb_split_kernel
+#print axioms PPrime.FPCertification.conductor_linearization_kernel
+#print axioms PPrime.FPCertification.normalization_exclusion_kernel
+#print axioms PPrime.FPCertification.kershaw_ratio_bracket_kernel
+#print axioms PPrime.FPCertification.slavic_width_kernel
+#print axioms PPrime.FPCertification.galois_invariance_kernel
+#print axioms PPrime.FPCertification.parseval_anchor_kernel
+#print axioms PPrime.FPCertification.sixth_moment_exclusion_kernel
+#print axioms PPrime.FPCertification.ebadi_three_interval_kernel
+#print axioms PPrime.FPCertification.markov_chernoff_kernel
+#print axioms PPrime.FPCertification.connes_localization_kernel
+#print axioms PPrime.FPCertification.schur_positivity_kernel
+#print axioms PPrime.FPCertification.c_seg_receipt_kernel
+#print axioms PPrime.FPCertification.mesh_density_kernel
+#print axioms PPrime.FPCertification.erdos_turan_requirement_kernel
+#print axioms PPrime.FPCertification.weyl_exact_kernel
+#print axioms PPrime.FPCertification.digamma_kershaw_kernel
+#print axioms PPrime.FPCertification.swan_recursion_kernel
+#print axioms PPrime.FPCertification.wedge_invariant_kernel
+#print axioms PPrime.FPCertification.plunge_width_kernel
+#print axioms PPrime.FPCertification.fp_chain
