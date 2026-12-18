@@ -89,6 +89,7 @@ import PPrime.NewtonHilbertBridge
 import PPrime.HistoricalClosure
 import PPrime.MasterClosure
 import PPrime.ExactRecalibration
+import PPrime.FLCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -752,3 +753,21 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExactRecalibration.cumulant_cycle_kernel
 #print axioms PPrime.ExactRecalibration.beta_star_kernel
 #print axioms PPrime.ExactRecalibration.fk_chain
+
+-- FL certification round
+#print axioms PPrime.FLCertification.ebadi_rank_kernel
+#print axioms PPrime.FLCertification.chernoff_certification_kernel
+#print axioms PPrime.FLCertification.union_bound_kernel
+#print axioms PPrime.FLCertification.wasserstein_rate_kernel
+#print axioms PPrime.FLCertification.wasserstein_obstruction_kernel
+#print axioms PPrime.FLCertification.weingarten_budget_kernel
+#print axioms PPrime.FLCertification.fiori_pnt_kernel
+#print axioms PPrime.FLCertification.c_seg_bracket_kernel
+#print axioms PPrime.FLCertification.prolate_plunge_kernel
+#print axioms PPrime.FLCertification.heisenberg_exclusion_kernel
+#print axioms PPrime.FLCertification.weil_positivity_bootstrap_kernel
+#print axioms PPrime.FLCertification.integer_deltaS_kernel
+#print axioms PPrime.FLCertification.hankel_catalan_kernel
+#print axioms PPrime.FLCertification.bernstein_nikolskii_kernel
+#print axioms PPrime.FLCertification.displacement_rank_kernel
+#print axioms PPrime.FLCertification.fl_chain
