@@ -87,6 +87,7 @@ import PPrime.CertificationDichotomy
 import PPrime.ExplicitFormulaBridge
 import PPrime.NewtonHilbertBridge
 import PPrime.HistoricalClosure
+import PPrime.MasterClosure
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -721,3 +722,16 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.HistoricalClosure.weingarten_orthogonality_kernel
 #print axioms PPrime.HistoricalClosure.kappa_numeric_kernel
 #print axioms PPrime.HistoricalClosure.fi_chain
+
+-- Master-input closure round
+#print axioms PPrime.MasterClosure.master_input_I1_kernel
+#print axioms PPrime.MasterClosure.delocalization_union_kernel
+#print axioms PPrime.MasterClosure.moment_window_kernel
+#print axioms PPrime.MasterClosure.wasserstein_optimality_kernel
+#print axioms PPrime.MasterClosure.smooth_landau_kernel
+#print axioms PPrime.MasterClosure.gaussian_IP_kernel
+#print axioms PPrime.MasterClosure.normalization_consistency_kernel
+#print axioms PPrime.MasterClosure.sigma_ratio_kernel
+#print axioms PPrime.MasterClosure.threshold_kernel
+#print axioms PPrime.MasterClosure.effective_que_kernel
+#print axioms PPrime.MasterClosure.fj_chain
