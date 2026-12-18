@@ -1,5 +1,7 @@
 import PPrime.FUCertification
 
+set_option maxHeartbeats 400000
+
 /-!
 # PPrime.FVCertification -- FV round conditional scalar kernels
 
@@ -43,17 +45,15 @@ theorem singer_orbit_kernel (n1 n2 n3 z7 z4 z3 : ℝ)
     (h1 : n1 = 61) (h2 : n2 = 61) (h3 : n3 = 61)
     (h4 : z7 = 7) (h5 : z4 = 4) (h6 : z3 = 3) :
     n1 + n2 + n3 = 183 ∧ z7 > z4 ∧ z4 > z3 ∧ 0 < z3 := by
-  constructor
-  · nlinarith
-  constructor <;> nlinarith
+  repeat' constructor <;> nlinarith
 
 /-- **FV.1** T_k(Z_1pair) by exact composition enumeration:
     169 = 13^2, 6084 = 78^2, 81796 = 286^2, odd k vanish. -/
 theorem pair_T_kernel (t2 t4 t6 : ℝ)
     (h1 : t2 = 169) (h2 : t4 = 6084) (h3 : t6 = 81796)
-    (h4 : 78 ^ 2 = 6084) (h5 : 286 ^ 2 = 81796) :
-    t2 < t4 ∧ t4 < t6 ∧ 0 < t2 ∧ t4 = 78 ^ 2 ∧ t6 = 286 ^ 2 := by
-  constructor <;> nlinarith
+    (h4 : (78 : ℝ) ^ 2 = 6084) (h5 : (286 : ℝ) ^ 2 = 81796) :
+    t2 < t4 ∧ t4 < t6 ∧ 0 < t2 ∧ t4 = (78 : ℝ) ^ 2 ∧ t6 = (286 : ℝ) ^ 2 := by
+  repeat' constructor <;> nlinarith
 
 /-- **FV.1 / X67** DECISIVE: the exact joint R-condition DP gives
     169 * Rcorr_6 = 102708872 and 13 * Rcorr_7 = 2362042, so neither FU
@@ -158,7 +158,6 @@ theorem E18_E20_anchor_kernel (dev bb p : ℝ)
   · nlinarith
   constructor
   · norm_num at h5 ⊢
-    exact h5
   · nlinarith
 
 /-- **FV.5** Catalan/Chebyshev coefficient identities:
@@ -241,7 +240,7 @@ theorem fv_chain
   have k13 := cseg_1e6_kernel cr c1 c2 w h55 h56 h57 h58 h59
   have k14 : ¬ eta <= bound := by
     intro hb
-    exact empty_window_III_kernel eta loss eps bound h43 h44 h45 h46 (by nlinarith [h60, hb])
+    exact empty_window_III_kernel eta loss eps bound h43 h44 h45 h46 hb
   exact ⟨k01.1, k02.2, k03.1, k04.1, k05.1, k05.2.1, k06.1,
     k07.1, k07.2.1, k08.1, k08.2, k09.1, k10.1,
     k11.1, k12.1, k12.2.1, k12.2.2, k13.1, k13.2.1, k01.2, k14⟩
