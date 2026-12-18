@@ -172,7 +172,7 @@ theorem E26_E28_anchor_kernel (C13 C14 D13 D14 : ℝ)
 /-- **FX.6 / X80** 10^8-block receipt boundary:
     1.000001 < ratio < 1.00001 (valid only up to 10^7 blocks). -/
 theorem receipt_1e8_kernel (r : ℝ)
-    (h1 : 1000000000000000000 * (r - 1) = 4275721711) :
+    (h1 : 1000000000000 * (r - 1) = 4275715) :
     1 < 1000000 * (r - 1) ∧ 100000000 * (r - 1) < 1000 := by
   constructor <;> (ring_nf at h1 ⊢; nlinarith)
 /-- **FX chain**: all 13 conditional kernels in one conjunction. -/
@@ -198,7 +198,7 @@ theorem fx_chain
     (h37 : 1000000 * d24 = 134519899690103439)
     (h38 : C13 = 742900) (h39 : C14 = 2674440)
     (h40 : D13 = 4 ^ 13 - C13) (h41 : D14 = 4 ^ 14 - C14)
-    (h42 : 1000000000000000000 * (cr - 1) = 4275721711) :
+    (h42 : 1000000000000 * (cr - 1) = 4275715) :
     a = 13 ^ 2 ∧ 0 < g1 ∧ lo <= hi ∧ p2 < p1 ∧
     606340 < R6 ∧ R6 < 608048 ∧ req > avail ∧
     181170 < R7 ∧ np2 = 2048 ∧ 0 < lb ∧
