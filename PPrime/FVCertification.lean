@@ -45,7 +45,13 @@ theorem singer_orbit_kernel (n1 n2 n3 z7 z4 z3 : ℝ)
     (h1 : n1 = 61) (h2 : n2 = 61) (h3 : n3 = 61)
     (h4 : z7 = 7) (h5 : z4 = 4) (h6 : z3 = 3) :
     n1 + n2 + n3 = 183 ∧ z7 > z4 ∧ z4 > z3 ∧ 0 < z3 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FV.1** T_k(Z_1pair) by exact composition enumeration:
     169 = 13^2, 6084 = 78^2, 81796 = 286^2, odd k vanish. -/
@@ -53,7 +59,15 @@ theorem pair_T_kernel (t2 t4 t6 : ℝ)
     (h1 : t2 = 169) (h2 : t4 = 6084) (h3 : t6 = 81796)
     (h4 : (78 : ℝ) ^ 2 = 6084) (h5 : (286 : ℝ) ^ 2 = 81796) :
     t2 < t4 ∧ t4 < t6 ∧ 0 < t2 ∧ t4 = (78 : ℝ) ^ 2 ∧ t6 = (286 : ℝ) ^ 2 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FV.1 / X67** DECISIVE: the exact joint R-condition DP gives
     169 * Rcorr_6 = 102708872 and 13 * Rcorr_7 = 2362042, so neither FU

@@ -61,7 +61,11 @@ theorem k6_landing_kernel (n T : ℝ)
     (h3 : T = 1708 * n * 4826809 - 168 * 16388835840)
     (h4 : 1708 * 355 * 4826809 - 168 * 16388835840 = 173362947940) :
     T <= 173362947940 ∧ 0 <= T ∧ n <= 355 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.14 / X74** deficits are CONGRUENCE COMPLEMENTS, not additive phase
     repairs: (Rph-Rforced)/1708 + Delta/1708 = 240 (k=6), 1 (k=7). -/
@@ -82,7 +86,15 @@ theorem schur512_kernel (m np off lb lbg min16 : ℝ)
     (h5 : 1000000000 * lb = 363320441)
     (h6 : 1000000000 * min16 = 13209137) :
     np = 1024 ∧ 0 < lbg ∧ 0 < lb ∧ 0 < min16 ∧ off < 1 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.3** erfc rate beyond R=1e12: sqrt(R/ln R) scaled values
     190239.866551 at 1e12, 155330200.594885 at 1e18. -/
@@ -91,7 +103,11 @@ theorem erfc_1e18_kernel (d12 d18 : ℝ)
     (h2 : 1000000 * d18 = 155330200594885)
     (h3 : 0 < d12) :
     d12 < d18 ∧ 0 < d18 ∧ 190000 < d12 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.3 / FW.10** [2608.15808 Thm1.14] error term and Lambert-W_{-1}
     admissible index range 0<m<=4c/e (c=690988.29894291). -/
@@ -102,7 +118,15 @@ theorem thm114_lambert_kernel (e12 e15 e18 m c : ℝ)
     (h4 : 100000 * m = 101680155)
     (h5 : 100000000000 * c = 69098829894291) :
     e18 < e15 ∧ e15 < e12 ∧ 0 < m ∧ m <= 1016802 ∧ e12 < 1 / 1000 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.4 / FW.11** Kuznetsov/theta=7/64 ceiling 39/64 exceeds
     the FQ.9 requirement at g=1e48 (0.510224558858 -> scaled). -/
@@ -110,7 +134,11 @@ theorem theta_mechanism_kernel (ceiling need CK : ℝ)
     (h1 : 64 * ceiling = 39) (h2 : 1000000000000 * need = 510224558858)
     (h3 : 10000 * CK = 439989) :
     need < ceiling ∧ 39 = 32 + 7 ∧ CK < 44.01 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW.5** exact 22nd/24th-order Catalan/Chebyshev anchors:
     C_11=58786, D_11=4135518, C_12=208012, D_12=16569204. -/
@@ -130,7 +158,11 @@ theorem cseg_1e7_kernel (r c1 c2 w : ℝ)
     (h2 : 100 * c1 = 85 * w) (h3 : 100 * c2 = 81 * w)
     (h4 : 81 * c1 = 85 * c2) (h5 : 0 < w) :
     r < 1000001 / 1000000 ∧ 0 < c1 ∧ 0 < c2 := by
-  repeat' constructor <;> nlinarith
+  constructor
+  · nlinarith
+  constructor
+  · nlinarith
+  · nlinarith
 
 /-- **FW chain**: all 13 conditional kernels in one conjunction. -/
 theorem fw_chain
