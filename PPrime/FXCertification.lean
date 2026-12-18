@@ -174,9 +174,7 @@ theorem E26_E28_anchor_kernel (C13 C14 D13 D14 : ℝ)
 theorem receipt_1e8_kernel (r : ℝ)
     (h1 : 1000000000000000000 * (r - 1) = 4275721711) :
     1 < 1000000 * (r - 1) ∧ 100000000 * (r - 1) < 1000 := by
-  constructor
-  · norm_num at *; try nlinarith
-  · norm_num at *; try nlinarith
+  constructor <;> (ring_nf at h1 ⊢; nlinarith)
 /-- **FX chain**: all 13 conditional kernels in one conjunction. -/
 theorem fx_chain
     (a b c g1 g2 g3 g4 g5 g6 T lo hi p1 p2 p3 p4 n R6 req avail R7 N7 Delta7
