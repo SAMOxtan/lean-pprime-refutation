@@ -56,8 +56,10 @@ theorem quasi_orthogonality_kernel (Cn tr E Cprod Ctensor sqrtqn : ℝ)
 /-- **Gowers 一致性标量核**（[FKM 1211.3282 Thm 1.3/4.1]）：
     U ≤ B/p、p>0 ⇒ U·p ≤ B（把 (5c)^{(d+1)2^d}/p 的常数幂抽象成 B）。真证 `nlinarith`。 -/
 theorem gowers_uniform_kernel (U B p : ℝ) (hp : 0 < p) (hU : U ≤ B / p) : U * p ≤ B := by
-  have := (div_le_iff₀ hp).mp hU
-  nlinarith
+  have hmul := mul_le_mul_of_nonneg_right hU (le_of_lt hp)
+  calc
+    U * p ≤ (B / p) * p := hmul
+    _ = B := by field_simp [ne_of_gt hp]
 
 /-- **三口径 conductor 数值核**（[FKM 1211.3282 (1.5)] / [FKM 1712.03173 Def 4.3] / 账本 Katz 型）：
     解析 c=rank+Σmax(1,Swan)=2+1+1=4；几何 C=rank+|P¹−U|+ΣSwan=2+2+1=5；
