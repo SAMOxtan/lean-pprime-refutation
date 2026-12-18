@@ -76,6 +76,7 @@ import PPrime.FixedPointElimination
 import PPrime.KloostermanSheafCalibration
 import PPrime.CatalanMoments
 import PPrime.ExactMomentBound
+import PPrime.InstanceFront
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -604,3 +605,13 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExactMomentBound.parseval_k1_anchor
 #print axioms PPrime.ExactMomentBound.exact_moment_chain
 #print axioms PPrime.ExactMomentBound.exact_moment_gate
+
+-- 实例形态证否轮：参与率精确渐近/直流地板矛盾/门槛与比值发散/计数界/B子句相容
+#print axioms PPrime.InstanceFront.participation_ratio
+#print axioms PPrime.InstanceFront.hlower_contradicts_A
+#print axioms PPrime.InstanceFront.main_term_kernel
+#print axioms PPrime.InstanceFront.threshold_kernel
+#print axioms PPrime.InstanceFront.ratio_divergence_kernel
+#print axioms PPrime.InstanceFront.gcd_count_kernel
+#print axioms PPrime.InstanceFront.b_clause_kernel
+#print axioms PPrime.InstanceFront.instance_front_chain
