@@ -84,6 +84,7 @@ import PPrime.ExplicitRemainder
 import PPrime.EnergyDecomposition
 import PPrime.NConsistency
 import PPrime.CertificationDichotomy
+import PPrime.ExplicitFormulaBridge
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -682,3 +683,14 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CertificationDichotomy.fourier_support_duality_kernel
 #print axioms PPrime.CertificationDichotomy.sato_tate_direction_kernel
 #print axioms PPrime.CertificationDichotomy.ff_chain
+
+-- 显式公式桥轮
+#print axioms PPrime.ExplicitFormulaBridge.weil_explicit_formula_kernel
+#print axioms PPrime.ExplicitFormulaBridge.weil_quadratic_cauchy_schwarz
+#print axioms PPrime.ExplicitFormulaBridge.gaussian_wick_divergence_kernel
+#print axioms PPrime.ExplicitFormulaBridge.multiplicative_additive_duality_kernel
+#print axioms PPrime.ExplicitFormulaBridge.ck_dependency_kernel
+#print axioms PPrime.ExplicitFormulaBridge.moment_rate_kernel
+#print axioms PPrime.ExplicitFormulaBridge.formfactor_linear_kernel
+#print axioms PPrime.ExplicitFormulaBridge.conductor_overconservative_kernel
+#print axioms PPrime.ExplicitFormulaBridge.fg_chain
