@@ -44,7 +44,7 @@ theorem weil_quadratic_cauchy_schwarz (c Qi Qj : ℝ)
     c ^ 2 ≤ Qi * Qj ∧ 0 ≤ Qi * Qj := by
   constructor
   · exact hc
-  · nlinarith [sq_nonneg (Qi - Qj)]
+  · exact mul_nonneg hQi hQj
 
 /-- **Gaussian/Wick 与 Catalan 分叉数值核**（X38，[Hughes–Rudnick] mock-Gaussian）：
     k=2 时 (2k−1)!!=3≠C₂=2；k=3 时 k!=6≠C₃=5。真证 `norm_num`。 -/
@@ -70,6 +70,7 @@ theorem ck_dependency_kernel (D C t a b : ℝ) (ht : 0 ≤ t)
     多项式系数 (K+1) 替换指数 3^{2K}。真证 `nlinarith`。 -/
 theorem moment_rate_kernel (K eps delta : ℝ) (hK : 0 ≤ K) (heps : 0 ≤ eps)
     (h : (K + 1) * eps ≤ delta) : eps ≤ delta := by
+  have hKe : 0 ≤ K * eps := mul_nonneg hK heps
   nlinarith
 
 /-- **Montgomery form factor 的 Fourier 对核**（FG.7，[Walker Thm1.5]）：
