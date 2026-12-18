@@ -34,9 +34,11 @@ theorem pmin_from_kernel (N I1 M L delta eps A1 S : ℝ)
   have hI2 : 0 < 2 * M ^ 2 / 3 := by positivity
   have h := InstanceFront.main_term_kernel N I1 (2 * M ^ 2 / 3) L delta eps A1 S
     hN hI1 hI2 hL hd0 hd1 he hA1 hS hSpos
-  convert h using 1
-  field_simp [ne_of_gt hM, ne_of_gt hL, ne_of_gt hN]
-  ring
+  have hcoef : I1 ^ 2 / (2 * M ^ 2 / 3) = 3 * I1 ^ 2 / (2 * M ^ 2) := by
+    field_simp [ne_of_gt hM]
+    ring
+  rw [hcoef] at h
+  exact h
 
 /-- **逐 N 显式充分条件核**：若 $\mathfrak P_{\min}>1+C_0s$（$s$ 抽象 $\sqrt{N\ln N}$）
 且 $(g-1)h\le s$，则 $\mathfrak P=A_1^2/S>1+C_0(g-1)h=T(N,C_0)$。
