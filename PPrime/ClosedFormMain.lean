@@ -51,12 +51,12 @@ theorem geometric_expansion_kernel (L J : ℝ) (hL : L ≠ 0) (hLJ : L - J ≠ 0
   ring
 
 /-- **[PT2] 端点 $a$ 消去核**：若 $\sqrt N = c\,a\,L^{3/2}$（层边界 $K(a)\sqrt{x/\ln^3x}\le T$ 的标量形式），
-    则 $\delta_A=\frac{a\sqrt{2/3}V L^2}{I_1\sqrt N}=\frac{\sqrt{2/3}V}{I_1 c\sqrt L}$ 与 $a$ 无关。
+    则 $\delta_A=\frac{a\sqrt{2/3}V L^2}{I_1\sqrt N}=\frac{\sqrt{2/3}V\sqrt L}{I_1 c}$ 与 $a$ 无关（只 $\propto\sqrt L$）。
     用标量 $q=\sqrt L$、$w=\sqrt N$、$k=\sqrt{2/3}$ 抽象；真证 `field_simp`+`ring`。 -/
 theorem deltaA_cancel_kernel (a k V I1 w q c : ℝ)
     (ha : a ≠ 0) (hq : q ≠ 0) (hw : w ≠ 0) (hI1 : I1 ≠ 0) (hc : c ≠ 0)
     (hw_eq : w = c * a * q ^ 3) :
-    a * k * V * q ^ 4 / (I1 * w) = k * V / (I1 * c * q) := by
+    a * k * V * q ^ 4 / (I1 * w) = k * V * q / (I1 * c) := by
   rw [hw_eq]
   field_simp [ha, hq, hI1, hc]
   ring
@@ -83,7 +83,7 @@ theorem closed_form_chain (N I1 I2 L J A1 S a k V w q c : ℝ)
     A1 ^ 2 / S = (I1 ^ 2 / I2) * (N / (L - J)) ∧
     (I1 ^ 2 / I2) * (N / L) ≤ (I1 ^ 2 / I2) * (N / (L - J)) ∧
     1 / (1 - J / L) = 1 + J / L + J ^ 2 / L ^ 2 + J ^ 3 / (L ^ 2 * (L - J)) ∧
-    a * k * V * q ^ 4 / (I1 * w) = k * V / (I1 * c * q) := by
+    a * k * V * q ^ 4 / (I1 * w) = k * V * q / (I1 * c) := by
   have hL : L ≠ 0 := by linarith
   have hLJ : L - J ≠ 0 := by linarith
   exact ⟨closed_form_kernel N I1 I2 L J A1 S (ne_of_gt hN) (ne_of_gt hI2) hLJ hA1 hS,
