@@ -1,0 +1,8 @@
+PPrime/InstanceLogic.lean : ¬ PropPPhi
+PPrime/InstanceLogic.lean : ¬PropPPhi
+PPrime/InstanceLogic.lean : ¬PropPPhi
+PPrime/InstanceLogic.lean : ¬PropPPhi
+PPrime/InstanceLogic.lean : ¬ PropPPhi
+PPrime/InstanceLogic.lean : ¬PropPPhi
+PPrime/InstanceLogic.lean : ¬ PropPPhi
+::error::出现伪证签名：¬(P′) 不导出 ¬(P)，两形态不等价
