@@ -102,7 +102,7 @@ theorem prolate_plunge_kernel (Nm c Lbar main B : ℝ)
     mu^{3/2} log^2 mu; ratio R>1 gives codim < required, so the prolate-only
     route cannot prove optimality (falsifiable exclusion). -/
 theorem heisenberg_exclusion_kernel (codim required R : ℝ)
-    (hR : 1 < R) (h : codim * R = required) (hc : 0 ≤ codim) :
+    (hR : 1 < R) (h : codim * R = required) (hc : 0 < codim) :
     codim < required := by
   nlinarith
 
@@ -159,7 +159,7 @@ theorem fl_chain (R S twop binom tsq M R2 g u tsigma bound
     (ha : 0 < a) (hlo : Clo ≤ Cseg) (hhi : Cseg ≤ Chi)
     (hdA : dA * a = Cseg) (hdLo : dLo * a = Clo) (hdHi : dHi * a = Chi)
     (hp1 : Nm - c2 ≤ main + B2) (hp2 : main + B2 ≤ 2 * B2 + main)
-    (hR3 : 1 < R3) (hreq : codim * R3 = required) (hc0 : 0 ≤ codim)
+    (hR3 : 1 < R3) (hreq : codim * R3 = required) (hc0 : 0 < codim)
     (he1 : -eta ≤ eps) (he2 : eta ≤ 0)
     (hdS : dS = dN - dSmooth)
     (hH1 : dH = 1) (hH2 : dHs = 1)
