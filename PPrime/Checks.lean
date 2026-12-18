@@ -102,6 +102,7 @@ import PPrime.FUCertification
 import PPrime.FVCertification
 import PPrime.FWCertification
 import PPrime.FXCertification
+import PPrime.FYCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -998,3 +999,19 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FXCertification.E26_E28_anchor_kernel
 #print axioms PPrime.FXCertification.receipt_1e8_kernel
 #print axioms PPrime.FXCertification.fx_chain
+
+-- FY certification round
+#print axioms PPrime.FYCertification.cwe_exact_kernel
+#print axioms PPrime.FYCertification.crt_primes_kernel
+#print axioms PPrime.FYCertification.coverage_kernel
+#print axioms PPrime.FYCertification.witt_local_kernel
+#print axioms PPrime.FYCertification.heisenberg_order_kernel
+#print axioms PPrime.FYCertification.swan_modulus_kernel
+#print axioms PPrime.FYCertification.X82_kernel
+#print axioms PPrime.FYCertification.X84_inertia_kernel
+#print axioms PPrime.FYCertification.X83_calibration_kernel
+#print axioms PPrime.FYCertification.schur2048_kernel
+#print axioms PPrime.FYCertification.E30_E32_kernel
+#print axioms PPrime.FYCertification.CK_sharpness_kernel
+#print axioms PPrime.FYCertification.erfc_1e30_kernel
+#print axioms PPrime.FYCertification.fy_chain
