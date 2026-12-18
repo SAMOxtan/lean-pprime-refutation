@@ -77,6 +77,7 @@ import PPrime.KloostermanSheafCalibration
 import PPrime.CatalanMoments
 import PPrime.ExactMomentBound
 import PPrime.InstanceFront
+import PPrime.InstanceLogic
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -615,3 +616,10 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.InstanceFront.gcd_count_kernel
 #print axioms PPrime.InstanceFront.b_clause_kernel
 #print axioms PPrime.InstanceFront.instance_front_chain
+
+-- 扩样精度/逐N显式门槛/两条独立证否量词结构轮
+#print axioms PPrime.InstanceLogic.instance_refutation_implies_universal
+#print axioms PPrime.InstanceLogic.refutation_direction
+#print axioms PPrime.InstanceLogic.refutation_direction_not_reversible
+#print axioms PPrime.InstanceLogic.universal_refutation_registered
+#print axioms PPrime.InstanceLogic.independent_refutations_structure
