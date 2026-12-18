@@ -80,6 +80,7 @@ import PPrime.InstanceFront
 import PPrime.InstanceLogic
 import PPrime.InstanceExplicit
 import PPrime.ClosedFormMain
+import PPrime.ExplicitRemainder
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -638,3 +639,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ClosedFormMain.deltaA_cancel_kernel
 #print axioms PPrime.ClosedFormMain.layer_stitch_kernel
 #print axioms PPrime.ClosedFormMain.closed_form_chain
+
+-- 显式公式残差定标与A1通道结构判别轮
+#print axioms PPrime.ExplicitRemainder.closed_form_ratio_identity
+#print axioms PPrime.ExplicitRemainder.closed_form_error_kernel
+#print axioms PPrime.ExplicitRemainder.weighted_tv_kernel
+#print axioms PPrime.ExplicitRemainder.deltaA_improvement_numeric
+#print axioms PPrime.ExplicitRemainder.zero_sum_suppression_kernel
+#print axioms PPrime.ExplicitRemainder.moment_sequence_discrimination
+#print axioms PPrime.ExplicitRemainder.explicit_remainder_chain
