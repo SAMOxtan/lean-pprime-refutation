@@ -90,6 +90,7 @@ import PPrime.HistoricalClosure
 import PPrime.MasterClosure
 import PPrime.ExactRecalibration
 import PPrime.FLCertification
+import PPrime.FMCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -771,3 +772,22 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FLCertification.bernstein_nikolskii_kernel
 #print axioms PPrime.FLCertification.displacement_rank_kernel
 #print axioms PPrime.FLCertification.fl_chain
+
+-- FM certification round
+#print axioms PPrime.FMCertification.swan_boundary_kernel
+#print axioms PPrime.FMCertification.determinant_twist_kernel
+#print axioms PPrime.FMCertification.amberger_s1_kernel
+#print axioms PPrime.FMCertification.turing_completeness_kernel
+#print axioms PPrime.FMCertification.gk_rank_window_kernel
+#print axioms PPrime.FMCertification.ej_s4_exclusion_kernel
+#print axioms PPrime.FMCertification.strong_convergence_exclusion_kernel
+#print axioms PPrime.FMCertification.kim_weyl_kernel
+#print axioms PPrime.FMCertification.local_paley_wiener_kernel
+#print axioms PPrime.FMCertification.two_interval_kernel
+#print axioms PPrime.FMCertification.dudek_interval_kernel
+#print axioms PPrime.FMCertification.matrix_spencer_kernel
+#print axioms PPrime.FMCertification.amgf_exclusion_kernel
+#print axioms PPrime.FMCertification.ep_fft_exactness_kernel
+#print axioms PPrime.FMCertification.segmented_sieve_kernel
+#print axioms PPrime.FMCertification.xi_toeplitz_kernel
+#print axioms PPrime.FMCertification.fm_chain
