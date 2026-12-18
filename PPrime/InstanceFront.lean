@@ -111,7 +111,7 @@ theorem ratio_divergence_kernel (P T B r C0 s : ℝ)
     (hB : 0 < B) (hr : 0 < r) (hC0 : 0 < C0) (hT : 0 < T)
     (hP : B * r ≤ P) (hTup : T ≤ 1 + C0 * s)
     (hs : 2 * C0 * (1 + C0 * s) ≤ B * r) : 2 * C0 ≤ P / T := by
-  have h2C0 : 0 ≤ 2 * C0 := by nlinarith [le_of_lt hC0p]
+  have h2C0 : 0 ≤ 2 * C0 := by nlinarith [le_of_lt hC0]
   have hTu : 2 * C0 * T ≤ 2 * C0 * (1 + C0 * s) :=
     mul_le_mul_of_nonneg_left hTup h2C0
   have hmul : 2 * C0 * T ≤ P := by nlinarith
