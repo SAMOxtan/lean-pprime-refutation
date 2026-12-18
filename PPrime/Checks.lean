@@ -81,6 +81,7 @@ import PPrime.InstanceLogic
 import PPrime.InstanceExplicit
 import PPrime.ClosedFormMain
 import PPrime.ExplicitRemainder
+import PPrime.EnergyDecomposition
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -648,3 +649,12 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.ExplicitRemainder.zero_sum_suppression_kernel
 #print axioms PPrime.ExplicitRemainder.moment_sequence_discrimination
 #print axioms PPrime.ExplicitRemainder.explicit_remainder_chain
+
+-- additive energy 分解 / n一致性缺口 / toy model 边界轮
+#print axioms PPrime.EnergyDecomposition.energy_hölder_lower
+#print axioms PPrime.EnergyDecomposition.additive_energy_kernel
+#print axioms PPrime.EnergyDecomposition.uncertainty_support_kernel
+#print axioms PPrime.EnergyDecomposition.catalan_scale_numeric
+#print axioms PPrime.EnergyDecomposition.n_uniformity_gap_kernel
+#print axioms PPrime.EnergyDecomposition.scale_separation_numeric
+#print axioms PPrime.EnergyDecomposition.energy_chain
