@@ -46,15 +46,13 @@ theorem closed_form_error_kernel (N I1 c w q eps : ℝ)
   have hden : 0 < N * I1 := mul_pos hN hI1
   have hcw : 0 ≤ c * w := mul_nonneg hc (le_of_lt hw)
   have ht : |eps / (N * I1)| ≤ q := by
-    rw [abs_div]
-    have habs : |eps| ≤ c * w := heps
-    have hpos : 0 < |N * I1| := abs_pos.mpr (ne_of_gt hden)
-    have h1 : |eps| / |N * I1| ≤ (c * w) / |N * I1| := div_le_div_of_nonneg_right habs (le_of_lt hpos)
-    rw [abs_of_pos hden] at h1
-    rw [hq]
+    have habsN : |N * I1| = N * I1 := abs_of_pos hden
+    rw [abs_div, habsN, hq]
+    have h1 : |eps| / (N * I1) ≤ (c * w) / (N * I1) :=
+      div_le_div_of_nonneg_right heps (le_of_lt hden)
     have heq : (c * w) / (N * I1) = c / (I1 * w) := by
       field_simp [ne_of_gt hN, ne_of_gt hI1, ne_of_gt hw]
-      nlinarith
+      nlinarith [hw2]
     rw [heq] at h1
     exact h1
   have htlo : -q ≤ eps / (N * I1) := (abs_le.mp ht).1
