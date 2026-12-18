@@ -88,6 +88,7 @@ import PPrime.ExplicitFormulaBridge
 import PPrime.NewtonHilbertBridge
 import PPrime.HistoricalClosure
 import PPrime.MasterClosure
+import PPrime.ExactRecalibration
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -735,3 +736,19 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.MasterClosure.threshold_kernel
 #print axioms PPrime.MasterClosure.effective_que_kernel
 #print axioms PPrime.MasterClosure.fj_chain
+
+-- Explicit recalibration round
+#print axioms PPrime.ExactRecalibration.ehrhart_vertex_kernel
+#print axioms PPrime.ExactRecalibration.stanley_ratio_kernel
+#print axioms PPrime.ExactRecalibration.buthe_psi_kernel
+#print axioms PPrime.ExactRecalibration.buthe_threshold_kernel
+#print axioms PPrime.ExactRecalibration.closure_equation_kernel
+#print axioms PPrime.ExactRecalibration.sawin_linear_conductor_kernel
+#print axioms PPrime.ExactRecalibration.sawin_quasiorth_kernel
+#print axioms PPrime.ExactRecalibration.archimedean_law_kernel
+#print axioms PPrime.ExactRecalibration.debranges_kernel
+#print axioms PPrime.ExactRecalibration.prolate_concentration_kernel
+#print axioms PPrime.ExactRecalibration.wu_taper_kernel
+#print axioms PPrime.ExactRecalibration.cumulant_cycle_kernel
+#print axioms PPrime.ExactRecalibration.beta_star_kernel
+#print axioms PPrime.ExactRecalibration.fk_chain
