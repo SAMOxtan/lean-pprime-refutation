@@ -1,0 +1,10 @@
+info: pprime: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+info: plausible: cloning https://github.com/leanprover-community/plausible
+info: plausible: checking out revision '2ac43674e92a695e96caac19f4002b25434636da'
+info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+info: LeanSearchClient: checking out revision '6c62474116f525d2814f0157bb468bf3a4f9f120'
+info: importGraph: cloning https://github.com/leanprover-community/import-graph
+info: importGraph: checking out revision 'a11bcb5238149ae5d8a0aa5e2f8eddf8a3a9b27d'
+info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+error: external command 'git' exited with code 128
