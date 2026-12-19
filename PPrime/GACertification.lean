@@ -249,7 +249,7 @@ theorem ga_chain
   have k11 := anchors_kernel c19 c20 d19 d20 h45 h46 h47 h48
   have k12 := x90_k7_kernel a7 qres g2 h49 h50 h51
   have k13 := receipt_erfc_kernel r9 r10 d42 h52 h53 h54
-  exact ⟨k01.1, k02.1, k03.1, k04.2.2.1, k05.1, k06.2.1, k07.2.1,
+  exact ⟨k01.1, k02.1, k03.1, k04.2.2.1, h20, k06.2.1, k07.2.1,
     k08.2.1, k09.2.2.1, k10.1, k11.1, k12.1, k13.1⟩
 
 end GACertification
