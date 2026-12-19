@@ -114,6 +114,7 @@ import PPrime.GGCertification
 import PPrime.HHCertification
 import PPrime.IICertification
 import PPrime.JJCertification
+import PPrime.KKCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -1199,3 +1200,29 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.JJCertification.valuation_kernel
 #print axioms PPrime.JJCertification.resolvent_kernel
 #print axioms PPrime.JJCertification.jj_chain
+
+-- KK certification round
+#print axioms PPrime.KKCertification.K0_kernel
+#print axioms PPrime.KKCertification.diagonal_n1_kernel
+#print axioms PPrime.KKCertification.diagonal_constant_kernel
+#print axioms PPrime.KKCertification.L1_constant_kernel
+#print axioms PPrime.KKCertification.eta_kernel
+#print axioms PPrime.KKCertification.L2_Iminus_kernel
+#print axioms PPrime.KKCertification.L2_Iplus_kernel
+#print axioms PPrime.KKCertification.offdiag_constant_kernel
+#print axioms PPrime.KKCertification.stationary_kernel
+#print axioms PPrime.KKCertification.Phi_second_kernel
+#print axioms PPrime.KKCertification.Ba_law_kernel
+#print axioms PPrime.KKCertification.d22_kernel
+#print axioms PPrime.KKCertification.d22_q2s_kernel
+#print axioms PPrime.KKCertification.d22_phi_kernel
+#print axioms PPrime.KKCertification.deficit_kernel
+#print axioms PPrime.KKCertification.gf_kernel
+#print axioms PPrime.KKCertification.d22_S6_kernel
+#print axioms PPrime.KKCertification.schur8388608_kernel
+#print axioms PPrime.KKCertification.anchors_kernel
+#print axioms PPrime.KKCertification.spin_kernel
+#print axioms PPrime.KKCertification.lattice_kernel
+#print axioms PPrime.KKCertification.receipt_kernel
+#print axioms PPrime.KKCertification.eta2_kernel
+#print axioms PPrime.KKCertification.kk_chain
