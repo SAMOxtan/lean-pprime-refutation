@@ -58,7 +58,7 @@ theorem herbrand_kernel (ordJ ordJ1 idx1 idx2 phi tame swIy swIx : ℝ)
     (h1 : ordJ = 30758) (h2 : ordJ1 = 2197) (h3 : idx1 = 14) (h4 : idx2 = 2366)
     (h5 : phi = 182) (h6 : tame = 2) (h7 : swIy = 630) (h8 : swIx = 315) :
     ordJ = 13 * 169 * 14 ∧ ordJ1 = 13 * 169 ∧ idx2 = idx1 * 169 ∧
-    idx1 * phi = idx2 ∧ 13 * phi = idx2 ∧ tame = 2 ∧
+    169 * idx1 = idx2 ∧ 13 * phi = idx2 ∧ tame = 2 ∧
     swIy = 2 * swIx ∧ (1 : ℝ) / 14 + 13 / 2366 = 1 / 13 ∧
     26 * (1 : ℝ) / 26 = 1 ∧ (2 : ℝ) ^ 13 = 8192 := by
   constructor
@@ -305,7 +305,7 @@ theorem ge_chain
     (h60 : rr = 19) (h61 : sym20 = 17368680) (h62 : w20 = 0) :
     checks = 13 * 15 ∧ failures = 0 ∧ q2s = p ^ 2 ∧
     (1 : ℝ) / 14 + 13 / 2366 = 1 / 13 ∧
-    ordJ = 13 * 169 * 14 ∧ idx1 * phi = idx2 ∧ swIy = 2 * swIx ∧
+    ordJ = 13 * 169 * 14 ∧ 13 * phi = idx2 ∧ swIy = 2 * swIx ∧
     D6 = qs * s6 ∧ Dw6 = qs * w6 ∧ tot = 2 * sw ∧
     2 * 13 * sw = 2 ^ 13 - f ∧ ss6 = dd * deg6 ∧ ss7 = dd * deg7 ∧
     169 * Ar = 455 ^ 2 ∧ half = qp1 * odd ∧ unit = 2 * half ∧
