@@ -120,6 +120,7 @@ import PPrime.MMCertification
 import PPrime.NNCertification
 import PPrime.OOCertification
 import PPrime.PPCertification
+import PPrime.QQCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1388,3 +1389,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PPCertification.lattice42_spin39_kernel
 #print axioms PPrime.PPCertification.H2_probe_kernel
 #print axioms PPrime.PPCertification.pp_chain
+
+-- QQ certification round
+#print axioms PPrime.QQCertification.c4_1_over_32pi2_kernel
+#print axioms PPrime.QQCertification.j2_1_over_16pi_kernel
+#print axioms PPrime.QQCertification.j4_15_over_512pi2_kernel
+#print axioms PPrime.QQCertification.j6_315_over_8192pi3_kernel
+#print axioms PPrime.QQCertification.c4_residue_identity_kernel
+#print axioms PPrime.QQCertification.c1_sharp_sum_kernel
+#print axioms PPrime.QQCertification.Cs_2Cstar_kernel
+#print axioms PPrime.QQCertification.S_exact_kernel
+#print axioms PPrime.QQCertification.Cstar_kernel
+#print axioms PPrime.QQCertification.Ac_exponent_kernel
+#print axioms PPrime.QQCertification.d59_M_kernel
+#print axioms PPrime.QQCertification.d59_n_kernel
+#print axioms PPrime.QQCertification.d59_phi_kernel
+#print axioms PPrime.QQCertification.d59_s_kernel
+#print axioms PPrime.QQCertification.d59_deg_kernel
+#print axioms PPrime.QQCertification.d59_rank_kernel
+#print axioms PPrime.QQCertification.d59_h_kernel
+#print axioms PPrime.QQCertification.d59_S1_kernel
+#print axioms PPrime.QQCertification.d59_S4_kernel
+#print axioms PPrime.QQCertification.d59_vectors_kernel
+#print axioms PPrime.QQCertification.anchors_C51_kernel
+#print axioms PPrime.QQCertification.anchors_D51_kernel
+#print axioms PPrime.QQCertification.anchors_C52_kernel
+#print axioms PPrime.QQCertification.receipt26_kernel
+#print axioms PPrime.QQCertification.erfc150_kernel
+#print axioms PPrime.QQCertification.schur_R_kernel
+#print axioms PPrime.QQCertification.lattice44_spin40_kernel
+#print axioms PPrime.QQCertification.H2_probe_kernel
+#print axioms PPrime.QQCertification.qq_chain
