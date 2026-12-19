@@ -118,6 +118,7 @@ import PPrime.KKCertification
 import PPrime.LLCertification
 import PPrime.MMCertification
 import PPrime.NNCertification
+import PPrime.OOCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1324,3 +1325,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.NNCertification.nn_chain
 
 -- NN certification round
+
+-- OO certification round
+#print axioms PPrime.OOCertification.Cstar_kernel
+#print axioms PPrime.OOCertification.Cs_kernel
+#print axioms PPrime.OOCertification.CB_16_11_kernel
+#print axioms PPrime.OOCertification.hessian_a2_kernel
+#print axioms PPrime.OOCertification.stationary_a2_kernel
+#print axioms PPrime.OOCertification.majorant_exponent_kernel
+#print axioms PPrime.OOCertification.majorant_sum_kernel
+#print axioms PPrime.OOCertification.zeta32_kernel
+#print axioms PPrime.OOCertification.Cstar_8_11_kernel
+#print axioms PPrime.OOCertification.delta4_power_kernel
+#print axioms PPrime.OOCertification.d47_M_kernel
+#print axioms PPrime.OOCertification.d47_n_kernel
+#print axioms PPrime.OOCertification.d47_phi_kernel
+#print axioms PPrime.OOCertification.d47_s_kernel
+#print axioms PPrime.OOCertification.d47_rank_kernel
+#print axioms PPrime.OOCertification.d47_dimR_kernel
+#print axioms PPrime.OOCertification.d47_h_kernel
+#print axioms PPrime.OOCertification.d47_S1_kernel
+#print axioms PPrime.OOCertification.d47_S4_kernel
+#print axioms PPrime.OOCertification.d47_Q_kernel
+#print axioms PPrime.OOCertification.anchors_C47_kernel
+#print axioms PPrime.OOCertification.anchors_D47_kernel
+#print axioms PPrime.OOCertification.anchors_D48_kernel
+#print axioms PPrime.OOCertification.receipt24_kernel
+#print axioms PPrime.OOCertification.erfc138_kernel
+#print axioms PPrime.OOCertification.schur_R_kernel
+#print axioms PPrime.OOCertification.lattice40_spin38_kernel
+#print axioms PPrime.OOCertification.H2_probe_kernel
+#print axioms PPrime.OOCertification.oo_chain
