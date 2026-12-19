@@ -241,7 +241,7 @@ theorem ga_chain
   -- hypotheses; the delta-orbit kernel is instantiated with its own state variable
   have k04 := delta_orbit_kernel n0 n2 n3 n4 n5 n6 cnt st2 h15 h16 h17 h18 h19 h20 h21 h15a
   have k05 := swan_surviving_kernel n6b g modu m6 h23 h24 h25 h26
-  have k06 := x86_preserve_kernel r0 r1 g h27 h28 (by norm_num at *; try nlinarith)
+  have k06 := x86_preserve_kernel r0 r1 g h27 h28 h24
   have k07 := x91_class3_kernel h ord cls tame h29 h30 h31 h32
   have k08 := spin_swan_kernel dim' sw num den h33 h34 h35 h36
   have k09 := toeplitz_band_kernel w r0b cost h37 h38 h39
