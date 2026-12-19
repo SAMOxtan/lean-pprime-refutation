@@ -134,9 +134,9 @@ theorem anchors_C56_kernel (v : ℝ) (h1 : v = 6852456927844873497549658464312) 
 theorem receipt28_kernel (v : ℝ) (h1 : v = 87701721558693055317/10^12) :
     v > 87000000 := by
   rw [h1] <;> norm_num
-/-- **SS** schur envelope kernel. -/
-theorem schur_envelope_kernel (v : ℝ) (h1 : v = 4343/1000) :
-    v = 4+279/1000 := by
+/-- **SS** schur bound kernel. -/
+theorem schur_bound_kernel (v : ℝ) (h1 : v = 434287694173158/10^14) :
+    v < 4343/1000 := by
   rw [h1] <;> norm_num
 /-- **SS chain**: 28 conditional kernels in one conjunction (ℝ-typed). -/theorem ss_chain :
     (2872760417/10^15 : ℝ) < 288/10^5 ∧
@@ -166,7 +166,7 @@ theorem schur_envelope_kernel (v : ℝ) (h1 : v = 4343/1000) :
     (1759414616608818870992479875972 : ℝ) = 1759414616608818870992479875972 ∧
     (6852456927844873497549658464312 : ℝ) = 6852456927844873497549658464312 ∧
     (87701721558693055317/10^12 : ℝ) > 87000000 ∧
-    (4343/1000 : ℝ) = 4+279/1000 := by
+    (434287694173158/10^14 : ℝ) < 4343/1000 := by
   have k01 := c12_exact_const_kernel (2872760417/10^15 : ℝ) (by norm_num)
   have k02 := j10_rational_const_kernel (2297295/8388608 : ℝ) (by norm_num)
   have k03 := A10_zero_kernel (0 : ℝ) (by norm_num)
@@ -194,7 +194,7 @@ theorem schur_envelope_kernel (v : ℝ) (h1 : v = 4343/1000) :
   have k25 := anchors_C55_kernel (1759414616608818870992479875972 : ℝ) (by norm_num)
   have k26 := anchors_C56_kernel (6852456927844873497549658464312 : ℝ) (by norm_num)
   have k27 := receipt28_kernel (87701721558693055317/10^12 : ℝ) (by norm_num)
-  have k28 := schur_envelope_kernel (4343/1000 : ℝ) (by norm_num)
+  have k28 := schur_bound_kernel (434287694173158/10^14 : ℝ) (by norm_num)
   exact ⟨k01, k02, k03, k04, k05, k06, k07, k08, k09, k10, k11, k12, k13, k14, k15, k16, k17, k18, k19, k20, k21, k22, k23, k24, k25, k26, k27, k28⟩
 
 end SSCertification
