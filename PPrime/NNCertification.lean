@@ -58,7 +58,7 @@ theorem exponent_kernel (v : ℝ) (h1 : v = 17/6) :
     v = 17/6 := by
   rw [h1]
 /-- **NN** cancel lam12 kernel. -/
-theorem cancel_lam12_kernel (v : ℝ) (h1 : v = 8061438066861559/10^12) :
+theorem cancel_lam12_kernel (v : ℝ) (h1 : v = 8061438066861559/10^13) :
     v < 807 := by
   rw [h1]; norm_num
 /-- **NN** c0 lam4 kernel. -/
@@ -143,7 +143,7 @@ theorem lattice38_spin37_kernel (v : ℝ) (h1 : v = 74*1857283155) :
     (309801931/10^9 : ℝ) < 31/100 ∧
     (5/12 : ℝ) = 5/12 ∧
     (17/6 : ℝ) = 17/6 ∧
-    (8061438066861559/10^12 : ℝ) < 807 ∧
+    (8061438066861559/10^13 : ℝ) < 807 ∧
     (910475344511/10^12 : ℝ) < 911/1000 ∧
     (990052816057/10^12 : ℝ) < 991/1000 ∧
     (602 : ℝ) = 43*14 ∧
@@ -171,7 +171,7 @@ theorem lattice38_spin37_kernel (v : ℝ) (h1 : v = 74*1857283155) :
   have k07 := resonant_tail_kernel (309801931/10^9 : ℝ) (by norm_num)
   have k08 := alpha_kernel (5/12 : ℝ) (by norm_num)
   have k09 := exponent_kernel (17/6 : ℝ) (by norm_num)
-  have k10 := cancel_lam12_kernel (8061438066861559/10^12 : ℝ) (by norm_num)
+  have k10 := cancel_lam12_kernel (8061438066861559/10^13 : ℝ) (by norm_num)
   have k11 := c0_lam4_kernel (910475344511/10^12 : ℝ) (by norm_num)
   have k12 := c0_lam12_kernel (990052816057/10^12 : ℝ) (by norm_num)
   have k13 := d43_M_kernel (602 : ℝ) (by norm_num)
