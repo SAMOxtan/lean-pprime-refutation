@@ -119,6 +119,7 @@ import PPrime.LLCertification
 import PPrime.MMCertification
 import PPrime.NNCertification
 import PPrime.OOCertification
+import PPrime.PPCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1356,3 +1357,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.OOCertification.lattice40_spin38_kernel
 #print axioms PPrime.OOCertification.H2_probe_kernel
 #print axioms PPrime.OOCertification.oo_chain
+
+-- PP certification round
+#print axioms PPrime.PPCertification.C2_16_over_11pi_kernel
+#print axioms PPrime.PPCertification.S_exact_kernel
+#print axioms PPrime.PPCertification.sharp_sum_kernel
+#print axioms PPrime.PPCertification.factor_kernel
+#print axioms PPrime.PPCertification.a3_exclude_kernel
+#print axioms PPrime.PPCertification.Cstar_kernel
+#print axioms PPrime.PPCertification.Cs_kernel
+#print axioms PPrime.PPCertification.hessian_a2_kernel
+#print axioms PPrime.PPCertification.stationary_a2_kernel
+#print axioms PPrime.PPCertification.series_zeta2_kernel
+#print axioms PPrime.PPCertification.series_zeta6_kernel
+#print axioms PPrime.PPCertification.d53_M_kernel
+#print axioms PPrime.PPCertification.d53_n_kernel
+#print axioms PPrime.PPCertification.d53_phi_kernel
+#print axioms PPrime.PPCertification.d53_s_kernel
+#print axioms PPrime.PPCertification.d53_rank_kernel
+#print axioms PPrime.PPCertification.d53_dimR_kernel
+#print axioms PPrime.PPCertification.d53_h_kernel
+#print axioms PPrime.PPCertification.d53_S1_kernel
+#print axioms PPrime.PPCertification.d53_S4_kernel
+#print axioms PPrime.PPCertification.d53_Q_kernel
+#print axioms PPrime.PPCertification.anchors_C49_kernel
+#print axioms PPrime.PPCertification.anchors_D50_kernel
+#print axioms PPrime.PPCertification.receipt25_kernel
+#print axioms PPrime.PPCertification.erfc144_kernel
+#print axioms PPrime.PPCertification.schur_R_kernel
+#print axioms PPrime.PPCertification.lattice42_spin39_kernel
+#print axioms PPrime.PPCertification.H2_probe_kernel
+#print axioms PPrime.PPCertification.pp_chain
