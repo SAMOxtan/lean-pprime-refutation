@@ -116,6 +116,8 @@ import PPrime.IICertification
 import PPrime.JJCertification
 import PPrime.KKCertification
 import PPrime.LLCertification
+import PPrime.MMCertification
+import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -1255,3 +1257,61 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.LLCertification.spin32
 #print axioms PPrime.LLCertification.receipt21
 #print axioms PPrime.LLCertification.ll_chain
+
+-- MM certification round
+#print axioms PPrime.MMCertification.arcsin_pi_cancel_kernel
+#print axioms PPrime.MMCertification.Cstar_upper_kernel
+#print axioms PPrime.MMCertification.Cstar_lower_kernel
+#print axioms PPrime.MMCertification.Sarcsin_kernel
+#print axioms PPrime.MMCertification.tail_v1_kernel
+#print axioms PPrime.MMCertification.olver_scale_kernel
+#print axioms PPrime.MMCertification.olver_full_kernel
+#print axioms PPrime.MMCertification.A2_lower_kernel
+#print axioms PPrime.MMCertification.A2_upper_kernel
+#print axioms PPrime.MMCertification.pole_res_kernel
+#print axioms PPrime.MMCertification.pole_theorem_kernel
+#print axioms PPrime.MMCertification.mertens_kernel
+#print axioms PPrime.MMCertification.cM_kernel
+#print axioms PPrime.MMCertification.d41_M_kernel
+#print axioms PPrime.MMCertification.d41_n_kernel
+#print axioms PPrime.MMCertification.d41_phi_kernel
+#print axioms PPrime.MMCertification.d41_s_kernel
+#print axioms PPrime.MMCertification.d41_rank_kernel
+#print axioms PPrime.MMCertification.d41_h_kernel
+#print axioms PPrime.MMCertification.d41_S4_kernel
+#print axioms PPrime.MMCertification.d41_Q_kernel
+#print axioms PPrime.MMCertification.anchors_C43_kernel
+#print axioms PPrime.MMCertification.anchors_D43_kernel
+#print axioms PPrime.MMCertification.anchors_D44_kernel
+#print axioms PPrime.MMCertification.lattice36_kernel
+#print axioms PPrime.MMCertification.spin36_kernel
+#print axioms PPrime.MMCertification.mm_chain
+
+-- MM certification round
+#print axioms PPrime.MMCertification.arcsin_pi_cancel_kernel
+#print axioms PPrime.MMCertification.Cstar_upper_kernel
+#print axioms PPrime.MMCertification.Cstar_lower_kernel
+#print axioms PPrime.MMCertification.Sarcsin_kernel
+#print axioms PPrime.MMCertification.tail_v1_kernel
+#print axioms PPrime.MMCertification.olver_scale_kernel
+#print axioms PPrime.MMCertification.olver_full_kernel
+#print axioms PPrime.MMCertification.A2_lower_kernel
+#print axioms PPrime.MMCertification.A2_upper_kernel
+#print axioms PPrime.MMCertification.pole_res_kernel
+#print axioms PPrime.MMCertification.pole_theorem_kernel
+#print axioms PPrime.MMCertification.mertens_kernel
+#print axioms PPrime.MMCertification.cM_kernel
+#print axioms PPrime.MMCertification.d41_M_kernel
+#print axioms PPrime.MMCertification.d41_n_kernel
+#print axioms PPrime.MMCertification.d41_phi_kernel
+#print axioms PPrime.MMCertification.d41_s_kernel
+#print axioms PPrime.MMCertification.d41_rank_kernel
+#print axioms PPrime.MMCertification.d41_h_kernel
+#print axioms PPrime.MMCertification.d41_S4_kernel
+#print axioms PPrime.MMCertification.d41_Q_kernel
+#print axioms PPrime.MMCertification.anchors_C43_kernel
+#print axioms PPrime.MMCertification.anchors_D43_kernel
+#print axioms PPrime.MMCertification.anchors_D44_kernel
+#print axioms PPrime.MMCertification.lattice36_kernel
+#print axioms PPrime.MMCertification.spin36_kernel
+#print axioms PPrime.MMCertification.mm_chain
