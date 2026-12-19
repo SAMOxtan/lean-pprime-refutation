@@ -113,6 +113,7 @@ import PPrime.GFCertification
 import PPrime.GGCertification
 import PPrime.HHCertification
 import PPrime.IICertification
+import PPrime.JJCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -1178,3 +1179,23 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.IICertification.valuation_kernel
 #print axioms PPrime.IICertification.resolvent_kernel
 #print axioms PPrime.IICertification.ii_chain
+
+-- JJ certification round
+#print axioms PPrime.JJCertification.kappa_exact_kernel
+#print axioms PPrime.JJCertification.cstar_kernel
+#print axioms PPrime.JJCertification.symbol_cancellation_kernel
+#print axioms PPrime.JJCertification.tail_identity_kernel
+#print axioms PPrime.JJCertification.spectral_audit_kernel
+#print axioms PPrime.JJCertification.schur4194304_kernel
+#print axioms PPrime.JJCertification.unit_obstruction_d11_kernel
+#print axioms PPrime.JJCertification.d11_kernel
+#print axioms PPrime.JJCertification.katz_J_d11_kernel
+#print axioms PPrime.JJCertification.d11_parity_kernel
+#print axioms PPrime.JJCertification.anchors_kernel
+#print axioms PPrime.JJCertification.spin_kernel
+#print axioms PPrime.JJCertification.lattice_kernel
+#print axioms PPrime.JJCertification.receipt_kernel
+#print axioms PPrime.JJCertification.unit_constant_kernel
+#print axioms PPrime.JJCertification.valuation_kernel
+#print axioms PPrime.JJCertification.resolvent_kernel
+#print axioms PPrime.JJCertification.jj_chain
