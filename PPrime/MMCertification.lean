@@ -108,7 +108,7 @@ theorem d41_Q_kernel (v : ℝ) (h1 : v = 361188648084531445929920877641340156544
 /-- **MM** anchors C43 kernel. -/
 theorem anchors_C43_kernel (v : ℝ) (h1 : v = 150853479205085351660700) :
     v = 150853479205085351660700 := by
-  rw [h1]; norm_num
+  rw [h1]
 /-- **MM** anchors D43 kernel. -/
 theorem anchors_D43_kernel (v : ℝ) (h1 : v = 77220398976131181829534564) :
     v = 4^43-150853479205085351660700 := by
