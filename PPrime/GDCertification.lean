@@ -157,7 +157,7 @@ theorem gc25_kernel (g target n7 : ℝ)
   constructor
   · norm_num at *; try nlinarith
   constructor
-  · norm_num
+  · rw [h1]; norm_num
   · norm_num
 
 /-- **GD.10** m=65536 Toeplitz-band Schur, scaled lower bounds (1e9). -/
