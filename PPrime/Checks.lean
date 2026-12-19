@@ -123,6 +123,7 @@ import PPrime.PPCertification
 import PPrime.QQCertification
 import PPrime.RRCertification
 import PPrime.SSCertification
+import PPrime.TTCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1484,3 +1485,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SSCertification.receipt28_kernel
 #print axioms PPrime.SSCertification.schur_bound_kernel
 #print axioms PPrime.SSCertification.ss_chain
+
+-- TT certification round
+#print axioms PPrime.TTCertification.c12_exact_const_kernel
+#print axioms PPrime.TTCertification.chat12_correct_kernel
+#print axioms PPrime.TTCertification.chat16_kernel
+#print axioms PPrime.TTCertification.c16_over_k4_kernel
+#print axioms PPrime.TTCertification.A12_nonzero_kernel
+#print axioms PPrime.TTCertification.j12_rational_kernel
+#print axioms PPrime.TTCertification.r6_rational_kernel
+#print axioms PPrime.TTCertification.r7_rational_kernel
+#print axioms PPrime.TTCertification.r8_rational_kernel
+#print axioms PPrime.TTCertification.Ahat12_kernel
+#print axioms PPrime.TTCertification.Ahat16_kernel
+#print axioms PPrime.TTCertification.chat4_kernel
+#print axioms PPrime.TTCertification.chat8_kernel
+#print axioms PPrime.TTCertification.c1_sharp_sum_kernel
+#print axioms PPrime.TTCertification.Cs_2Cstar_kernel
+#print axioms PPrime.TTCertification.exact_a_t3_kernel
+#print axioms PPrime.TTCertification.d71_M_kernel
+#print axioms PPrime.TTCertification.d71_n_kernel
+#print axioms PPrime.TTCertification.d71_phi_kernel
+#print axioms PPrime.TTCertification.d71_s_kernel
+#print axioms PPrime.TTCertification.d71_rank_kernel
+#print axioms PPrime.TTCertification.d71_h_kernel
+#print axioms PPrime.TTCertification.d71_S4_kernel
+#print axioms PPrime.TTCertification.d71_vectors_kernel
+#print axioms PPrime.TTCertification.anchors_C57_kernel
+#print axioms PPrime.TTCertification.anchors_C58_kernel
+#print axioms PPrime.TTCertification.receipt29_kernel
+#print axioms PPrime.TTCertification.schur_envelope_kernel
+#print axioms PPrime.TTCertification.tt_chain
