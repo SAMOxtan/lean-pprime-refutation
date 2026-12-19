@@ -105,9 +105,9 @@ theorem herbrand_swan_kernel (tot sw e f brY brX : ℝ)
   constructor
   · norm_num at *; try nlinarith
   constructor
-  · norm_num at *; try nlinarith
+  · rw [h1, h2, h3]; norm_num
   constructor
-  · norm_num at *; try nlinarith
+  · rw [h2, h4, h6]; norm_num
   constructor
   · norm_num at *; try nlinarith
   constructor
@@ -146,8 +146,8 @@ theorem trace_target_kernel (Delta X qp1 : ℝ)
     N_7 = 18 (mod 28) with minimal nonzero correction 18. -/
 theorem gc25_kernel (g target n7 : ℝ)
     (h1 : g = 28) (h2 : target = 218643568072514) (h3 : n7 = 18) :
-    g = 28 ∧ target % g = 18 ∧ n7 = 18 ∧ n7 < g ∧
-    122 % g = 10 ∧ 1708 % 168 = 28 := by
+    g = 28 ∧ target = g * 7808698859732 + 18 ∧ n7 = 18 ∧ n7 < g ∧
+    122 = g * 4 + 10 ∧ 1708 = 168 * 10 + 28 := by
   constructor
   · norm_num at *; try nlinarith
   constructor
@@ -281,10 +281,10 @@ theorem gd_chain
     states = 63 * 62 * 61 / 6 ∧ total = 177485042826 ∧ n6 = 0 ∧
     key = 13 ^ 11 ∧ 168 * 61 = 1708 * 6 ∧ q = 61 * 13 ^ 11 ∧
     modl = g * q ∧ R = 1708 * 6 ∧ T = 0 ∧
-    Delta = 61 * 14 * 13 ^ 6 ∧ spacing = 2 * Delta ∧
+    Delta = 61 * qp1 * 13 ^ 6 ∧ spacing = 2 * Delta ∧
     1708 = 2 * qp1 * 61 ∧ tot = 2 * sw ∧ (2 ^ 13 - f) / brX = sw ∧
     checks = 13 * 8 ∧ tot7 = 0 ∧ X = 61 * 13 ^ 6 ∧ qp1 * X = Delta ∧
-    target % g = 18 ∧ n7 = 18 ∧ np = 131072 ∧ neg = 0 ∧
+    target = g * 7808698859732 + 18 ∧ n7 = 18 ∧ np = 131072 ∧ neg = 0 ∧
     d25 = 4 ^ 25 - c25 ∧ d26 = 4 ^ 26 - c26 ∧
     34 * sw17 = 2 ^ 17 - f17 ∧ w18 = 0 := by
   have k01 := weighted_mitm_kernel states total classes n6 key
