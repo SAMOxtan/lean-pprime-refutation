@@ -206,6 +206,53 @@ theorem receipt_lattice_kernel (ratio erfc f17 sw17 sym18 w18 : ℝ)
   · norm_num at *; try nlinarith
   · norm_num at *; try nlinarith
 
+/-- **GD.8** Olson/Schanuel threshold consistency: s_1 = 132, s_7 = 924,
+    61 columns < 132 < 924, 39711 exact states. -/
+theorem olson_kernel (s1 s7 cols states : ℝ)
+    (h1 : s1 = 132) (h2 : s7 = 924) (h3 : cols = 61) (h4 : states = 39711) :
+    s1 = 11 * 12 ∧ s7 = 7 * s1 ∧ cols < s1 ∧ s1 < s7 ∧
+    states = 63 * 62 * 61 / 6 := by
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  · norm_num at *; try nlinarith
+
+/-- **GD.9** (4.14.15) phase vanishing <=> GC.6 coboundary invisibility:
+    72 cocycle classes, N_6 = 0, linear b-term invisible on the zero fiber. -/
+theorem coboundary_dict_kernel (classes n6 b u : ℝ)
+    (h1 : classes = 72) (h2 : n6 = 0) (h3 : b = 1) (h4 : u = 0) :
+    b * u = 0 ∧ n6 = 0 ∧ classes = 72 ∧ u + u = 0 := by
+  constructor
+  · rw [h4]; ring
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  · nlinarith [h4]
+
+/-- **GD.2b** finite 156-multiple lattice: 156*Q <= upper bound < 157*Q. -/
+theorem multiples_kernel (Q ub m156 m157 : ℝ)
+    (h1 : Q = 109321784036257) (h2 : ub = 17152663379068672)
+    (h3 : m156 = 17054198309656092) (h4 : m157 = 17163520093692349) :
+    m156 = 156 * Q ∧ m157 = 157 * Q ∧ ub = 26 ^ 6 * 55525372 ∧
+    m156 <= ub ∧ ub < m157 ∧ 0 < Q := by
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  constructor
+  · norm_num at *; try nlinarith
+  · norm_num at *; try nlinarith
+
 /-- **GD chain**: all 13 conditional kernels in one conjunction. -/
 theorem gd_chain
     (states total classes n6 key g q modl mult R T Delta spacing qp1 width

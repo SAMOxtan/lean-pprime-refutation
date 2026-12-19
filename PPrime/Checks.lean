@@ -1095,3 +1095,6 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.GDCertification.anchors_kernel
 #print axioms PPrime.GDCertification.receipt_lattice_kernel
 #print axioms PPrime.GDCertification.gd_chain
+#print axioms PPrime.GDCertification.olson_kernel
+#print axioms PPrime.GDCertification.coboundary_dict_kernel
+#print axioms PPrime.GDCertification.multiples_kernel
