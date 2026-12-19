@@ -31,7 +31,7 @@ namespace PPrime
 namespace TTCertification
 /-- **TT** c12 exact const kernel. -/
 theorem c12_exact_const_kernel (v : ℝ) (h1 : v = 1202766061520889/10^15) :
-    v < 1203/10^6 := by
+    v < 1203/1000 := by
   rw [h1] <;> norm_num
 /-- **TT** chat12 correct kernel. -/
 theorem chat12_correct_kernel (v : ℝ) (h1 : v = 75781/1024) :
@@ -142,7 +142,7 @@ theorem schur_envelope_kernel (v : ℝ) (h1 : v = 4343/1000) :
     v > 4 := by
   rw [h1] <;> norm_num
 /-- **TT chain**: 28 conditional kernels in one conjunction (ℝ-typed). -/theorem tt_chain :
-    (1202766061520889/10^15 : ℝ) < 1203/10^6 ∧
+    (1202766061520889/10^15 : ℝ) < 1203/1000 ∧
     (75781/1024 : ℝ) > 74 ∧
     (303038285/32768 : ℝ) > 9000 ∧
     (303038285/8 : ℝ) > 30000000 ∧
