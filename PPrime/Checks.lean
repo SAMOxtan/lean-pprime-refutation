@@ -122,6 +122,7 @@ import PPrime.OOCertification
 import PPrime.PPCertification
 import PPrime.QQCertification
 import PPrime.RRCertification
+import PPrime.SSCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1452,3 +1453,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.RRCertification.erfc156_kernel
 #print axioms PPrime.RRCertification.schur_R_kernel
 #print axioms PPrime.RRCertification.rr_chain
+
+-- SS certification round
+#print axioms PPrime.SSCertification.c12_exact_const_kernel
+#print axioms PPrime.SSCertification.j10_rational_const_kernel
+#print axioms PPrime.SSCertification.A10_zero_kernel
+#print axioms PPrime.SSCertification.chat12_kernel
+#print axioms PPrime.SSCertification.chat4_kernel
+#print axioms PPrime.SSCertification.chat8_kernel
+#print axioms PPrime.SSCertification.r5_rational_kernel
+#print axioms PPrime.SSCertification.c4_1_family_kernel
+#print axioms PPrime.SSCertification.c2_16over11pi_kernel
+#print axioms PPrime.SSCertification.c1_sharp_sum_kernel
+#print axioms PPrime.SSCertification.Cs_2Cstar_kernel
+#print axioms PPrime.SSCertification.exact_a_c1_kernel
+#print axioms PPrime.SSCertification.exact_a_th2_t2_kernel
+#print axioms PPrime.SSCertification.d67_M_kernel
+#print axioms PPrime.SSCertification.d67_n_kernel
+#print axioms PPrime.SSCertification.d67_phi_kernel
+#print axioms PPrime.SSCertification.d67_s_kernel
+#print axioms PPrime.SSCertification.d67_deg_kernel
+#print axioms PPrime.SSCertification.d67_rank_kernel
+#print axioms PPrime.SSCertification.d67_dimR_kernel
+#print axioms PPrime.SSCertification.d67_h_kernel
+#print axioms PPrime.SSCertification.d67_S1_kernel
+#print axioms PPrime.SSCertification.d67_S4_kernel
+#print axioms PPrime.SSCertification.d67_vectors_kernel
+#print axioms PPrime.SSCertification.anchors_C55_kernel
+#print axioms PPrime.SSCertification.anchors_C56_kernel
+#print axioms PPrime.SSCertification.receipt28_kernel
+#print axioms PPrime.SSCertification.schur_envelope_kernel
+#print axioms PPrime.SSCertification.ss_chain
