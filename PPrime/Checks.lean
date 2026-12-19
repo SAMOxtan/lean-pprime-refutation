@@ -121,6 +121,7 @@ import PPrime.NNCertification
 import PPrime.OOCertification
 import PPrime.PPCertification
 import PPrime.QQCertification
+import PPrime.RRCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1420,3 +1421,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.QQCertification.lattice44_spin40_kernel
 #print axioms PPrime.QQCertification.H2_probe_kernel
 #print axioms PPrime.QQCertification.qq_chain
+
+-- RR certification round
+#print axioms PPrime.RRCertification.c8_exact_const_kernel
+#print axioms PPrime.RRCertification.j8_rational_const_kernel
+#print axioms PPrime.RRCertification.A6_zero_kernel
+#print axioms PPrime.RRCertification.A4_twokappa_kernel
+#print axioms PPrime.RRCertification.c2_16over11pi_kernel
+#print axioms PPrime.RRCertification.c1_sharp_sum_kernel
+#print axioms PPrime.RRCertification.Cs_2Cstar_kernel
+#print axioms PPrime.RRCertification.exact_a_c1_kernel
+#print axioms PPrime.RRCertification.exact_a_c0_kernel
+#print axioms PPrime.RRCertification.exact_a_c2_kernel
+#print axioms PPrime.RRCertification.Ac_exponent_kernel
+#print axioms PPrime.RRCertification.d61_M_kernel
+#print axioms PPrime.RRCertification.d61_n_kernel
+#print axioms PPrime.RRCertification.d61_phi_kernel
+#print axioms PPrime.RRCertification.d61_s_kernel
+#print axioms PPrime.RRCertification.d61_deg_kernel
+#print axioms PPrime.RRCertification.d61_rank_kernel
+#print axioms PPrime.RRCertification.d61_dimR_kernel
+#print axioms PPrime.RRCertification.d61_h_kernel
+#print axioms PPrime.RRCertification.d61_S1_kernel
+#print axioms PPrime.RRCertification.d61_S4_kernel
+#print axioms PPrime.RRCertification.d61_deficit_kernel
+#print axioms PPrime.RRCertification.d61_vectors_kernel
+#print axioms PPrime.RRCertification.anchors_C53_kernel
+#print axioms PPrime.RRCertification.anchors_C54_kernel
+#print axioms PPrime.RRCertification.receipt27_kernel
+#print axioms PPrime.RRCertification.erfc156_kernel
+#print axioms PPrime.RRCertification.schur_R_kernel
+#print axioms PPrime.RRCertification.rr_chain
