@@ -122,7 +122,7 @@ theorem thm5121_kernel (tot sw D s7 f : ℝ)
   · norm_num at *; try nlinarith
   constructor
   · norm_num at *; try nlinarith
-  · norm_num
+  · rw [h5]; norm_num
 
 /-- **GE.5** Swan-sum parity: Σ_r S_r(k=6)=55412 = 2*deg L = 2*27706,
     and the k=7 Swan sum 258912 is even. -/
@@ -198,9 +198,9 @@ theorem rigidity_kernel (configs mult chars viol Rfac T6 : ℝ)
   constructor
   · norm_num at *; try nlinarith
   constructor
-  · norm_num
+  · rw [h5]; norm_num
   constructor
-  · norm_num
+  · rw [h5]; norm_num
   · norm_num
 
 /-- **GE.9** m=131072 Toeplitz-band Schur with N_P=262144, scaled lower bounds (1e9). -/
@@ -329,7 +329,7 @@ theorem ge_chain
   have k11 := receipt_erfc_kernel ratio erfc f19 sw19 h56 h57 h58 h59
   have k12 := spin_lattice_kernel rr sw19 sym20 w20 sw19 f19
     h60 h59 h61 h62 h59 h58
-  rcases k01 with ⟨a01, a02, _, _, _, a03, _, _⟩
+  rcases k01 with ⟨a01, a02, _, _, _, a03, _, a03b⟩
   rcases k02 with ⟨a04, _, _, a05, _, _, a06, _, _, _⟩
   rcases k03 with ⟨a07, a08, _, _, _, _, _, _⟩
   rcases k04 with ⟨a09, _, _, a10, _, _⟩
@@ -341,7 +341,7 @@ theorem ge_chain
   rcases k10 with ⟨a20, a21, _, _⟩
   rcases k11 with ⟨_, _, a22, _, _⟩
   rcases k12 with ⟨_, _, _, a23, a24, _, _⟩
-  exact ⟨a01, a02, a03, k01.2.2.2.2.2.2.2, a04, a05, a06, a07, a08, a09,
+  exact ⟨a01, a02, a03, a03b, a04, a05, a06, a07, a08, a09,
     a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22,
     a23, a24⟩
 
