@@ -82,7 +82,7 @@ theorem heisenberg_kernel (j : ℝ) (h1 : j = 30758) :
 /-- **GG.4** generalized valuation bound 2h−1 ≥ 2s−k at s=1, k=1. -/
 theorem valuation_kernel (s k : ℝ) (h1 : s = 1) (h2 : k = 1) :
     2 * s - 1 >= 2 * s - k := by
-  rw [h1, h2]; norm_num
+  rw [h1, h2]
 
 /-- **GG.1** resolvent formula in the ideal case: 1/a + b/(a²s) + 1/s = 2. -/
 theorem resolvent_kernel (a b s : ℝ)
