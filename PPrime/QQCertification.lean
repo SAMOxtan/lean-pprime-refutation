@@ -28,115 +28,115 @@ namespace QQCertification
 /-- **QQ** c4 1 over 32pi2 kernel. -/
 theorem c4_1_over_32pi2_kernel (v : ℝ) (h1 : v = 316628698882306/10^17) :
     v < 317/100000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** j2 1 over 16pi kernel. -/
 theorem j2_1_over_16pi_kernel (v : ℝ) (h1 : v = 19894367886487/10^15) :
     v > 1989/100000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** j4 15 over 512pi2 kernel. -/
 theorem j4_15_over_512pi2_kernel (v : ℝ) (h1 : v = 296839405202161/10^17) :
     v < 297/100000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** j6 315 over 8192pi3 kernel. -/
 theorem j6_315_over_8192pi3_kernel (v : ℝ) (h1 : v = 124014078936253/10^17) :
     v < 125/100000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** c4 residue identity kernel. -/
 theorem c4_residue_identity_kernel (v : ℝ) (h1 : v = 15/512+1/512) :
     v = 1/32 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** c1 sharp sum kernel. -/
 theorem c1_sharp_sum_kernel (v : ℝ) (h1 : v = 302798962395729/10^15) :
     v < 303/1000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** Cs 2Cstar kernel. -/
 theorem Cs_2Cstar_kernel (v : ℝ) (h1 : v = 2065861943075497/10^15) :
     v < 2066/1000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** S exact kernel. -/
 theorem S_exact_kernel (v : ℝ) (h1 : v = 653998809596711/10^15) :
     v < 654/1000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** Cstar kernel. -/
 theorem Cstar_kernel (v : ℝ) (h1 : v = 1032930971537749/10^15) :
     v < 1033/1000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** Ac exponent kernel. -/
 theorem Ac_exponent_kernel (v : ℝ) (h1 : v = 4/3) :
     v = 4/3 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 M kernel. -/
 theorem d59_M_kernel (v : ℝ) (h1 : v = 826) :
     v = 59*14 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 n kernel. -/
 theorem d59_n_kernel (v : ℝ) (h1 : v = 767) :
     v = 59*13 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 phi kernel. -/
 theorem d59_phi_kernel (v : ℝ) (h1 : v = 348) :
     v = 6*58 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 s kernel. -/
 theorem d59_s_kernel (v : ℝ) (h1 : v = 29) :
     v = 58/2 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 deg kernel. -/
 theorem d59_deg_kernel (v : ℝ) (h1 : v = 58) :
     v = 2*29 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 rank kernel. -/
 theorem d59_rank_kernel (v : ℝ) (h1 : v = 59) :
     v = 59 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 h kernel. -/
 theorem d59_h_kernel (v : ℝ) (h1 : v = 57) :
     v = 2*29-1 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 S1 kernel. -/
 theorem d59_S1_kernel (v : ℝ) (h1 : v = 59) :
     v = 59*1 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 S4 kernel. -/
 theorem d59_S4_kernel (v : ℝ) (h1 : v = 1117941440) :
     v = 59*18948160 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** d59 vectors kernel. -/
 theorem d59_vectors_kernel (v : ℝ) (h1 : v = 595664) :
     v = 59+1770+35990+557845 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** anchors C51 kernel. -/
 theorem anchors_C51_kernel (v : ℝ) (h1 : v = 7684785670514316385230816156) :
     v = 7684785670514316385230816156 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** anchors D51 kernel. -/
 theorem anchors_D51_kernel (v : ℝ) (h1 : v = 5062917615242403289601582005348) :
     v = 4^51-7684785670514316385230816156 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** anchors C52 kernel. -/
 theorem anchors_C52_kernel (v : ℝ) (h1 : v = 29869166945772625950142417512) :
     v = 29869166945772625950142417512 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** receipt26 kernel. -/
 theorem receipt26_kernel (v : ℝ) (h1 : v = 78194253074640302363/10^13) :
     v > 7000000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** erfc150 kernel. -/
 theorem erfc150_kernel (v : ℝ) (h1 : v = 171737076132/10^147) :
     v < 1/10^132 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** schur R kernel. -/
 theorem schur_R_kernel (v : ℝ) (h1 : v = 4278869/10^6) :
     v < 4279/1000 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** lattice44 spin40 kernel. -/
 theorem lattice44_spin40_kernel (v : ℝ) (h1 : v = 80*13743895344) :
     v = 2^40-256 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ** H2 probe kernel. -/
 theorem H2_probe_kernel (v : ℝ) (h1 : v = 37555200/10^6) :
     v < 100 := by
-  rw [h1]; norm_num
+  rw [h1] <;> norm_num
 /-- **QQ chain**: 28 conditional kernels in one conjunction (ℝ-typed). -/theorem qq_chain :
     (316628698882306/10^17 : ℝ) < 317/100000 ∧
     (19894367886487/10^15 : ℝ) > 1989/100000 ∧
