@@ -111,10 +111,10 @@ theorem coboundary_kernel (u b cross : ℝ)
     (h1 : u = 0) (h2 : b = 1) (h3 : cross = 0) :
     b * u = 0 ∧ cross = -cross ∧ u + u = 0 := by
   constructor
-  · norm_num at *; try nlinarith
+  · rw [h1]; ring
   constructor
-  · norm_num at *; try nlinarith
-  · norm_num at *; try nlinarith
+  · nlinarith [h3]
+  · nlinarith [h1]
 
 /-- **GC.7 / X99** key-space threshold: 13^7 < C(61,7) < 13^8
     (discrete form of log_13 C(61,7) = 7.756010), and C(61,7) < 13^11. -/
