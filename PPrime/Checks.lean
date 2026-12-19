@@ -117,7 +117,6 @@ import PPrime.JJCertification
 import PPrime.KKCertification
 import PPrime.LLCertification
 import PPrime.MMCertification
-import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -1231,31 +1230,31 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KKCertification.kk_chain
 
 -- LL certification round
-#print axioms PPrime.LLCertification.LG1
-#print axioms PPrime.LLCertification.LG2_psi
-#print axioms PPrime.LLCertification.LG2_den
-#print axioms PPrime.LLCertification.psi_pole
-#print axioms PPrime.LLCertification.bessel_order
-#print axioms PPrime.LLCertification.V1
-#print axioms PPrime.LLCertification.olver_scale
-#print axioms PPrime.LLCertification.Cder
-#print axioms PPrime.LLCertification.Ig
-#print axioms PPrime.LLCertification.w
-#print axioms PPrime.LLCertification.logmeasure
-#print axioms PPrime.LLCertification.strip
-#print axioms PPrime.LLCertification.eta2
-#print axioms PPrime.LLCertification.d37
-#print axioms PPrime.LLCertification.d37_s
-#print axioms PPrime.LLCertification.d37_rank
-#print axioms PPrime.LLCertification.d37_h
-#print axioms PPrime.LLCertification.d37_S4
-#print axioms PPrime.LLCertification.lucas_swan
-#print axioms PPrime.LLCertification.schur16777216
-#print axioms PPrime.LLCertification.anchors82
-#print axioms PPrime.LLCertification.anchors84
-#print axioms PPrime.LLCertification.lattice32
-#print axioms PPrime.LLCertification.spin32
-#print axioms PPrime.LLCertification.receipt21
+#print axioms PPrime.LLCertification.LG1_kernel
+#print axioms PPrime.LLCertification.LG2_psi_kernel
+#print axioms PPrime.LLCertification.LG2_den_kernel
+#print axioms PPrime.LLCertification.psi_pole_kernel
+#print axioms PPrime.LLCertification.bessel_order_kernel
+#print axioms PPrime.LLCertification.V1_kernel
+#print axioms PPrime.LLCertification.olver_scale_kernel
+#print axioms PPrime.LLCertification.Cder_kernel
+#print axioms PPrime.LLCertification.Ig_kernel
+#print axioms PPrime.LLCertification.w_kernel
+#print axioms PPrime.LLCertification.logmeasure_kernel
+#print axioms PPrime.LLCertification.strip_kernel
+#print axioms PPrime.LLCertification.eta2_kernel
+#print axioms PPrime.LLCertification.d37_kernel
+#print axioms PPrime.LLCertification.d37_s_kernel
+#print axioms PPrime.LLCertification.d37_rank_kernel
+#print axioms PPrime.LLCertification.d37_h_kernel
+#print axioms PPrime.LLCertification.d37_S4_kernel
+#print axioms PPrime.LLCertification.lucas_swan_kernel
+#print axioms PPrime.LLCertification.schur16777216_kernel
+#print axioms PPrime.LLCertification.anchors82_kernel
+#print axioms PPrime.LLCertification.anchors84_kernel
+#print axioms PPrime.LLCertification.lattice32_kernel
+#print axioms PPrime.LLCertification.spin32_kernel
+#print axioms PPrime.LLCertification.receipt21_kernel
 #print axioms PPrime.LLCertification.ll_chain
 
 -- MM certification round
