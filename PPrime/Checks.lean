@@ -109,6 +109,7 @@ import PPrime.GBCertification
 import PPrime.GCCertification
 import PPrime.GDCertification
 import PPrime.GECertification
+import PPrime.GFCertification
 
 /-! # PPrime.Checks —— 验收输出
 `lake env lean PPrime/Checks.lean` 输出进入 CI 日志；`#print axioms` 只显示
@@ -1114,3 +1115,18 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.GECertification.receipt_erfc_kernel
 #print axioms PPrime.GECertification.spin_lattice_kernel
 #print axioms PPrime.GECertification.ge_chain
+
+-- GF certification round
+#print axioms PPrime.GFCertification.kat35_kernel
+#print axioms PPrime.GFCertification.heisenberg_kernel
+#print axioms PPrime.GFCertification.thm5122_kernel
+#print axioms PPrime.GFCertification.herbrand_kernel
+#print axioms PPrime.GFCertification.d14_kernel
+#print axioms PPrime.GFCertification.parity14_kernel
+#print axioms PPrime.GFCertification.valuation_kernel
+#print axioms PPrime.GFCertification.universality_kernel
+#print axioms PPrime.GFCertification.exhaustion_kernel
+#print axioms PPrime.GFCertification.schur262144_kernel
+#print axioms PPrime.GFCertification.anchors_kernel
+#print axioms PPrime.GFCertification.receipt_erfc_kernel
+#print axioms PPrime.GFCertification.gf_chain
