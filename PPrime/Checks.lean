@@ -1482,5 +1482,5 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SSCertification.anchors_C55_kernel
 #print axioms PPrime.SSCertification.anchors_C56_kernel
 #print axioms PPrime.SSCertification.receipt28_kernel
-#print axioms PPrime.SSCertification.schur_envelope_kernel
+#print axioms PPrime.SSCertification.schur_bound_kernel
 #print axioms PPrime.SSCertification.ss_chain
