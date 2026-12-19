@@ -74,7 +74,7 @@ theorem clifford_exact_kernel (a0 A st inv : ℝ)
 theorem delta_orbit_kernel (n0 n2 n3 n4 n5 n6 cnt st : ℝ)
     (h1 : n0 = 1) (h2 : n2 = 1) (h3 : n3 = 8) (h4 : n4 = 5)
     (h5 : n5 = 26) (h6 : n6 = 0) (h7 : cnt = 12) (h8 : st = 2599051) :
-    n0 + n2 + n3 + n4 + n5 + n6 = 41 ∧ cnt = 12 ∧ st2 = 13 ^ 5 * 7 ∧ n6 = 0 := by
+    n0 + n2 + n3 + n4 + n5 + n6 = 41 ∧ cnt = 12 ∧ st = 13 ^ 5 * 7 ∧ n6 = 0 := by
   constructor
   · norm_num at *; try nlinarith
   constructor
@@ -230,7 +230,7 @@ theorem ga_chain
     (h47 : d19 = 273110643754) (h48 : d20 = 1092947507356)
     (h49 : a7 = 4) (h50 : qres = 730334385) (h51 : g2 = 28)
     (h52 : r9 = 42756469) (h53 : r10 = 427496699) (h54 : d42 = 101687485991248115) :
-    e3 = 13 ^ 7 ∧ 8 * a4b4 = f8 ∧ inv = a0 ∧ st = 13 ^ 5 * 7 ∧
+    e3 = 13 ^ 7 ∧ 8 * a4b4 = f8 ∧ inv = a0 ∧ st2 = 13 ^ 5 * 7 ∧
     n6 = 0 ∧ r0 + 6 = r1 ∧ ord = h * tame ∧
     2 * 13 * sw = dim' - 2 ∧ cost = 11 * 8192 ∧ np = 16384 ∧
     d19 = 4 ^ 19 - c19 ∧ a7 = 4 ∧ 9 * r9 < r10 := by
