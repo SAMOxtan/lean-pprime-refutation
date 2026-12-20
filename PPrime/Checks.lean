@@ -137,6 +137,7 @@ import PPrime.EEECertification
 import PPrime.FFFCertification
 import PPrime.GGGCertification
 import PPrime.HHHCertification
+import PPrime.IIICertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2000,3 +2001,31 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.HHHCertification.nextsteps_5
 #print axioms PPrime.HHHCertification.abc_0
 #print axioms PPrime.HHHCertification.hhh_chain
+
+#print axioms PPrime.IIICertification.Nfail_m4_M2
+#print axioms PPrime.IIICertification.Nfail_m6_M3
+#print axioms PPrime.IIICertification.Nfail_odd_zero
+#print axioms PPrime.IIICertification.Tk1_k5
+#print axioms PPrime.IIICertification.Tk1_k4
+#print axioms PPrime.IIICertification.Tk2_M2
+#print axioms PPrime.IIICertification.Tk2_M3
+#print axioms PPrime.IIICertification.A2nu_C3
+#print axioms PPrime.IIICertification.NC_orbits_n4
+#print axioms PPrime.IIICertification.NC_orbits_n6
+#print axioms PPrime.IIICertification.NC_orbits_n8
+#print axioms PPrime.IIICertification.Fix_c
+#print axioms PPrime.IIICertification.pair_orbits_k5
+#print axioms PPrime.IIICertification.pair_orbits_k7
+#print axioms PPrime.IIICertification.cross_fixed
+#print axioms PPrime.IIICertification.F_r2_k2
+#print axioms PPrime.IIICertification.F_r2_k4
+#print axioms PPrime.IIICertification.F_r3_k2
+#print axioms PPrime.IIICertification.F_r3_k3
+#print axioms PPrime.IIICertification.F_r5_k4
+#print axioms PPrime.IIICertification.extremal_mu3
+#print axioms PPrime.IIICertification.extremal_mu4
+#print axioms PPrime.IIICertification.gap_closures_12
+#print axioms PPrime.IIICertification.new_exclusions_6
+#print axioms PPrime.IIICertification.nextsteps_5
+#print axioms PPrime.IIICertification.abc_0
+#print axioms PPrime.IIICertification.iii_chain
