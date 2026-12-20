@@ -138,6 +138,7 @@ import PPrime.FFFCertification
 import PPrime.GGGCertification
 import PPrime.HHHCertification
 import PPrime.IIICertification
+import PPrime.JJJCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2029,3 +2030,33 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.IIICertification.nextsteps_5
 #print axioms PPrime.IIICertification.abc_0
 #print axioms PPrime.IIICertification.iii_chain
+
+#print axioms PPrime.JJJCertification.L_5_1
+#print axioms PPrime.JJJCertification.L_8_1
+#print axioms PPrime.JJJCertification.L_8_2
+#print axioms PPrime.JJJCertification.L_rowsum_5
+#print axioms PPrime.JJJCertification.Linv_4_2
+#print axioms PPrime.JJJCertification.Linv_5_3
+#print axioms PPrime.JJJCertification.Lucas_8
+#print axioms PPrime.JJJCertification.Lucas_10
+#print axioms PPrime.JJJCertification.Lucas_20
+#print axioms PPrime.JJJCertification.c_L0
+#print axioms PPrime.JJJCertification.central_binomial_5
+#print axioms PPrime.JJJCertification.FFF_kernel_coeff
+#print axioms PPrime.JJJCertification.P_k3
+#print axioms PPrime.JJJCertification.P_k4
+#print axioms PPrime.JJJCertification.two_C3
+#print axioms PPrime.JJJCertification.Dcirc_4_1
+#print axioms PPrime.JJJCertification.Dcirc_3_3
+#print axioms PPrime.JJJCertification.d_8
+#print axioms PPrime.JJJCertification.d_12
+#print axioms PPrime.JJJCertification.hook_k5
+#print axioms PPrime.JJJCertification.equiv_k5
+#print axioms PPrime.JJJCertification.DS_k5
+#print axioms PPrime.JJJCertification.DS_k4_n3
+#print axioms PPrime.JJJCertification.eps1_root
+#print axioms PPrime.JJJCertification.gap_closures_12
+#print axioms PPrime.JJJCertification.new_exclusions_8
+#print axioms PPrime.JJJCertification.nextsteps_5
+#print axioms PPrime.JJJCertification.abc_0
+#print axioms PPrime.JJJCertification.jjj_chain
