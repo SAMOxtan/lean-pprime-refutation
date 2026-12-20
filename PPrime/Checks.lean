@@ -148,6 +148,7 @@ import PPrime.PPPCertification
 import PPrime.QQQCertification
 import PPrime.RRRCertification
 import PPrime.SSSCertification
+import PPrime.TTTCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2361,3 +2362,68 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.SSSCertification.nextsteps_6
 #print axioms PPrime.SSSCertification.abc_0
 #print axioms PPrime.SSSCertification.sss_chain
+
+#print axioms PPrime.TTTCertification.C6
+#print axioms PPrime.TTTCertification.C12
+#print axioms PPrime.TTTCertification.binom12_6
+#print axioms PPrime.TTTCertification.m6_sq_sum
+#print axioms PPrime.TTTCertification.dim_check_k6
+#print axioms PPrime.TTTCertification.nontriv_weighted_k6
+#print axioms PPrime.TTTCertification.kC6
+#print axioms PPrime.TTTCertification.d6
+#print axioms PPrime.TTTCertification.d6_decomp
+#print axioms PPrime.TTTCertification.k3_weighted
+#print axioms PPrime.TTTCertification.k3_dk
+#print axioms PPrime.TTTCertification.C2k_identity_k3
+#print axioms PPrime.TTTCertification.rankGminus2_k1
+#print axioms PPrime.TTTCertification.rankGminus2_k2
+#print axioms PPrime.TTTCertification.rankGminus2_k3
+#print axioms PPrime.TTTCertification.rankGminus2_k4
+#print axioms PPrime.TTTCertification.rankGminus2_k5
+#print axioms PPrime.TTTCertification.rankGplus2_k3
+#print axioms PPrime.TTTCertification.rankGplus2_k4
+#print axioms PPrime.TTTCertification.rankGplus2_k5
+#print axioms PPrime.TTTCertification.Delta_TL_k4
+#print axioms PPrime.TTTCertification.Delta_TL_k5
+#print axioms PPrime.TTTCertification.Gram_nullity_k5
+#print axioms PPrime.TTTCertification.pairings_k5
+#print axioms PPrime.TTTCertification.End_SL2_k5
+#print axioms PPrime.TTTCertification.rho6_exact
+#print axioms PPrime.TTTCertification.rho_coef1
+#print axioms PPrime.TTTCertification.rho_coef2
+#print axioms PPrime.TTTCertification.rho100_fit
+#print axioms PPrime.TTTCertification.rho33
+#print axioms PPrime.TTTCertification.rho33_pred
+#print axioms PPrime.TTTCertification.rho4
+#print axioms PPrime.TTTCertification.eps_g_1e6_k4
+#print axioms PPrime.TTTCertification.rho_eps_1e6_k4
+#print axioms PPrime.TTTCertification.PPP_box_1e6_k4
+#print axioms PPrime.TTTCertification.Pwin_1e6
+#print axioms PPrime.TTTCertification.Aceiling_1e6
+#print axioms PPrime.TTTCertification.Pwin_1e12
+#print axioms PPrime.TTTCertification.Aceiling_1e12
+#print axioms PPrime.TTTCertification.Pwin_1e25
+#print axioms PPrime.TTTCertification.window_ceiling_4e
+#print axioms PPrime.TTTCertification.Toep_ratio_1e3
+#print axioms PPrime.TTTCertification.Toep_ratio_1e6
+#print axioms PPrime.TTTCertification.Toep_ratio_1e9
+#print axioms PPrime.TTTCertification.eps_times_N_1e3
+#print axioms PPrime.TTTCertification.eps_times_N_1e6
+#print axioms PPrime.TTTCertification.eps_times_N_1e9
+#print axioms PPrime.TTTCertification.T_over_N_1e3
+#print axioms PPrime.TTTCertification.flat_mu_p1009_nu3
+#print axioms PPrime.TTTCertification.C3
+#print axioms PPrime.TTTCertification.crossorb_diff_k6
+#print axioms PPrime.TTTCertification.Gram_nullity_k6
+#print axioms PPrime.TTTCertification.Delta_TL_k6
+#print axioms PPrime.TTTCertification.K19
+#print axioms PPrime.TTTCertification.threshold_root
+#print axioms PPrime.TTTCertification.exponent_1831776
+#print axioms PPrime.TTTCertification.half_minus_cln4
+#print axioms PPrime.TTTCertification.gap_closures_12
+#print axioms PPrime.TTTCertification.new_exclusions_11
+#print axioms PPrime.TTTCertification.total_exclusions
+#print axioms PPrime.TTTCertification.ledger_ids
+#print axioms PPrime.TTTCertification.nextsteps_6
+#print axioms PPrime.TTTCertification.abc_0
+#print axioms PPrime.TTTCertification.ttt_chain
