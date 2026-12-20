@@ -152,6 +152,7 @@ import PPrime.SSSCertification
 import PPrime.TTTCertification
 import PPrime.UUUCertification
 import PPrime.VVVCertification
+import PPrime.WWWCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2589,3 +2590,42 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.InstanceRefutation.rho_req_constant
 #print axioms PPrime.InstanceRefutation.gamma_constant
 #print axioms PPrime.InstanceRefutation.instance_refutation_chain
+#print axioms PPrime.WWWCertification.www_N0
+#print axioms PPrime.WWWCertification.www_C0min
+#print axioms PPrime.WWWCertification.www_K_lower
+#print axioms PPrime.WWWCertification.www_corr_min
+#print axioms PPrime.WWWCertification.www_min_ratio
+#print axioms PPrime.WWWCertification.www_chain_min
+#print axioms PPrime.WWWCertification.www_boundary_identity
+#print axioms PPrime.WWWCertification.www_dcCeiling_chain
+#print axioms PPrime.WWWCertification.www_delta4_bound
+#print axioms PPrime.WWWCertification.www_holder_exponent
+#print axioms PPrime.WWWCertification.www_holder_deficit
+#print axioms PPrime.WWWCertification.www_delta_1_32
+#print axioms PPrime.WWWCertification.www_katz_p135
+#print axioms PPrime.WWWCertification.www_dusart_sqrtx
+#print axioms PPrime.WWWCertification.www_dusart_ratio
+#print axioms PPrime.WWWCertification.www_fks_factor
+#print axioms PPrime.WWWCertification.www_buthe_relative
+#print axioms PPrime.WWWCertification.www_a13
+#print axioms PPrime.WWWCertification.www_a14
+#print axioms PPrime.WWWCertification.www_a15
+#print axioms PPrime.WWWCertification.www_a16
+#print axioms PPrime.WWWCertification.www_bin_necklace_5
+#print axioms PPrime.WWWCertification.www_2pow7_32
+#print axioms PPrime.WWWCertification.www_rho7
+#print axioms PPrime.WWWCertification.www_TL_det1
+#print axioms PPrime.WWWCertification.www_TL_det2
+#print axioms PPrime.WWWCertification.www_TL_det3
+#print axioms PPrime.WWWCertification.www_TL_det4
+#print axioms PPrime.WWWCertification.www_TL_lambda_min_k4
+#print axioms PPrime.WWWCertification.www_B16_B18_crossover
+#print axioms PPrime.WWWCertification.www_B18_D3_ratio_at_x0
+#print axioms PPrime.WWWCertification.www_B18_D3_ratio_at_1e19
+#print axioms PPrime.WWWCertification.www_participation_identity
+#print axioms PPrime.WWWCertification.www_H2_trivial
+#print axioms PPrime.WWWCertification.www_gap_closures_12
+#print axioms PPrime.WWWCertification.www_new_exclusions_11
+#print axioms PPrime.WWWCertification.www_total_exclusions
+#print axioms PPrime.WWWCertification.www_ledger_ids
+#print axioms PPrime.WWWCertification.www_chain
