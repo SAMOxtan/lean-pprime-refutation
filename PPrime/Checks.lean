@@ -154,6 +154,7 @@ import PPrime.UUUCertification
 import PPrime.VVVCertification
 import PPrime.WWWCertification
 import PPrime.UnconditionalAttack
+import PPrime.GrowthKernel
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2649,3 +2650,20 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.UnconditionalAttack.xxx_total_exclusions
 #print axioms PPrime.UnconditionalAttack.xxx_ledger_ids
 #print axioms PPrime.UnconditionalAttack.xxx_chain
+#print axioms PPrime.GrowthKernel.lt_of_sq_lt_sq_of_nonneg
+#print axioms PPrime.GrowthKernel.growth_algebra_kernel
+#print axioms PPrime.GrowthKernel.totient_times_hN_le
+#print axioms PPrime.GrowthKernel.tendsto_log_cube_div
+#print axioms PPrime.GrowthKernel.eventually_log_cube_div_lt
+#print axioms PPrime.GrowthKernel.exists_even_nat_above
+#print axioms PPrime.GrowthKernel.growthData_kernel
+#print axioms PPrime.GrowthKernel.not_PropPPhi_of_pntData
+#print axioms PPrime.GrowthKernel.not_DMin_of_pntData
+#print axioms PPrime.GrowthKernel.pntData_chain
+#print axioms PPrime.GrowthKernel.yyy_kernel_status
+#print axioms PPrime.GrowthKernel.yyy_gaps_12
+#print axioms PPrime.GrowthKernel.yyy_exclusions_11
+#print axioms PPrime.GrowthKernel.yyy_total_exclusions
+#print axioms PPrime.GrowthKernel.yyy_ledger_ids
+#print axioms PPrime.GrowthKernel.yyy_chain
+#print axioms PPrime.GrowthKernel.pntData_realizer
