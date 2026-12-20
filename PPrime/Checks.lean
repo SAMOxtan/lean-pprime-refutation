@@ -139,6 +139,7 @@ import PPrime.GGGCertification
 import PPrime.HHHCertification
 import PPrime.IIICertification
 import PPrime.JJJCertification
+import PPrime.KKKCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2060,3 +2061,33 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.JJJCertification.nextsteps_5
 #print axioms PPrime.JJJCertification.abc_0
 #print axioms PPrime.JJJCertification.jjj_chain
+
+#print axioms PPrime.KKKCertification.P4_necessary
+#print axioms PPrime.KKKCertification.P_le_g
+#print axioms PPrime.KKKCertification.bracket_base
+#print axioms PPrime.KKKCertification.Nfail_k2_M6
+#print axioms PPrime.KKKCertification.Nfail_k4_M6
+#print axioms PPrime.KKKCertification.Nfail_k6_M6
+#print axioms PPrime.KKKCertification.Nfail_odd_zero
+#print axioms PPrime.KKKCertification.C_const_k1
+#print axioms PPrime.KKKCertification.C_const_k4
+#print axioms PPrime.KKKCertification.C_const_k6
+#print axioms PPrime.KKKCertification.Bessel_T1_6
+#print axioms PPrime.KKKCertification.Bessel_T2_6
+#print axioms PPrime.KKKCertification.Bessel_T2_10
+#print axioms PPrime.KKKCertification.U2_collision
+#print axioms PPrime.KKKCertification.U2_collision_11
+#print axioms PPrime.KKKCertification.Q_isometry
+#print axioms PPrime.KKKCertification.Thm63_lead_m2
+#print axioms PPrime.KKKCertification.Thm63_lead_m3
+#print axioms PPrime.KKKCertification.Thm63_count_m3_M4
+#print axioms PPrime.KKKCertification.Thm63_count_m2_M4
+#print axioms PPrime.KKKCertification.Lucas20
+#print axioms PPrime.KKKCertification.C_tail_k1
+#print axioms PPrime.KKKCertification.eps_root
+#print axioms PPrime.KKKCertification.c_star
+#print axioms PPrime.KKKCertification.gap_closures_12
+#print axioms PPrime.KKKCertification.new_exclusions_8
+#print axioms PPrime.KKKCertification.nextsteps_5
+#print axioms PPrime.KKKCertification.abc_0
+#print axioms PPrime.KKKCertification.kkk_chain
