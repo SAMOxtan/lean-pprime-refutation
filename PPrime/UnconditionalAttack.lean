@@ -37,6 +37,8 @@ namespace UnconditionalAttack
 
 open scoped BigOperators
 
+open PPrime.InstanceRefutation
+
 noncomputable section
 
 /-! ### 一、Φ 的定义域限制与 PNT 推论数据包 -/
@@ -53,7 +55,7 @@ structure PhiAdmissible (Φ : ℝ → ℝ) : Prop where
     两者由 ψ(x)=x+O(√x)（[Büthe 2018] / [Dusart 2010]）经 Stieltjes 分部求和与
     Λ(n)² ≤ Λ(n) log n 得到；本 Lean 层登记为显式算术数据包，因为 Mathlib v4.20.0
     不含 PNT / 显式 ψ 误差定理。 -/
-structure PNTData (Φ : ℝ → ℝ) : Prop where
+structure PNTData (Φ : ℝ → ℝ) where
   cA : ℝ
   dS : ℝ
   N0 : ℕ
@@ -176,8 +178,7 @@ theorem chebyshev_cancellation (v : ℝ)
   rw [h1]
   have h4 : (4 : ℝ) = 2 ^ 2 := by norm_num
   rw [h4, Real.log_pow]
-  norm_num
-  ring
+  ring_nf
 
 /-- PNT 级误差阈值：`|ψ(x)-x| ≤ 0.94√x` 的主系数登记（[Büthe 2018 MCom Thm 2]）。 -/
 theorem buthe_coefficient (v : ℝ) (h1 : v = (94/100 : ℝ)) :
