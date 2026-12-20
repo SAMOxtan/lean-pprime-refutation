@@ -128,6 +128,7 @@ import PPrime.UUCertification
 import PPrime.VVCertification
 import PPrime.WWCertification
 import PPrime.XXCertification
+import PPrime.YYCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1654,3 +1655,46 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.XXCertification.recip12_pairs_kernel
 #print axioms PPrime.XXCertification.pod_kernel_constant_kernel
 #print axioms PPrime.XXCertification.xx_chain
+
+-- YY certification round
+#print axioms PPrime.YYCertification.c16_zero_over_k4_kernel
+#print axioms PPrime.YYCertification.c161_over_k4_kernel
+#print axioms PPrime.YYCertification.c162_over_k4_kernel
+#print axioms PPrime.YYCertification.c163_over_k4_kernel
+#print axioms PPrime.YYCertification.c164_over_k4_kernel
+#print axioms PPrime.YYCertification.c16_den_pole_order_kernel
+#print axioms PPrime.YYCertification.c16_num_degree_kernel
+#print axioms PPrime.YYCertification.c16_limit_scaled_kernel
+#print axioms PPrime.YYCertification.recip_c16_exponent_kernel
+#print axioms PPrime.YYCertification.c16_holdouts_kernel
+#print axioms PPrime.YYCertification.lower_order_consistency_33_kernel
+#print axioms PPrime.YYCertification.univ_B_inf_scaled_kernel
+#print axioms PPrime.YYCertification.univ_d_scaled_kernel
+#print axioms PPrime.YYCertification.univ_Im_a2_kernel
+#print axioms PPrime.YYCertification.univ_Re_a2_kernel
+#print axioms PPrime.YYCertification.univ_a2_abs_sq_kernel
+#print axioms PPrime.YYCertification.subleading_p_eff_kernel
+#print axioms PPrime.YYCertification.subleading_alpha_kernel
+#print axioms PPrime.YYCertification.subleading_falsifier_300_kernel
+#print axioms PPrime.YYCertification.subleading_high_rho_kernel
+#print axioms PPrime.YYCertification.uniform_aB2_identity_kernel
+#print axioms PPrime.YYCertification.uniform_F2_over_u_kernel
+#print axioms PPrime.YYCertification.uniform_dwdx2_kernel
+#print axioms PPrime.YYCertification.uniform_lambda_breakdown_kernel
+#print axioms PPrime.YYCertification.uniform_endpoint_suppression_kernel
+#print axioms PPrime.YYCertification.rank89_full_minus_one_kernel
+#print axioms PPrime.YYCertification.rank89_s_kernel
+#print axioms PPrime.YYCertification.rank89_phi_kernel
+#print axioms PPrime.YYCertification.rank89_vectors_kernel
+#print axioms PPrime.YYCertification.rank89_S4_over_d_kernel
+#print axioms PPrime.YYCertification.rank_orbit_equivalence_kernel
+#print axioms PPrime.YYCertification.anchor_C65_div_kernel
+#print axioms PPrime.YYCertification.anchor_C66_div_kernel
+#print axioms PPrime.YYCertification.spin47_swan_kernel
+#print axioms PPrime.YYCertification.lattice57_kernel
+#print axioms PPrime.YYCertification.chat32_over_k8_kernel
+#print axioms PPrime.YYCertification.CK_fifth_order_valid_kernel
+#print axioms PPrime.YYCertification.erfc_1e220_kernel
+#print axioms PPrime.YYCertification.receipt_1e35_kernel
+#print axioms PPrime.YYCertification.probe_C_bound_kernel
+#print axioms PPrime.YYCertification.yy_chain
