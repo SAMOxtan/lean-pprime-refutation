@@ -150,6 +150,7 @@ import PPrime.RRRCertification
 import PPrime.SSSCertification
 import PPrime.TTTCertification
 import PPrime.UUUCertification
+import PPrime.VVVCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2498,3 +2499,80 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.UUUCertification.nextsteps_6
 #print axioms PPrime.UUUCertification.abc_0
 #print axioms PPrime.UUUCertification.uuu_chain
+
+#print axioms PPrime.VVVCertification.eta3
+#print axioms PPrime.VVVCertification.eta2
+#print axioms PPrime.VVVCertification.x0_3
+#print axioms PPrime.VVVCertification.x0_2
+#print axioms PPrime.VVVCertification.NPNT
+#print axioms PPrime.VVVCertification.log10_NPNT
+#print axioms PPrime.VVVCertification.I1
+#print axioms PPrime.VVVCertification.I2
+#print axioms PPrime.VVVCertification.I1sq_over_I2
+#print axioms PPrime.VVVCertification.eps_psi_at_NPNT
+#print axioms PPrime.VVVCertification.delta_A
+#print axioms PPrime.VVVCertification.delta_S
+#print axioms PPrime.VVVCertification.coef_min
+#print axioms PPrime.VVVCertification.coef_eff_exact
+#print axioms PPrime.VVVCertification.coef_eff_ledger
+#print axioms PPrime.VVVCertification.coef_eff_N9
+#print axioms PPrime.VVVCertification.coef_eff_N12
+#print axioms PPrime.VVVCertification.coef_eff_N25
+#print axioms PPrime.VVVCertification.coef_eff_N48
+#print axioms PPrime.VVVCertification.eps_N9
+#print axioms PPrime.VVVCertification.eps_N12
+#print axioms PPrime.VVVCertification.eps_N25
+#print axioms PPrime.VVVCertification.eps_N48
+#print axioms PPrime.VVVCertification.NAeff_C0_1
+#print axioms PPrime.VVVCertification.NAeff_C0_53
+#print axioms PPrime.VVVCertification.NAeff_C0_100
+#print axioms PPrime.VVVCertification.NAeff_old_C0_100
+#print axioms PPrime.VVVCertification.C0_min
+#print axioms PPrime.VVVCertification.log10_LB_C0_100
+#print axioms PPrime.VVVCertification.log10_LB_C0_1
+#print axioms PPrime.VVVCertification.C0min_check
+#print axioms PPrime.VVVCertification.corridor_a
+#print axioms PPrime.VVVCertification.corridor_Xmax
+#print axioms PPrime.VVVCertification.C_9
+#print axioms PPrime.VVVCertification.df_9
+#print axioms PPrime.VVVCertification.T_9
+#print axioms PPrime.VVVCertification.a_9
+#print axioms PPrime.VVVCertification.b_9
+#print axioms PPrime.VVVCertification.T_10
+#print axioms PPrime.VVVCertification.T_11
+#print axioms PPrime.VVVCertification.T_12
+#print axioms PPrime.VVVCertification.a_10
+#print axioms PPrime.VVVCertification.a_11
+#print axioms PPrime.VVVCertification.a_12
+#print axioms PPrime.VVVCertification.b_10
+#print axioms PPrime.VVVCertification.b_11
+#print axioms PPrime.VVVCertification.b_12
+#print axioms PPrime.VVVCertification.C_10
+#print axioms PPrime.VVVCertification.C_11
+#print axioms PPrime.VVVCertification.C_12
+#print axioms PPrime.VVVCertification.df_10
+#print axioms PPrime.VVVCertification.df_11
+#print axioms PPrime.VVVCertification.df_12
+#print axioms PPrime.VVVCertification.mixed_k7
+#print axioms PPrime.VVVCertification.mixed_k8
+#print axioms PPrime.VVVCertification.mixed_k9
+#print axioms PPrime.VVVCertification.aligned_k9
+#print axioms PPrime.VVVCertification.fix_k9_L2
+#print axioms PPrime.VVVCertification.fix_k9_L3
+#print axioms PPrime.VVVCertification.fix_k9_L6
+#print axioms PPrime.VVVCertification.fix_k9_L18
+#print axioms PPrime.VVVCertification.fix_k9_L1
+#print axioms PPrime.VVVCertification.OGF_coeff_9
+#print axioms PPrime.VVVCertification.singularity_radius_L3
+#print axioms PPrime.VVVCertification.singularity_radius_L4
+#print axioms PPrime.VVVCertification.K19
+#print axioms PPrime.VVVCertification.threshold_root
+#print axioms PPrime.VVVCertification.rho_coef1
+#print axioms PPrime.VVVCertification.rho_coef2
+#print axioms PPrime.VVVCertification.gap_closures_12
+#print axioms PPrime.VVVCertification.new_exclusions_11
+#print axioms PPrime.VVVCertification.total_exclusions
+#print axioms PPrime.VVVCertification.ledger_ids
+#print axioms PPrime.VVVCertification.nextsteps_6
+#print axioms PPrime.VVVCertification.abc_0
+#print axioms PPrime.VVVCertification.vvv_chain
