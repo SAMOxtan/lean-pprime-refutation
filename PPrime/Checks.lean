@@ -142,6 +142,7 @@ import PPrime.JJJCertification
 import PPrime.KKKCertification
 import PPrime.LLLCertification
 import PPrime.MMMCertification
+import PPrime.NNNCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2152,3 +2153,30 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.MMMCertification.nextsteps_5
 #print axioms PPrime.MMMCertification.abc_0
 #print axioms PPrime.MMMCertification.mmm_chain
+
+#print axioms PPrime.NNNCertification.trivial_character_identity
+#print axioms PPrime.NNNCertification.spike_bound_k2
+#print axioms PPrime.NNNCertification.variance_min
+#print axioms PPrime.NNNCertification.GGG_participation
+#print axioms PPrime.NNNCertification.asym_window
+#print axioms PPrime.NNNCertification.crossover
+#print axioms PPrime.NNNCertification.Z6_p7
+#print axioms PPrime.NNNCertification.c0_p7
+#print axioms PPrime.NNNCertification.c0_p11
+#print axioms PPrime.NNNCertification.c0_p23
+#print axioms PPrime.NNNCertification.N6_p23
+#print axioms PPrime.NNNCertification.Z6_p23
+#print axioms PPrime.NNNCertification.N6_p31
+#print axioms PPrime.NNNCertification.MP1_C3
+#print axioms PPrime.NNNCertification.Weyl_C3
+#print axioms PPrime.NNNCertification.E1_spike
+#print axioms PPrime.NNNCertification.equispaced_diag_M6_k2
+#print axioms PPrime.NNNCertification.cond_FT_Kl2
+#print axioms PPrime.NNNCertification.large_sieve_counter2
+#print axioms PPrime.NNNCertification.L20
+#print axioms PPrime.NNNCertification.K19_window
+#print axioms PPrime.NNNCertification.gap_closures_12
+#print axioms PPrime.NNNCertification.new_exclusions_11
+#print axioms PPrime.NNNCertification.nextsteps_5
+#print axioms PPrime.NNNCertification.abc_0
+#print axioms PPrime.NNNCertification.nnn_chain
