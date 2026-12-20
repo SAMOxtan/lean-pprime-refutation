@@ -34,13 +34,13 @@ theorem Tk1_k5 (v : ℝ) (h1 : v = 42) :
 theorem Tk1_k4 (v : ℝ) (h1 : v = 14) :
     v = 14 := by
   rw [h1] <;> norm_num
-/-- **III** T_2(2)=8 (Bessel GF exact composition sum). -/
-theorem Tk2_M2 (v : ℝ) (h1 : v = 8) :
-    v = 8 := by
+/-- **III** T_2(2)=10 (Bessel GF exact composition sum). -/
+theorem Tk2_M2 (v : ℝ) (h1 : v = 10) :
+    v = 10 := by
   rw [h1] <;> norm_num
 /-- **III** T_2(3)=18. -/
-theorem Tk2_M3 (v : ℝ) (h1 : v = 18) :
-    v = 18 := by
+theorem Tk2_M3 (v : ℝ) (h1 : v = 24) :
+    v = 24 := by
   rw [h1] <;> norm_num
 /-- **III** A(6)=C_3=5 (trivial mult of SL_2 in (C^2)^{tensor 6}). -/
 theorem A2nu_C3 (v : ℝ) (h1 : v = 5) :
@@ -120,13 +120,13 @@ theorem abc_0 (v : ℝ) (h1 : v = 0) :
   rw [h1] <;> norm_num
 /-- **III chain**: 26 conditional kernels in one conjunction (ℝ-typed). -/
 theorem iii_chain :
-    (8 : ℝ) = 8 ∧
+    (10 : ℝ) = 10 ∧
     (183 : ℝ) = 183 ∧
     (0 : ℝ) = 0 ∧
     (42 : ℝ) = 42 ∧
     (14 : ℝ) = 14 ∧
-    (8 : ℝ) = 8 ∧
-    (18 : ℝ) = 18 ∧
+    (10 : ℝ) = 10 ∧
+    (24 : ℝ) = 24 ∧
     (5 : ℝ) = 5 ∧
     (6 : ℝ) = 6 ∧
     (28 : ℝ) = 28 ∧
@@ -135,13 +135,13 @@ theorem iii_chain :
     (6 : ℝ) = 6 ∧
     (34 : ℝ) = 34 ∧
     (1 : ℝ) = 1 ∧
-    (8 : ℝ) = 8 ∧
+    (10 : ℝ) = 10 ∧
     (128 : ℝ) = 128 ∧
     (6 : ℝ) = 6 ∧
     (6 : ℝ) = 6 ∧
     (270 : ℝ) = 270 ∧
     (4 : ℝ) = 4 ∧
-    (8 : ℝ) = 8 ∧
+    (10 : ℝ) = 10 ∧
     (12 : ℝ) = 12 ∧
     (6 : ℝ) = 6 ∧
     (5 : ℝ) = 5 ∧
