@@ -107,7 +107,9 @@ theorem refutationInputs_of_pnt (Φ : ℝ → ℝ) (D : PNTData Φ) (G : GrowthD
   have hA := D.A1_lower N hN0
   -- 代数收口：g·C0·(l2 α)²·h ≤ g·C0·(dS·N·log N)·h < (cA·N)² ≤ ‖Σα‖²
   have hC0n : 0 ≤ C0 := le_of_lt hC0
-  have hh : 0 ≤ hN N := by positivity
+  have hh : 0 ≤ hN N := by
+    unfold hN
+    exact Real.sqrt_nonneg _
   have hg : 0 ≤ (Fintype.card (ZMod N)ˣ : ℝ) := by positivity
   have hstep :
       (Fintype.card (ZMod N)ˣ : ℝ) * C0 * (l2 (alphaHat Φ N)) ^ 2 * hN N
