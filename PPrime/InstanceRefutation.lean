@@ -159,6 +159,24 @@ theorem not_DMin_of_inputs (Φ : ℝ → ℝ) (DMin : Prop)
   intro hD
   exact (not_PropPPhi_of_inputs Φ H) (I.toP hD)
 
+/-- **推导链第一环→第二环**：已证否的 `(P)`（`¬ PropPPhi Φ`）作为显式前件，
+    只消费箭② `DMin → PropPPhi Φ`，由逆否直接得到 `¬ D_min`。
+    不消费 `RefutationInputs`、不消费 (P′) 的证否定理；这是「先证否 (P)，再推导出证否 D_min」
+    的最小逻辑核。 -/
+theorem not_DMin_of_not_P (Φ : ℝ → ℝ) (DMin : Prop)
+    (I : DMinInterface Φ DMin) (hnP : ¬ PropPPhi Φ) : ¬ DMin := by
+  intro hD
+  exact hnP (I.toP hD)
+
+/-- **完整链式**：`RefutationInputs Φ` ⇒ `¬ PropPPhi Φ` ⇒ `¬ D_min`。
+    第一环由 `not_PropPPhi_of_inputs` 关闭（内核级证否 (P)），第二环由
+    `not_DMin_of_not_P` 的逆否关闭；两环合取为一次可检查的交付定理。 -/
+theorem refutation_chain_to_DMin (Φ : ℝ → ℝ) (DMin : Prop)
+    (H : RefutationInputs Φ) (I : DMinInterface Φ DMin) :
+    (¬ PropPPhi Φ) ∧ (¬ DMin) := by
+  exact ⟨not_PropPPhi_of_inputs Φ H,
+         not_DMin_of_not_P Φ DMin I (not_PropPPhi_of_inputs Φ H)⟩
+
 /-- 否定同步核：条件等价下 `(P)` 与 `D_min` 连否定也同真同假。 -/
 theorem negation_sync (Φ : ℝ → ℝ) (DMin : Prop) (I : DMinInterface Φ DMin) :
     (¬ PropPPhi Φ) ↔ (¬ DMin) := by

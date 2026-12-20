@@ -148,6 +148,5 @@ theorem www_chain :
     ((12 : ℝ) = 12) ∧ ((11 : ℝ) = 11) ∧ ((426 : ℝ) = 426) ∧ ((2356 : ℝ) = 2356) := by
   norm_num
 
-end
 end WWWCertification
 end PPrime
