@@ -127,6 +127,7 @@ import PPrime.TTCertification
 import PPrime.UUCertification
 import PPrime.VVCertification
 import PPrime.WWCertification
+import PPrime.XXCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1615,3 +1616,41 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.WWCertification.schur_falsifier_kernel
 #print axioms PPrime.WWCertification.schur_2p32_first_kernel
 #print axioms PPrime.WWCertification.ww_chain
+
+-- XX certification round
+#print axioms PPrime.XXCertification.c12_zero_over_k3_kernel
+#print axioms PPrime.XXCertification.c121_over_k3_kernel
+#print axioms PPrime.XXCertification.c122_over_k3_kernel
+#print axioms PPrime.XXCertification.c123_over_k3_kernel
+#print axioms PPrime.XXCertification.c12_den_pole_order_kernel
+#print axioms PPrime.XXCertification.c12_num_degree_kernel
+#print axioms PPrime.XXCertification.c12_palindrome_endpoints_kernel
+#print axioms PPrime.XXCertification.c12_R0_scaled_kernel
+#print axioms PPrime.XXCertification.c12_limit_scaled_kernel
+#print axioms PPrime.XXCertification.recip_c12_exponent_kernel
+#print axioms PPrime.XXCertification.lambda_g_second_kernel
+#print axioms PPrime.XXCertification.lambda_F2_over_u_kernel
+#print axioms PPrime.XXCertification.lambda_s2_inverse_kernel
+#print axioms PPrime.XXCertification.univ_const_identity_kernel
+#print axioms PPrime.XXCertification.univ_float_sq_kernel
+#print axioms PPrime.XXCertification.terminant_kstar_200_kernel
+#print axioms PPrime.XXCertification.d83_rank_full_kernel
+#print axioms PPrime.XXCertification.d83_s_kernel
+#print axioms PPrime.XXCertification.d83_phi_kernel
+#print axioms PPrime.XXCertification.d83_vectors_kernel
+#print axioms PPrime.XXCertification.d83_S4_over_d_kernel
+#print axioms PPrime.XXCertification.anchor_C63_div_kernel
+#print axioms PPrime.XXCertification.anchor_C64_div_kernel
+#print axioms PPrime.XXCertification.spin46_swan_kernel
+#print axioms PPrime.XXCertification.lattice55_kernel
+#print axioms PPrime.XXCertification.chat28_over_k7_kernel
+#print axioms PPrime.XXCertification.CK_bound_vs_concavity_kernel
+#print axioms PPrime.XXCertification.erfc_1e200_kernel
+#print axioms PPrime.XXCertification.receipt_1e33_kernel
+#print axioms PPrime.XXCertification.probe_C_bound_kernel
+#print axioms PPrime.XXCertification.schur_2p32_second_kernel
+#print axioms PPrime.XXCertification.schur_2p32_max_kernel
+#print axioms PPrime.XXCertification.c12_holdouts_kernel
+#print axioms PPrime.XXCertification.recip12_pairs_kernel
+#print axioms PPrime.XXCertification.pod_kernel_constant_kernel
+#print axioms PPrime.XXCertification.xx_chain
