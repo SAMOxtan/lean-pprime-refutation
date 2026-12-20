@@ -140,6 +140,7 @@ import PPrime.HHHCertification
 import PPrime.IIICertification
 import PPrime.JJJCertification
 import PPrime.KKKCertification
+import PPrime.LLLCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2091,3 +2092,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.KKKCertification.nextsteps_5
 #print axioms PPrime.KKKCertification.abc_0
 #print axioms PPrime.KKKCertification.kkk_chain
+
+#print axioms PPrime.LLLCertification.AO4_duality
+#print axioms PPrime.LLLCertification.USp_SU2_det_k1
+#print axioms PPrime.LLLCertification.USp_SU2_det_k2
+#print axioms PPrime.LLLCertification.USp_SU2_det_k3
+#print axioms PPrime.LLLCertification.USp4_det_k1
+#print axioms PPrime.LLLCertification.USp4_det_k2
+#print axioms PPrime.LLLCertification.trace_SU2_k2
+#print axioms PPrime.LLLCertification.trace_USp4_k2
+#print axioms PPrime.LLLCertification.Tm_m2
+#print axioms PPrime.LLLCertification.T2_M6
+#print axioms PPrime.LLLCertification.Nfail4_M6
+#print axioms PPrime.LLLCertification.T2_Nfail_ratio
+#print axioms PPrime.LLLCertification.diff_m2_M6
+#print axioms PPrime.LLLCertification.diff_lead_m3
+#print axioms PPrime.LLLCertification.diff_lead_m4
+#print axioms PPrime.LLLCertification.diff_lead_m5
+#print axioms PPrime.LLLCertification.S2_p7
+#print axioms PPrime.LLLCertification.S4_p7
+#print axioms PPrime.LLLCertification.Nr3_m2
+#print axioms PPrime.LLLCertification.Nr3_22_M4
+#print axioms PPrime.LLLCertification.Nr3_33_M4
+#print axioms PPrime.LLLCertification.graded_P_k3
+#print axioms PPrime.LLLCertification.c_free
+#print axioms PPrime.LLLCertification.eps_free_g6
+#print axioms PPrime.LLLCertification.S2m_residual
+#print axioms PPrime.LLLCertification.gap_closures_12
+#print axioms PPrime.LLLCertification.new_exclusions_10
+#print axioms PPrime.LLLCertification.nextsteps_5
+#print axioms PPrime.LLLCertification.abc_0
+#print axioms PPrime.LLLCertification.lll_chain
