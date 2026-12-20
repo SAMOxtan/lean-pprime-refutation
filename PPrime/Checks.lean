@@ -133,6 +133,7 @@ import PPrime.ZZCertification
 import PPrime.AAACertification
 import PPrime.BBBCertification
 import PPrime.CCCCertification
+import PPrime.EEECertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1914,3 +1915,19 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.CCCCertification.new_exclusions_6_kernel
 #print axioms PPrime.CCCCertification.abc_0_kernel
 #print axioms PPrime.CCCCertification.ccc_chain
+
+#print axioms PPrime.EEECertification.jacobi_lam1_k2
+#print axioms PPrime.EEECertification.jacobi_lam2_k2
+#print axioms PPrime.EEECertification.hankel_D3_k2
+#print axioms PPrime.EEECertification.hankel_D3_k3
+#print axioms PPrime.EEECertification.hankel_D4_k0
+#print axioms PPrime.EEECertification.ratio_R_k2
+#print axioms PPrime.EEECertification.logconv_gap_k2
+#print axioms PPrime.EEECertification.conductor_k2
+#print axioms PPrime.EEECertification.swan_k2
+#print axioms PPrime.EEECertification.kappa_eff_k2
+#print axioms PPrime.EEECertification.gap_closures_12
+#print axioms PPrime.EEECertification.new_exclusions_4
+#print axioms PPrime.EEECertification.nextsteps_5
+#print axioms PPrime.EEECertification.abc_0
+#print axioms PPrime.EEECertification.eee_chain
