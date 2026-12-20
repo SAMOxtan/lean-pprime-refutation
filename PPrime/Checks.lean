@@ -132,6 +132,7 @@ import PPrime.YYCertification
 import PPrime.ZZCertification
 import PPrime.AAACertification
 import PPrime.BBBCertification
+import PPrime.CCCCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1868,3 +1869,48 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.BBBCertification.N_lt_e_branches_13_kernel
 #print axioms PPrime.BBBCertification.exclusions_total_kernel
 #print axioms PPrime.BBBCertification.bbb_chain
+
+-- CCC certification round
+#print axioms PPrime.CCCCertification.c6_exact_kernel
+#print axioms PPrime.CCCCertification.c6_times_8192_kernel
+#print axioms PPrime.CCCCertification.L_u6_exact_kernel
+#print axioms PPrime.CCCCertification.ell6_kernel
+#print axioms PPrime.CCCCertification.bracket_c5_kernel
+#print axioms PPrime.CCCCertification.g2_scaled_kernel
+#print axioms PPrime.CCCCertification.a12_lam12_coeff_kernel
+#print axioms PPrime.CCCCertification.a12_alpha_degree_kernel
+#print axioms PPrime.CCCCertification.a12_constant_scaled_kernel
+#print axioms PPrime.CCCCertification.c32_chat_scaled_kernel
+#print axioms PPrime.CCCCertification.c32_den_pole_order_kernel
+#print axioms PPrime.CCCCertification.c32_num_degree_kernel
+#print axioms PPrime.CCCCertification.c32_fitting_points_kernel
+#print axioms PPrime.CCCCertification.c32_assembly_points_kernel
+#print axioms PPrime.CCCCertification.c32_recip_exponent_kernel
+#print axioms PPrime.CCCCertification.pairing_coeff_945_kernel
+#print axioms PPrime.CCCCertification.pairing_matched_kernel
+#print axioms PPrime.CCCCertification.strict_threshold_branches_kernel
+#print axioms PPrime.CCCCertification.primes_scanned_kernel
+#print axioms PPrime.CCCCertification.sharp_true_kernel
+#print axioms PPrime.CCCCertification.aaa_true_kernel
+#print axioms PPrime.CCCCertification.N_lt_e_branches_kernel
+#print axioms PPrime.CCCCertification.l2_necessary_all_kernel
+#print axioms PPrime.CCCCertification.no_counterexample_sufficiency_kernel
+#print axioms PPrime.CCCCertification.anchor_C72_div_kernel
+#print axioms PPrime.CCCCertification.anchor_C73_div_kernel
+#print axioms PPrime.CCCCertification.chat48_rational_kernel
+#print axioms PPrime.CCCCertification.CK13_valid_kernel
+#print axioms PPrime.CCCCertification.erfc_1e300_kernel
+#print axioms PPrime.CCCCertification.receipt_1e43_kernel
+#print axioms PPrime.CCCCertification.probe_primes_26_kernel
+#print axioms PPrime.CCCCertification.exclusions_total_kernel
+#print axioms PPrime.CCCCertification.ledger_rows_kernel
+#print axioms PPrime.CCCCertification.eps32_pade_delimited_kernel
+#print axioms PPrime.CCCCertification.seventh_order_delimited_kernel
+#print axioms PPrime.CCCCertification.rank_general_law_retained_kernel
+#print axioms PPrime.CCCCertification.six_order_c1_c6_kernel
+#print axioms PPrime.CCCCertification.c28_reciprocity_retained_kernel
+#print axioms PPrime.CCCCertification.gap_closures_12_kernel
+#print axioms PPrime.CCCCertification.nextsteps_5_kernel
+#print axioms PPrime.CCCCertification.new_exclusions_6_kernel
+#print axioms PPrime.CCCCertification.abc_0_kernel
+#print axioms PPrime.CCCCertification.ccc_chain
