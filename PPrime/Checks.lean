@@ -145,6 +145,7 @@ import PPrime.MMMCertification
 import PPrime.NNNCertification
 import PPrime.OOOCertification
 import PPrime.PPPCertification
+import PPrime.QQQCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2246,3 +2247,35 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.PPPCertification.nextsteps_5
 #print axioms PPrime.PPPCertification.abc_0
 #print axioms PPrime.PPPCertification.ppp_chain
+
+#print axioms PPrime.QQQCertification.gram_nullity_k3
+#print axioms PPrime.QQQCertification.gram_nullity_k4
+#print axioms PPrime.QQQCertification.d_k4
+#print axioms PPrime.QQQCertification.Catalan_C8
+#print axioms PPrime.QQQCertification.Motzkin_M8
+#print axioms PPrime.QQQCertification.P_upper_214e6
+#print axioms PPrime.QQQCertification.crossover_root
+#print axioms PPrime.QQQCertification.c_ln4
+#print axioms PPrime.QQQCertification.exponent_1_8318
+#print axioms PPrime.QQQCertification.FKM_ratio_48
+#print axioms PPrime.QQQCertification.p_required_48
+#print axioms PPrime.QQQCertification.Thm61_density
+#print axioms PPrime.QQQCertification.ET_floor_H20
+#print axioms PPrime.QQQCertification.ET_floor_limit
+#print axioms PPrime.QQQCertification.ET_QQQ_D100_wrong
+#print axioms PPrime.QQQCertification.Delta_TL_k5
+#print axioms PPrime.QQQCertification.d_k5
+#print axioms PPrime.QQQCertification.Delta_TL_k6
+#print axioms PPrime.QQQCertification.f_corrected_n20
+#print axioms PPrime.QQQCertification.bound_k3
+#print axioms PPrime.QQQCertification.Wg_exponent
+#print axioms PPrime.QQQCertification.NC_partitions_k3
+#print axioms PPrime.QQQCertification.K19_window
+#print axioms PPrime.QQQCertification.eps_g_48
+#print axioms PPrime.QQQCertification.gap_closures_12
+#print axioms PPrime.QQQCertification.new_exclusions_11
+#print axioms PPrime.QQQCertification.total_exclusions
+#print axioms PPrime.QQQCertification.ledger_ids
+#print axioms PPrime.QQQCertification.nextsteps_5
+#print axioms PPrime.QQQCertification.abc_0
+#print axioms PPrime.QQQCertification.qqq_chain
