@@ -125,6 +125,7 @@ import PPrime.RRCertification
 import PPrime.SSCertification
 import PPrime.TTCertification
 import PPrime.UUCertification
+import PPrime.VVCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1548,3 +1549,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.UUCertification.exact_a_t3_kernel
 #print axioms PPrime.UUCertification.schur_envelope_kernel
 #print axioms PPrime.UUCertification.uu_chain
+
+-- VV certification round
+#print axioms PPrime.VVCertification.c41_over_kappa_kernel
+#print axioms PPrime.VVCertification.c42_over_kappa_kernel
+#print axioms PPrime.VVCertification.c43_over_kappa_kernel
+#print axioms PPrime.VVCertification.c40_over_kappa_kernel
+#print axioms PPrime.VVCertification.c41_float_kernel
+#print axioms PPrime.VVCertification.c42_over_kappa_neg_kernel
+#print axioms PPrime.VVCertification.c43_over_kappa_lb_kernel
+#print axioms PPrime.VVCertification.R_at_zero_kernel
+#print axioms PPrime.VVCertification.R_at_zero_lb_kernel
+#print axioms PPrime.VVCertification.delta_num_a_kernel
+#print axioms PPrime.VVCertification.delta_num_b_kernel
+#print axioms PPrime.VVCertification.delta_den_64_kernel
+#print axioms PPrime.VVCertification.delta_den_256_kernel
+#print axioms PPrime.VVCertification.delta_den_384_kernel
+#print axioms PPrime.VVCertification.c4_num_const_kernel
+#print axioms PPrime.VVCertification.c4_num_t_kernel
+#print axioms PPrime.VVCertification.c4_num_t2_kernel
+#print axioms PPrime.VVCertification.c4_num_t3_kernel
+#print axioms PPrime.VVCertification.c4_num_t4_kernel
+#print axioms PPrime.VVCertification.c4_den_pole_kernel
+#print axioms PPrime.VVCertification.hyper_ratio_k1_kernel
+#print axioms PPrime.VVCertification.hyper_ratio_k2_kernel
+#print axioms PPrime.VVCertification.hyper_ratio_k3_kernel
+#print axioms PPrime.VVCertification.hyper_ratio_k4_kernel
+#print axioms PPrime.VVCertification.r6_rational_kernel
+#print axioms PPrime.VVCertification.kstar_kernel
+#print axioms PPrime.VVCertification.kstar_pred_kernel
+#print axioms PPrime.VVCertification.rem_checks_kernel
+#print axioms PPrime.VVCertification.vv_chain
