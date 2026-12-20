@@ -146,6 +146,7 @@ import PPrime.NNNCertification
 import PPrime.OOOCertification
 import PPrime.PPPCertification
 import PPrime.QQQCertification
+import PPrime.RRRCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2279,3 +2280,40 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.QQQCertification.nextsteps_5
 #print axioms PPrime.QQQCertification.abc_0
 #print axioms PPrime.QQQCertification.qqq_chain
+
+#print axioms PPrime.RRRCertification.rho_3
+#print axioms PPrime.RRRCertification.rho_10
+#print axioms PPrime.RRRCertification.rho_33
+#print axioms PPrime.RRRCertification.rho_limit_slope
+#print axioms PPrime.RRRCertification.inflation_exponent
+#print axioms PPrime.RRRCertification.pstar_log10
+#print axioms PPrime.RRRCertification.HHH_log10
+#print axioms PPrime.RRRCertification.eps_g_48
+#print axioms PPrime.RRRCertification.f_bound_t12
+#print axioms PPrime.RRRCertification.eps_g_t12
+#print axioms PPrime.RRRCertification.PPP_box_t12
+#print axioms PPrime.RRRCertification.C33
+#print axioms PPrime.RRRCertification.k4k_over_Ck
+#print axioms PPrime.RRRCertification.equality_p_k2g
+#print axioms PPrime.RRRCertification.Weingarten_ratio_48
+#print axioms PPrime.RRRCertification.max_ahat_1009
+#print axioms PPrime.RRRCertification.t_chi_1009
+#print axioms PPrime.RRRCertification.gstar
+#print axioms PPrime.RRRCertification.P_window_gstar
+#print axioms PPrime.RRRCertification.ceiling_exact
+#print axioms PPrime.RRRCertification.ceiling_RRR_wrong
+#print axioms PPrime.RRRCertification.participation_gstar
+#print axioms PPrime.RRRCertification.EEE_48
+#print axioms PPrime.RRRCertification.EEE_64
+#print axioms PPrime.RRRCertification.gram_nullity_k5
+#print axioms PPrime.RRRCertification.gram_nullity_k6
+#print axioms PPrime.RRRCertification.d_k6
+#print axioms PPrime.RRRCertification.Delta_TL_k6
+#print axioms PPrime.RRRCertification.K19_window
+#print axioms PPrime.RRRCertification.gap_closures_12
+#print axioms PPrime.RRRCertification.new_exclusions_11
+#print axioms PPrime.RRRCertification.total_exclusions
+#print axioms PPrime.RRRCertification.ledger_ids
+#print axioms PPrime.RRRCertification.nextsteps_6
+#print axioms PPrime.RRRCertification.abc_0
+#print axioms PPrime.RRRCertification.rrr_chain
