@@ -126,6 +126,7 @@ import PPrime.SSCertification
 import PPrime.TTCertification
 import PPrime.UUCertification
 import PPrime.VVCertification
+import PPrime.WWCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1580,3 +1581,37 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.VVCertification.kstar_pred_kernel
 #print axioms PPrime.VVCertification.rem_checks_kernel
 #print axioms PPrime.VVCertification.vv_chain
+
+-- WW certification round
+#print axioms PPrime.WWCertification.c8_zero_over_k2_kernel
+#print axioms PPrime.WWCertification.c81_over_k2_kernel
+#print axioms PPrime.WWCertification.c82_over_k2_kernel
+#print axioms PPrime.WWCertification.c83_over_k2_kernel
+#print axioms PPrime.WWCertification.c8_den_pole_order_kernel
+#print axioms PPrime.WWCertification.c8_num_degree_kernel
+#print axioms PPrime.WWCertification.c8_palindrome_endpoints_kernel
+#print axioms PPrime.WWCertification.c8_middle_coeff_kernel
+#print axioms PPrime.WWCertification.recip_c4_exponent_kernel
+#print axioms PPrime.WWCertification.recip_c8_exponent_kernel
+#print axioms PPrime.WWCertification.stokes_s1_squared_kernel
+#print axioms PPrime.WWCertification.borel_C_sq_pi_kernel
+#print axioms PPrime.WWCertification.kstar_sharp_kernel
+#print axioms PPrime.WWCertification.kstar_tentative_kernel
+#print axioms PPrime.WWCertification.sharp_exponent_z_kernel
+#print axioms PPrime.WWCertification.universal_const_sq_kernel
+#print axioms PPrime.WWCertification.d79_s_kernel
+#print axioms PPrime.WWCertification.d79_rank_kernel
+#print axioms PPrime.WWCertification.d79_phi_kernel
+#print axioms PPrime.WWCertification.d79_vectors_kernel
+#print axioms PPrime.WWCertification.d79_S4_over_d_kernel
+#print axioms PPrime.WWCertification.anchor_C61_div_kernel
+#print axioms PPrime.WWCertification.spin45_swan_kernel
+#print axioms PPrime.WWCertification.lattice53_kernel
+#print axioms PPrime.WWCertification.chat24_over_k6_kernel
+#print axioms PPrime.WWCertification.CK_bound_vs_2pow_kernel
+#print axioms PPrime.WWCertification.erfc_1e180_kernel
+#print axioms PPrime.WWCertification.receipt_1e31_kernel
+#print axioms PPrime.WWCertification.probe_C_bound_kernel
+#print axioms PPrime.WWCertification.schur_falsifier_kernel
+#print axioms PPrime.WWCertification.schur_2p32_first_kernel
+#print axioms PPrime.WWCertification.ww_chain
