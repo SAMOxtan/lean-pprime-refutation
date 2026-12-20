@@ -59,7 +59,10 @@
 
 `PropP'` 是**全称形态**，与「实例形态 (P)（α=β=ΛΦ 截断）」不是同一条命题。
 前几十轮「两形态等价」「(P)⇔D_min」的全称读法已撤回。
-本仓库证否的是全称形态；实例形态 (P) 与 D_min **仍开放**，既未被证明也未被证否。
+本仓库早期证否的是全称形态；实例形态 (P) 的内核级证否由
+`PPrime/InstanceRefutation.lean` 在**显式 Λ-加权 PNT 实化器前件** `RefutationInputs Φ` 下给出
+（`not_PropPPhi_of_inputs`），并由 `DMinInterface` 的逆否接口推出 `¬D_min`
+（`not_DMin_of_inputs`）。两条均零占位、零自定义公理，且不消费 (P′) 的证否定理。
 
 `PropPPhi` 用时域 `conv` 写法；(P) 逐字频域式 `Σ_χ ĥ(χ)²χ(c)` 与它的等价
 （恒等式 (E) + Plancherel）**在本仓库中没有 Lean 证明项**，只在 `Relation.lean`
