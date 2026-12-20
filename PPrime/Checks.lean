@@ -143,6 +143,7 @@ import PPrime.KKKCertification
 import PPrime.LLLCertification
 import PPrime.MMMCertification
 import PPrime.NNNCertification
+import PPrime.OOOCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2180,3 +2181,32 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.NNNCertification.nextsteps_5
 #print axioms PPrime.NNNCertification.abc_0
 #print axioms PPrime.NNNCertification.nnn_chain
+
+#print axioms PPrime.OOOCertification.mu2_MP1
+#print axioms PPrime.OOOCertification.logconvex_k4
+#print axioms PPrime.OOOCertification.A_ceiling_coeff
+#print axioms PPrime.OOOCertification.Pasym
+#print axioms PPrime.OOOCertification.hcrit
+#print axioms PPrime.OOOCertification.crossover_gln
+#print axioms PPrime.OOOCertification.Pbound_g101
+#print axioms PPrime.OOOCertification.Pbound_g1009
+#print axioms PPrime.OOOCertification.Pbound_g1e6
+#print axioms PPrime.OOOCertification.weingarten_sympl_C3
+#print axioms PPrime.OOOCertification.weingarten_orth_C3
+#print axioms PPrime.OOOCertification.TL_det_k2
+#print axioms PPrime.OOOCertification.TL_det_k3
+#print axioms PPrime.OOOCertification.TL_rank_k4
+#print axioms PPrime.OOOCertification.Nfail_leading_m4
+#print axioms PPrime.OOOCertification.Tm_diff_m4
+#print axioms PPrime.OOOCertification.Nfail_limit
+#print axioms PPrime.OOOCertification.GKR_diag_density
+#print axioms PPrime.OOOCertification.D2_EEE_scale
+#print axioms PPrime.OOOCertification.ET_clip
+#print axioms PPrime.OOOCertification.crossing_leakage
+#print axioms PPrime.OOOCertification.L20
+#print axioms PPrime.OOOCertification.K19_window
+#print axioms PPrime.OOOCertification.gap_closures_12
+#print axioms PPrime.OOOCertification.new_exclusions_11
+#print axioms PPrime.OOOCertification.nextsteps_5
+#print axioms PPrime.OOOCertification.abc_0
+#print axioms PPrime.OOOCertification.ooo_chain
