@@ -136,6 +136,7 @@ import PPrime.CCCCertification
 import PPrime.EEECertification
 import PPrime.FFFCertification
 import PPrime.GGGCertification
+import PPrime.HHHCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1974,3 +1975,28 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.GGGCertification.nextsteps_5
 #print axioms PPrime.GGGCertification.abc_0
 #print axioms PPrime.GGGCertification.ggg_chain
+
+#print axioms PPrime.HHHCertification.dimH1_k1
+#print axioms PPrime.HHHCertification.dimH1_k2
+#print axioms PPrime.HHHCertification.dimH1_k3
+#print axioms PPrime.HHHCertification.dimH1_k4
+#print axioms PPrime.HHHCertification.dimH1_k5
+#print axioms PPrime.HHHCertification.swan_inf_k4
+#print axioms PPrime.HHHCertification.kappa_eff_k4
+#print axioms PPrime.HHHCertification.extremal_K3_lower
+#print axioms PPrime.HHHCertification.extremal_K3_upper
+#print axioms PPrime.HHHCertification.C3_inside
+#print axioms PPrime.HHHCertification.extremal_K4_lower
+#print axioms PPrime.HHHCertification.extremal_K4_upper
+#print axioms PPrime.HHHCertification.C4_inside
+#print axioms PPrime.HHHCertification.poisson_k2_M3
+#print axioms PPrime.HHHCertification.poisson_lead_k2_M3
+#print axioms PPrime.HHHCertification.corr_sum_k3
+#print axioms PPrime.HHHCertification.corr_sum_k4
+#print axioms PPrime.HHHCertification.TL_gamma2_exact
+#print axioms PPrime.HHHCertification.TL_gamma4_exact
+#print axioms PPrime.HHHCertification.gap_closures_12
+#print axioms PPrime.HHHCertification.new_exclusions_6
+#print axioms PPrime.HHHCertification.nextsteps_5
+#print axioms PPrime.HHHCertification.abc_0
+#print axioms PPrime.HHHCertification.hhh_chain
