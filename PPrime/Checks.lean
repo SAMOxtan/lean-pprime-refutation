@@ -135,6 +135,7 @@ import PPrime.BBBCertification
 import PPrime.CCCCertification
 import PPrime.EEECertification
 import PPrime.FFFCertification
+import PPrime.GGGCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1953,3 +1954,23 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FFFCertification.nextsteps_5
 #print axioms PPrime.FFFCertification.abc_0
 #print axioms PPrime.FFFCertification.fff_chain
+
+#print axioms PPrime.GGGCertification.mu1_exact
+#print axioms PPrime.GGGCertification.Q1_over_S
+#print axioms PPrime.GGGCertification.P_threshold_g1e6
+#print axioms PPrime.GGGCertification.crossing_d3
+#print axioms PPrime.GGGCertification.crossing_d4
+#print axioms PPrime.GGGCertification.crossing_d5
+#print axioms PPrime.GGGCertification.crossing_d6
+#print axioms PPrime.GGGCertification.hook_bound_k6
+#print axioms PPrime.GGGCertification.hook_over_Catalan_k6
+#print axioms PPrime.GGGCertification.TL_modules_k8
+#print axioms PPrime.GGGCertification.EGF_C4_coeff
+#print axioms PPrime.GGGCertification.EGF_d5_coeff
+#print axioms PPrime.GGGCertification.r2_max_Weil
+#print axioms PPrime.GGGCertification.mu2_max_Weil
+#print axioms PPrime.GGGCertification.gap_closures_12
+#print axioms PPrime.GGGCertification.new_exclusions_6
+#print axioms PPrime.GGGCertification.nextsteps_5
+#print axioms PPrime.GGGCertification.abc_0
+#print axioms PPrime.GGGCertification.ggg_chain
