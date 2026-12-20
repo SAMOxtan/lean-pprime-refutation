@@ -124,6 +124,7 @@ import PPrime.QQCertification
 import PPrime.RRCertification
 import PPrime.SSCertification
 import PPrime.TTCertification
+import PPrime.UUCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1516,3 +1517,34 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.TTCertification.receipt29_kernel
 #print axioms PPrime.TTCertification.schur_envelope_kernel
 #print axioms PPrime.TTCertification.tt_chain
+
+-- UU certification round
+#print axioms PPrime.UUCertification.d73_M_kernel
+#print axioms PPrime.UUCertification.d73_n_kernel
+#print axioms PPrime.UUCertification.d73_phi_kernel
+#print axioms PPrime.UUCertification.d73_s_kernel
+#print axioms PPrime.UUCertification.d73_rank_kernel
+#print axioms PPrime.UUCertification.d73_dimR_kernel
+#print axioms PPrime.UUCertification.d73_h_kernel
+#print axioms PPrime.UUCertification.d73_S4_kernel
+#print axioms PPrime.UUCertification.d73_vectors_kernel
+#print axioms PPrime.UUCertification.d73_rho_kernel
+#print axioms PPrime.UUCertification.anchors_C59_kernel
+#print axioms PPrime.UUCertification.anchors_C60_kernel
+#print axioms PPrime.UUCertification.receipt30_kernel
+#print axioms PPrime.UUCertification.receipt30_lower_kernel
+#print axioms PPrime.UUCertification.erfc174_kernel
+#print axioms PPrime.UUCertification.erfc174_omega_kernel
+#print axioms PPrime.UUCertification.chat20_kernel
+#print axioms PPrime.UUCertification.c20_over_k5_kernel
+#print axioms PPrime.UUCertification.c20_float_kernel
+#print axioms PPrime.UUCertification.Ahat20_kernel
+#print axioms PPrime.UUCertification.r9_rational_kernel
+#print axioms PPrime.UUCertification.r10_rational_kernel
+#print axioms PPrime.UUCertification.lattice51_kernel
+#print axioms PPrime.UUCertification.lattice52_kernel
+#print axioms PPrime.UUCertification.spin44_swan_kernel
+#print axioms PPrime.UUCertification.probe_maxC_kernel
+#print axioms PPrime.UUCertification.exact_a_t3_kernel
+#print axioms PPrime.UUCertification.schur_envelope_kernel
+#print axioms PPrime.UUCertification.uu_chain
