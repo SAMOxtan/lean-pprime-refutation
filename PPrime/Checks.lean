@@ -153,6 +153,7 @@ import PPrime.TTTCertification
 import PPrime.UUUCertification
 import PPrime.VVVCertification
 import PPrime.WWWCertification
+import PPrime.UnconditionalAttack
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2631,3 +2632,20 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.WWWCertification.www_total_exclusions
 #print axioms PPrime.WWWCertification.www_ledger_ids
 #print axioms PPrime.WWWCertification.www_chain
+#print axioms PPrime.UnconditionalAttack.dcFloor_algebra_kernel
+#print axioms PPrime.UnconditionalAttack.refutationInputs_of_pnt
+#print axioms PPrime.UnconditionalAttack.not_PropPPhi_of_pnt
+#print axioms PPrime.UnconditionalAttack.not_DMin_of_pnt
+#print axioms PPrime.UnconditionalAttack.pnt_chain
+#print axioms PPrime.UnconditionalAttack.alphaHat_zero
+#print axioms PPrime.UnconditionalAttack.zero_phi_first_clause
+#print axioms PPrime.UnconditionalAttack.zero_phi_l2
+#print axioms PPrime.UnconditionalAttack.chebyshev_cancellation
+#print axioms PPrime.UnconditionalAttack.buthe_coefficient
+#print axioms PPrime.UnconditionalAttack.W1_K
+#print axioms PPrime.UnconditionalAttack.coef_min
+#print axioms PPrime.UnconditionalAttack.xxx_gaps_12
+#print axioms PPrime.UnconditionalAttack.xxx_exclusions_11
+#print axioms PPrime.UnconditionalAttack.xxx_total_exclusions
+#print axioms PPrime.UnconditionalAttack.xxx_ledger_ids
+#print axioms PPrime.UnconditionalAttack.xxx_chain
