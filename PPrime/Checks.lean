@@ -1,3 +1,4 @@
+import PPrime.InstanceRefutation
 import PPrime.PhaseGate
 import PPrime.OrbitSplit
 import PPrime.Energy4
@@ -2576,3 +2577,15 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.VVVCertification.nextsteps_6
 #print axioms PPrime.VVVCertification.abc_0
 #print axioms PPrime.VVVCertification.vvv_chain
+
+#print axioms PPrime.InstanceRefutation.sum_conv_eq_mass_sq
+#print axioms PPrime.InstanceRefutation.complex_mass_bound
+#print axioms PPrime.InstanceRefutation.necessary_of_complex_a1_shape
+#print axioms PPrime.InstanceRefutation.not_PropPPhi_of_inputs
+#print axioms PPrime.InstanceRefutation.P_iff_DMin_conditional
+#print axioms PPrime.InstanceRefutation.not_DMin_of_inputs
+#print axioms PPrime.InstanceRefutation.negation_sync
+#print axioms PPrime.InstanceRefutation.deff_lower_kernel
+#print axioms PPrime.InstanceRefutation.rho_req_constant
+#print axioms PPrime.InstanceRefutation.gamma_constant
+#print axioms PPrime.InstanceRefutation.instance_refutation_chain
