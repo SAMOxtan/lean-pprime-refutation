@@ -134,6 +134,7 @@ import PPrime.AAACertification
 import PPrime.BBBCertification
 import PPrime.CCCCertification
 import PPrime.EEECertification
+import PPrime.FFFCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1931,3 +1932,24 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.EEECertification.nextsteps_5
 #print axioms PPrime.EEECertification.abc_0
 #print axioms PPrime.EEECertification.eee_chain
+
+#print axioms PPrime.FFFCertification.schurweyl_C5
+#print axioms PPrime.FFFCertification.crossing_defect_k4
+#print axioms PPrime.FFFCertification.TL_dim_C4
+#print axioms PPrime.FFFCertification.free_r3_C
+#print axioms PPrime.FFFCertification.free_a3
+#print axioms PPrime.FFFCertification.free_uniform_r2_eps2
+#print axioms PPrime.FFFCertification.verblunsky_alpha0_k2
+#print axioms PPrime.FFFCertification.verblunsky_alpha1_k2
+#print axioms PPrime.FFFCertification.verblunsky_alpha2_k3
+#print axioms PPrime.FFFCertification.toeplitz_D2_k0
+#print axioms PPrime.FFFCertification.toeplitz_D3_k1
+#print axioms PPrime.FFFCertification.FH_exponent_k2
+#print axioms PPrime.FFFCertification.zero_lattice_L3_k2
+#print axioms PPrime.FFFCertification.zero_lattice_L2_k3
+#print axioms PPrime.FFFCertification.diagonal_S4_minus_C4
+#print axioms PPrime.FFFCertification.gap_closures_12
+#print axioms PPrime.FFFCertification.new_exclusions_4
+#print axioms PPrime.FFFCertification.nextsteps_5
+#print axioms PPrime.FFFCertification.abc_0
+#print axioms PPrime.FFFCertification.fff_chain
