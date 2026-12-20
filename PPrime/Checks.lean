@@ -141,6 +141,7 @@ import PPrime.IIICertification
 import PPrime.JJJCertification
 import PPrime.KKKCertification
 import PPrime.LLLCertification
+import PPrime.MMMCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2123,3 +2124,31 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.LLLCertification.nextsteps_5
 #print axioms PPrime.LLLCertification.abc_0
 #print axioms PPrime.LLLCertification.lll_chain
+
+#print axioms PPrime.MMMCertification.gauss_square
+#print axioms PPrime.MMMCertification.S_exact
+#print axioms PPrime.MMMCertification.t_nontrivial_p7
+#print axioms PPrime.MMMCertification.t_trivial_p7
+#print axioms PPrime.MMMCertification.mu2_minus1_p7
+#print axioms PPrime.MMMCertification.P_bound_sq_p7
+#print axioms PPrime.MMMCertification.C3
+#print axioms PPrime.MMMCertification.exclusion
+#print axioms PPrime.MMMCertification.N6_p7
+#print axioms PPrime.MMMCertification.Z6_p7
+#print axioms PPrime.MMMCertification.c0_p7
+#print axioms PPrime.MMMCertification.S6_bound
+#print axioms PPrime.MMMCertification.weyl_C4
+#print axioms PPrime.MMMCertification.large_sieve_counter
+#print axioms PPrime.MMMCertification.L20
+#print axioms PPrime.MMMCertification.p_thr_eps
+#print axioms PPrime.MMMCertification.Delta_TL_zero
+#print axioms PPrime.MMMCertification.Nfail2_M100
+#print axioms PPrime.MMMCertification.Nfail_rate_M100
+#print axioms PPrime.MMMCertification.ahat_max
+#print axioms PPrime.MMMCertification.K19_window
+#print axioms PPrime.MMMCertification.margin_c03
+#print axioms PPrime.MMMCertification.gap_closures_12
+#print axioms PPrime.MMMCertification.new_exclusions_11
+#print axioms PPrime.MMMCertification.nextsteps_5
+#print axioms PPrime.MMMCertification.abc_0
+#print axioms PPrime.MMMCertification.mmm_chain
