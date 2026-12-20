@@ -144,6 +144,7 @@ import PPrime.LLLCertification
 import PPrime.MMMCertification
 import PPrime.NNNCertification
 import PPrime.OOOCertification
+import PPrime.PPPCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2210,3 +2211,38 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.OOOCertification.nextsteps_5
 #print axioms PPrime.OOOCertification.abc_0
 #print axioms PPrime.OOOCertification.ooo_chain
+
+#print axioms PPrime.PPPCertification.diag_k4
+#print axioms PPrime.PPPCertification.Catalan_C4
+#print axioms PPrime.PPPCertification.crossing_d4
+#print axioms PPrime.PPPCertification.MP1cf_h1_re
+#print axioms PPrime.PPPCertification.MP1cf_h1_im
+#print axioms PPrime.PPPCertification.old_formula_h1
+#print axioms PPrime.PPPCertification.old_formula_error
+#print axioms PPrime.PPPCertification.GJ_C1
+#print axioms PPrime.PPPCertification.GJ_C2
+#print axioms PPrime.PPPCertification.GJ_C3
+#print axioms PPrime.PPPCertification.GJ_C4
+#print axioms PPrime.PPPCertification.GJ_C5
+#print axioms PPrime.PPPCertification.GJ_C6
+#print axioms PPrime.PPPCertification.eps_free
+#print axioms PPrime.PPPCertification.L20
+#print axioms PPrime.PPPCertification.ET_clip_H10
+#print axioms PPrime.PPPCertification.formfactor_scale
+#print axioms PPrime.PPPCertification.PPP_over_exact_k8
+#print axioms PPrime.PPPCertification.cross_refute_k8
+#print axioms PPrime.PPPCertification.parseval_mu1
+#print axioms PPrime.PPPCertification.Linv_Catalan_3
+#print axioms PPrime.PPPCertification.Linv_orth_4
+#print axioms PPrime.PPPCertification.GF_z8
+#print axioms PPrime.PPPCertification.Delta_TL_k8
+#print axioms PPrime.PPPCertification.d_k8
+#print axioms PPrime.PPPCertification.EEE_root
+#print axioms PPrime.PPPCertification.K19_window
+#print axioms PPrime.PPPCertification.gap_closures_12
+#print axioms PPrime.PPPCertification.new_exclusions_11
+#print axioms PPrime.PPPCertification.total_exclusions
+#print axioms PPrime.PPPCertification.ledger_ids
+#print axioms PPrime.PPPCertification.nextsteps_5
+#print axioms PPrime.PPPCertification.abc_0
+#print axioms PPrime.PPPCertification.ppp_chain
