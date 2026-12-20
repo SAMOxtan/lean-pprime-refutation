@@ -127,13 +127,13 @@ theorem not_PropPPhi_of_inputs (Φ : ℝ → ℝ) (H : RefutationInputs Φ) : ¬
   rcases H.witness C0 N₁ hC0 hEven with ⟨N, hNpos, hle, hEvenN, hFloor⟩
   letI : NeZero N := ⟨Nat.ne_of_gt hNpos⟩
   rcases hmain N hNpos hle hEvenN with ⟨hA1, _hB⟩
-  let α : (ZMod N)ˣ → ℂ := alphaHat Φ N
-  have hA1' : ∀ c : (ZMod N)ˣ, ‖conv α α c‖ ≤ C0 * l2 α * l2 α * hN N := by
+  have hA1' : ∀ c : (ZMod N)ˣ,
+      ‖conv (alphaHat Φ N) (alphaHat Φ N) c‖ ≤
+        C0 * l2 (alphaHat Φ N) * l2 (alphaHat Φ N) * hN N := by
     intro c
-    simpa [α] using hA1 c
-  have Hneed := necessary_of_complex_a1_shape α C0 (hN N) hA1'
+    exact hA1 c
+  have Hneed := necessary_of_complex_a1_shape (alphaHat Φ N) C0 (hN N) hA1'
   dsimp [dcCeiling] at hFloor
-  dsimp [α] at Hneed
   linarith
 
 /-! ### 四、D_min 的接口与逆否推导 -/
@@ -185,13 +185,13 @@ theorem deff_lower_kernel (rho rho_req deff inv_req : ℝ)
   have hge : deff ≤ 1 / rho_req := le_of_not_gt hnot
   have hdivge : 1 / (1 / rho_req) ≤ 1 / deff :=
     one_div_le_one_div_of_le hd hge
-  have hsimp : 1 / (1 / rho_req) = rho_req := by field_simp [ne_of_gt hr]
+  have hsimp : 1 / (1 / rho_req) = rho_req := by simp [one_div]
   rw [hsimp] at hdivge
   linarith
 
 /-- **`Γ = K⁻¹ᐟ²·(log N)²` 恒等**：`√2184.2875 = 46.73636...` 口径登记。 -/
-theorem gamma_constant (v : ℝ) (h1 : v = (467364 / 10000 : ℝ)) :
-    v = 46.7364 := by rw [h1]; norm_num
+theorem gamma_constant (v : ℝ) (h1 : v = (467364 / 10000 : ℝ) ^ 2) :
+    2184 < v ∧ v < 2185 := by rw [h1]; norm_num
 
 /-- 本文件五组结论的合取登记（内核级证否 + 逆否 + 门槛常数）。 -/
 theorem instance_refutation_chain (Φ : ℝ → ℝ) (DMin : Prop)
