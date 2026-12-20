@@ -129,6 +129,7 @@ import PPrime.VVCertification
 import PPrime.WWCertification
 import PPrime.XXCertification
 import PPrime.YYCertification
+import PPrime.ZZCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -1698,3 +1699,51 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.YYCertification.receipt_1e35_kernel
 #print axioms PPrime.YYCertification.probe_C_bound_kernel
 #print axioms PPrime.YYCertification.yy_chain
+
+-- ZZ certification round
+#print axioms PPrime.ZZCertification.c20_zero_over_k5_kernel
+#print axioms PPrime.ZZCertification.c201_over_k5_kernel
+#print axioms PPrime.ZZCertification.c202_over_k5_kernel
+#print axioms PPrime.ZZCertification.c203_over_k5_kernel
+#print axioms PPrime.ZZCertification.c204_over_k5_kernel
+#print axioms PPrime.ZZCertification.c205_over_k5_kernel
+#print axioms PPrime.ZZCertification.c20_chat_identity_kernel
+#print axioms PPrime.ZZCertification.c20_den_pole_order_kernel
+#print axioms PPrime.ZZCertification.c20_num_degree_kernel
+#print axioms PPrime.ZZCertification.c20_holdouts_kernel
+#print axioms PPrime.ZZCertification.c20_recip_exponent_kernel
+#print axioms PPrime.ZZCertification.c20_limit_scaled_kernel
+#print axioms PPrime.ZZCertification.lower_order_consistency_53_kernel
+#print axioms PPrime.ZZCertification.F1_exact_endpoint_kernel
+#print axioms PPrime.ZZCertification.F2_doublefactorial_kernel
+#print axioms PPrime.ZZCertification.F4_doublefactorial_kernel
+#print axioms PPrime.ZZCertification.F6_doublefactorial_kernel
+#print axioms PPrime.ZZCertification.Fs_closed_form_m5_kernel
+#print axioms PPrime.ZZCertification.F3_at_zero_kernel
+#print axioms PPrime.ZZCertification.F5_at_zero_kernel
+#print axioms PPrime.ZZCertification.phi2_theta2_identity_kernel
+#print axioms PPrime.ZZCertification.theta4_3phi4_identity_kernel
+#print axioms PPrime.ZZCertification.a2_Re_kernel
+#print axioms PPrime.ZZCertification.a2_Im_kernel
+#print axioms PPrime.ZZCertification.a4_Re_kernel
+#print axioms PPrime.ZZCertification.a4_Im_kernel
+#print axioms PPrime.ZZCertification.a4_abs_sq_kernel
+#print axioms PPrime.ZZCertification.d1_kernel
+#print axioms PPrime.ZZCertification.d2_corrected_kernel
+#print axioms PPrime.ZZCertification.d2_beta_weight_ratio_kernel
+#print axioms PPrime.ZZCertification.p_eff_kernel
+#print axioms PPrime.ZZCertification.rank61_closed_kernel
+#print axioms PPrime.ZZCertification.rank101_closed_kernel
+#print axioms PPrime.ZZCertification.rank103_closed_kernel
+#print axioms PPrime.ZZCertification.rank127_closed_kernel
+#print axioms PPrime.ZZCertification.cyclotomic_row_103_kernel
+#print axioms PPrime.ZZCertification.anchor_C67_div_kernel
+#print axioms PPrime.ZZCertification.anchor_C68_div_kernel
+#print axioms PPrime.ZZCertification.spin48_swan_kernel
+#print axioms PPrime.ZZCertification.chat36_over_k9_kernel
+#print axioms PPrime.ZZCertification.CK7_valid_kernel
+#print axioms PPrime.ZZCertification.erfc_1e240_kernel
+#print axioms PPrime.ZZCertification.receipt_1e37_kernel
+#print axioms PPrime.ZZCertification.probe_C_bound_kernel
+#print axioms PPrime.ZZCertification.rank_branches_6_kernel
+#print axioms PPrime.ZZCertification.zz_chain
