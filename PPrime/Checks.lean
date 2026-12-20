@@ -149,6 +149,7 @@ import PPrime.QQQCertification
 import PPrime.RRRCertification
 import PPrime.SSSCertification
 import PPrime.TTTCertification
+import PPrime.UUUCertification
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2427,3 +2428,73 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.TTTCertification.nextsteps_6
 #print axioms PPrime.TTTCertification.abc_0
 #print axioms PPrime.TTTCertification.ttt_chain
+
+#print axioms PPrime.UUUCertification.gamma_coeff
+#print axioms PPrime.UUUCertification.log10_LB_C0_1
+#print axioms PPrime.UUUCertification.log10_LB_C0_53
+#print axioms PPrime.UUUCertification.log10_LB_C0_100
+#print axioms PPrime.UUUCertification.log10_UB_C0_1
+#print axioms PPrime.UUUCertification.log10_UB_C0_53
+#print axioms PPrime.UUUCertification.log10_UB_C0_100
+#print axioms PPrime.UUUCertification.LB_C0_100
+#print axioms PPrime.UUUCertification.qup_at_LB_C0_100
+#print axioms PPrime.UUUCertification.h_at_LB_C0_100
+#print axioms PPrime.UUUCertification.gamma_at_LB_C0_100
+#print axioms PPrime.UUUCertification.Aroot_C0_1
+#print axioms PPrime.UUUCertification.Aroot_C0_53
+#print axioms PPrime.UUUCertification.Aroot_C0_100
+#print axioms PPrime.UUUCertification.Aroot_safety_C0_53
+#print axioms PPrime.UUUCertification.Aroot_coefeff_C0_53
+#print axioms PPrime.UUUCertification.coef_eff
+#print axioms PPrime.UUUCertification.F_at_409
+#print axioms PPrime.UUUCertification.T_k_1
+#print axioms PPrime.UUUCertification.T_k_2
+#print axioms PPrime.UUUCertification.T_k_3
+#print axioms PPrime.UUUCertification.T_k_4
+#print axioms PPrime.UUUCertification.T_k_5
+#print axioms PPrime.UUUCertification.T_k_6
+#print axioms PPrime.UUUCertification.T_k_7
+#print axioms PPrime.UUUCertification.T_k_8
+#print axioms PPrime.UUUCertification.a_k_6
+#print axioms PPrime.UUUCertification.a_k_7
+#print axioms PPrime.UUUCertification.a_k_8
+#print axioms PPrime.UUUCertification.b_k_6
+#print axioms PPrime.UUUCertification.b_k_7
+#print axioms PPrime.UUUCertification.b_k_8
+#print axioms PPrime.UUUCertification.df_7
+#print axioms PPrime.UUUCertification.df_8
+#print axioms PPrime.UUUCertification.TTT_mixed_k7
+#print axioms PPrime.UUUCertification.aligned_k7_df_minus_b
+#print axioms PPrime.UUUCertification.aligned_k7_df_minus_T
+#print axioms PPrime.UUUCertification.aligned_k8_df_minus_b
+#print axioms PPrime.UUUCertification.aligned_k8_df_minus_T
+#print axioms PPrime.UUUCertification.rank_minus2_k6
+#print axioms PPrime.UUUCertification.rank_plus2_k6
+#print axioms PPrime.UUUCertification.nullity_minus2_k6
+#print axioms PPrime.UUUCertification.rank_minus2_k7
+#print axioms PPrime.UUUCertification.rank_plus2_k7
+#print axioms PPrime.UUUCertification.rank_minus2_k8
+#print axioms PPrime.UUUCertification.rank_plus2_k8
+#print axioms PPrime.UUUCertification.rank_delta_minus4_k4
+#print axioms PPrime.UUUCertification.rank_delta_minus1_k4
+#print axioms PPrime.UUUCertification.rank_delta_1_k4
+#print axioms PPrime.UUUCertification.rank_delta_3_k4
+#print axioms PPrime.UUUCertification.Delta_TL_k6
+#print axioms PPrime.UUUCertification.rho8_exact
+#print axioms PPrime.UUUCertification.rho8_expansion
+#print axioms PPrime.UUUCertification.rho17_exact
+#print axioms PPrime.UUUCertification.eps_g_1e12_k8
+#print axioms PPrime.UUUCertification.rho_eps_1e12_k8
+#print axioms PPrime.UUUCertification.eps_g_1e25_k17
+#print axioms PPrime.UUUCertification.rho_eps_1e25_k17
+#print axioms PPrime.UUUCertification.K19
+#print axioms PPrime.UUUCertification.threshold_root
+#print axioms PPrime.UUUCertification.rho_coef1
+#print axioms PPrime.UUUCertification.rho_coef2
+#print axioms PPrime.UUUCertification.gap_closures_12
+#print axioms PPrime.UUUCertification.new_exclusions_11
+#print axioms PPrime.UUUCertification.total_exclusions
+#print axioms PPrime.UUUCertification.ledger_ids
+#print axioms PPrime.UUUCertification.nextsteps_6
+#print axioms PPrime.UUUCertification.abc_0
+#print axioms PPrime.UUUCertification.uuu_chain
