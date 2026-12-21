@@ -156,6 +156,7 @@ import PPrime.WWWCertification
 import PPrime.UnconditionalAttack
 import PPrime.GrowthKernel
 import PPrime.FinalKernel
+import PPrime.AAAAKernel
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2691,3 +2692,29 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.FinalKernel.zzz_cA
 #print axioms PPrime.FinalKernel.zzz_interval_const
 #print axioms PPrime.FinalKernel.zzz_chain
+#print axioms PPrime.AAAAKernel.l2_sq_eq_sum
+#print axioms PPrime.AAAAKernel.alphaHat_norm_sq_le
+#print axioms PPrime.AAAAKernel.units_val_injective
+#print axioms PPrime.AAAAKernel.unit_coe_ne_zero
+#print axioms PPrime.AAAAKernel.sum_units_image_eq
+#print axioms PPrime.AAAAKernel.units_image_subset_Ioo
+#print axioms PPrime.AAAAKernel.vonMangoldt_sq_sum_le
+#print axioms PPrime.AAAAKernel.chebyshev_s_upper
+#print axioms PPrime.AAAAKernel.sum_alphaHat_eq_coprime
+#print axioms PPrime.AAAAKernel.growth_algebra_kernel2
+#print axioms PPrime.AAAAKernel.tendsto_log_fifth_div
+#print axioms PPrime.AAAAKernel.eventually_log_fifth_div_lt
+#print axioms PPrime.AAAAKernel.growthData2_kernel
+#print axioms PPrime.AAAAKernel.refutationInputs_of_pnt2
+#print axioms PPrime.AAAAKernel.PNTData2_of_cert_and_bridge
+#print axioms PPrime.AAAAKernel.not_PropPPhi_of_certificate2
+#print axioms PPrime.AAAAKernel.not_DMin_of_certificate2
+#print axioms PPrime.AAAAKernel.certificate_chain2
+#print axioms PPrime.AAAAKernel.certificate_realizer2
+#print axioms PPrime.AAAAKernel.aaaa_gap_status
+#print axioms PPrime.AAAAKernel.aaaa_gaps_12
+#print axioms PPrime.AAAAKernel.aaaa_exclusions_11
+#print axioms PPrime.AAAAKernel.aaaa_total_exclusions
+#print axioms PPrime.AAAAKernel.aaaa_ledger_ids
+#print axioms PPrime.AAAAKernel.aaaa_exponents
+#print axioms PPrime.AAAAKernel.aaaa_chain
