@@ -62,8 +62,9 @@ theorem alphaHat_norm_sq_le (Φ : ℝ → ℝ) (N : ℕ) [NeZero N] (hN2 : 2 ≤
   let t : ℝ := (v : ℝ) / (N : ℝ)
   rw [alphaHat_eq_single Φ N hN2 a]
   rw [← Complex.ofReal_mul]
-  rw [RCLike.norm_ofReal (K := ℂ)]
-  rw [sq_abs]
+  change ‖((ArithmeticFunction.vonMangoldt v * Φ t : ℝ) : ℂ)‖ ^ 2 ≤
+    (ArithmeticFunction.vonMangoldt v) ^ 2
+  rw [Complex.norm_real, Real.norm_eq_abs, sq_abs]
   have hL : 0 ≤ ArithmeticFunction.vonMangoldt v := ArithmeticFunction.vonMangoldt_nonneg
   have hF0 : 0 ≤ Φ t := hΦ.nonneg t
   have hF1 : Φ t ≤ 1 := hΦ.upper t
@@ -75,8 +76,6 @@ theorem alphaHat_norm_sq_le (Φ : ℝ → ℝ) (N : ℕ) [NeZero N] (hN2 : 2 ≤
       (ArithmeticFunction.vonMangoldt v - ArithmeticFunction.vonMangoldt v * Φ t) *
         (ArithmeticFunction.vonMangoldt v + ArithmeticFunction.vonMangoldt v * Φ t) :=
     mul_nonneg (sub_nonneg.mpr hle) (add_nonneg hL hp)
-  change (ArithmeticFunction.vonMangoldt v * Φ t) ^ 2 ≤
-    (ArithmeticFunction.vonMangoldt v) ^ 2
   nlinarith
 
 /-- `val` is injective on units and lands in `Ioo 0 N`; `ZMod.natCast_zmod_val` is the key. -/
@@ -103,7 +102,7 @@ theorem unit_coe_ne_zero (N : ℕ) [NeZero N] (hN2 : 2 ≤ N) (a : (ZMod N)ˣ) :
 /-- **Exact image identity**: sum over units of Λ(val)² equals the sum over the image finset. -/
 theorem sum_units_image_eq (N : ℕ) [NeZero N] :
     (∑ a : (ZMod N)ˣ, (ArithmeticFunction.vonMangoldt (a : ZMod N).val) ^ 2) =
-      ∑ n ∈ (Finset.univ : Finset (ZMod N)ˣ).image (fun a => (a : ZMod N).val),
+      ∑ n ∈ (Finset.univ : Finset (ZMod N)ˣ).image (fun a : (ZMod N)ˣ => (a : ZMod N).val),
         (ArithmeticFunction.vonMangoldt n) ^ 2 := by
   change (∑ a ∈ (Finset.univ : Finset (ZMod N)ˣ),
       (ArithmeticFunction.vonMangoldt (a : ZMod N).val) ^ 2) = _
@@ -123,7 +122,7 @@ theorem sum_units_image_eq (N : ℕ) [NeZero N] :
 
 /-- Image finset sits inside `Ioo 0 N` (unit ⇒ val ≠ 0, `ZMod.val_lt`). -/
 theorem units_image_subset_Ioo (N : ℕ) [NeZero N] (hN2 : 2 ≤ N) :
-    (Finset.univ : Finset (ZMod N)ˣ).image (fun a => (a : ZMod N).val) ⊆ Finset.Ioo 0 N := by
+    (Finset.univ : Finset (ZMod N)ˣ).image (fun a : (ZMod N)ˣ => (a : ZMod N).val) ⊆ Finset.Ioo 0 N := by
   intro n hn
   rcases Finset.mem_image.mp hn with ⟨a, _, rfl⟩
   simp only [Finset.mem_Ioo]
@@ -141,7 +140,7 @@ theorem vonMangoldt_sq_sum_le (N : ℕ) (hN2 : 2 ≤ N) :
     intro n hn
     have hnI := Finset.mem_Ioo.mp hn
     have hnpos : 0 < (n : ℝ) := by exact_mod_cast hnI.1
-    have hnle : (n : ℝ) ≤ (N : ℝ) := by exact_mod_cast (Nat.le_of_lt_succ hnI.2)
+    have hnle : (n : ℝ) ≤ (N : ℝ) := by exact_mod_cast (le_of_lt hnI.2)
     have hlogle : Real.log (n : ℝ) ≤ Real.log (N : ℝ) := Real.log_le_log hnpos hnle
     have hL0 : 0 ≤ ArithmeticFunction.vonMangoldt n := ArithmeticFunction.vonMangoldt_nonneg
     have hLle : ArithmeticFunction.vonMangoldt n ≤ Real.log (n : ℝ) :=
@@ -181,7 +180,7 @@ theorem chebyshev_s_upper (Φ : ℝ → ℝ) (N : ℕ) [NeZero N] (hN2 : 2 ≤ N
           apply Finset.sum_le_sum
           intro a _
           exact alphaHat_norm_sq_le Φ N hN2 hΦ a
-    _ = ∑ n ∈ (Finset.univ : Finset (ZMod N)ˣ).image (fun a => (a : ZMod N).val),
+    _ = ∑ n ∈ (Finset.univ : Finset (ZMod N)ˣ).image (fun a : (ZMod N)ˣ => (a : ZMod N).val),
           (ArithmeticFunction.vonMangoldt n) ^ 2 := sum_units_image_eq N
     _ ≤ ∑ n ∈ Finset.Ioo 0 N, (ArithmeticFunction.vonMangoldt n) ^ 2 := by
           apply Finset.sum_le_sum_of_subset_of_nonneg (units_image_subset_Ioo N hN2)
@@ -221,6 +220,7 @@ theorem sum_alphaHat_eq_coprime (Φ : ℝ → ℝ) (N : ℕ) [NeZero N] (hN2 : 2
     refine ⟨ZMod.unitOfCoprime n hc, Finset.mem_univ _, ?_⟩
     have hcoe : (ZMod.unitOfCoprime n hc : ZMod N) = (n : ZMod N) := by
       simpa using (ZMod.coe_unitOfCoprime n hc)
+    change (ZMod.unitOfCoprime n hc : ZMod N).val = n
     rw [hcoe, ZMod.val_natCast_of_lt (Finset.mem_Ioo.mp hnI).2]
   · intro a _
     rw [← Complex.ofReal_mul]
@@ -314,7 +314,9 @@ theorem growthData2_kernel (Φ : ℝ → ℝ) (D : PNTData2 Φ) : GrowthData2 Φ
       ≤ C0 * D.dS * (N : ℝ) * (Real.log (N : ℝ)) ^ 2 *
           Real.sqrt ((N : ℝ) * Real.log (N : ℝ)) := by
     have hcoef : 0 ≤ C0 * D.dS * (N : ℝ) * (Real.log (N : ℝ)) ^ 2 := by
-      positivity
+      have hNposR : 0 ≤ (N : ℝ) := by positivity
+      exact mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt hC0) (le_of_lt D.dS_pos)) hNposR)
+        (sq_nonneg _)
     exact mul_le_mul_of_nonneg_left hgh hcoef
   have hR := growth_algebra_kernel2 C0 D.dS D.cA (N : ℝ) (Real.log (N : ℝ))
     hC0 D.dS_pos D.cA_pos (by positivity)
