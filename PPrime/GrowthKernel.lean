@@ -57,8 +57,9 @@ theorem growth_algebra_kernel (C0 dS cA n l : ℝ)
   have hmul' : (C0 ^ 2 * dS ^ 2) * l ^ 3 < cA ^ 4 * n := by
     calc
       (C0 ^ 2 * dS ^ 2) * l ^ 3 = C0 ^ 2 * (dS ^ 2 * l ^ 3) := by ring
-      _ < C0 ^ 2 * dS ^ 2 * (cA ^ 4 / (C0 ^ 2 * dS ^ 2) * n) := hmul
-      _ = cA ^ 4 * n := by field_simp [hpos.ne']; ring
+      _ < C0 ^ 2 * dS ^ 2 * (cA ^ 4 / (C0 ^ 2 * dS ^ 2) * n) := by
+        convert hmul using 1 <;> ring
+      _ = cA ^ 4 * n := by field_simp [hpos.ne']
   have hn3 : 0 < n ^ 3 := pow_pos hn 3
   have hmul3 := mul_lt_mul_of_pos_left hmul' hn3
   -- hmul3 : n^3*((C0^2*dS^2)*l^3) < n^3*(cA^4*n)
@@ -131,8 +132,8 @@ theorem eventually_log_cube_div_lt (eps : ℝ) (heps : 0 < eps) :
     ∀ᶠ x : ℝ in atTop, Real.log x ^ 3 / x < eps := by
   have hm := (Metric.tendsto_nhds.1 tendsto_log_cube_div) eps heps
   filter_upwards [hm] with x hx
-  have hx' : |Real.log x ^ 3 / x| < eps := by simpa [Real.dist_eq] using hx
-  exact lt_of_le_of_lt (le_abs_self _) hx'
+  rw [Real.dist_eq, sub_zero] at hx
+  exact lt_of_le_of_lt (le_abs_self _) hx
 
 /-- 显式偶 witness 构造：给定实数阈值 X 与两个自然数下界，产出偶 N 越过全部下界。 -/
 theorem exists_even_nat_above (X : ℝ) (N1 N0 : ℕ) :
@@ -174,7 +175,12 @@ theorem growthData_kernel (Φ : ℝ → ℝ) (D : PNTData Φ) : GrowthData Φ D 
         ((Nat.totient N : ℝ) * hN N)
       ≤ C0 * D.dS * (N : ℝ) * Real.log (N : ℝ) *
           Real.sqrt ((N : ℝ) * Real.log (N : ℝ)) :=
-    mul_le_mul_of_nonneg_left hgh (by positivity)
+    have hcoef : 0 ≤ C0 * D.dS * (N : ℝ) * Real.log (N : ℝ) := by
+      have hlgN : 0 ≤ Real.log (N : ℝ) :=
+        Real.log_nonneg (by exact_mod_cast (show 1 ≤ N by omega))
+      exact mul_nonneg (mul_nonneg (mul_nonneg (le_of_lt hC0) (le_of_lt D.dS_pos))
+        (by positivity)) hlgN
+    exact mul_le_mul_of_nonneg_left hgh hcoef
   have hR := growth_algebra_kernel C0 D.dS D.cA (N : ℝ) (Real.log (N : ℝ))
     hC0 D.dS_pos D.cA_pos (by positivity)
     (Real.log_nonneg (by exact_mod_cast (show 1 ≤ N by omega)))
