@@ -2,6 +2,7 @@ import PPrime.GrowthKernel
 import PPrime.Relation
 
 set_option maxHeartbeats 3000000
+set_option maxRecDepth 100000
 set_option autoImplicit false
 
 /-!
@@ -61,7 +62,7 @@ structure PsiCertificate (A : ℝ → ℝ) where
   c_eq : c = 1 / 100
   X0_eq : X0 = 400
   bound : ∀ x : ℝ, X0 ≤ Real.log x → |A x - x| ≤ c * x
-  log_start : ∀ x : ℝ, (10 : ℝ) ^ 200 ≤ x → X0 ≤ Real.log (2 * x / 5)
+  log_start : ∀ x : ℝ, ((10 ^ 200 : ℕ) : ℝ) ≤ x → X0 ≤ Real.log (2 * x / 5)
 
 /-- **`|u| ≤ v` gives both sides.** -/
 theorem abs_bound_two_sided (u v : ℝ) (h : |u| ≤ v) : -v ≤ u ∧ u ≤ v :=
@@ -188,7 +189,7 @@ structure WeightBridge (Φ : ℝ → ℝ) (A : ℝ → ℝ) where
 /-- **Decisive kernel theorem**: `PNTData Φ` is CONSTRUCTED from
     a finite explicit ψ certificate + the finite-group bridge + PhiAdmissible.
     `cA = 1/100`, `dS = B.dS`, `N0 = max B.N0 10^200`. -/
-theorem PNTData_of_cert_and_bridge (Φ : ℝ → ℝ) (A : ℝ → ℝ)
+def PNTData_of_cert_and_bridge (Φ : ℝ → ℝ) (A : ℝ → ℝ)
     (C : PsiCertificate A) (B : WeightBridge Φ A) (_hΦ : PhiAdmissible Φ) :
     PNTData Φ :=
 { cA := (1 / 100 : ℝ)
@@ -200,7 +201,7 @@ theorem PNTData_of_cert_and_bridge (Φ : ℝ → ℝ) (A : ℝ → ℝ)
     letI : NeZero N := inst
     have hN0B : B.N0 ≤ N := le_trans (Nat.le_max_left _ _) hN
     have hN200nat : (10 ^ 200 : ℕ) ≤ N := le_trans (Nat.le_max_right _ _) hN
-    have hN200 : (10 : ℝ) ^ 200 ≤ (N : ℝ) := by exact_mod_cast hN200nat
+    have hN200 : ((10 ^ 200 : ℕ) : ℝ) ≤ (N : ℝ) := by exact_mod_cast hN200nat
     have hNpos_nat : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
     have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNpos_nat
     have hN2 : 2 ≤ N := by omega
