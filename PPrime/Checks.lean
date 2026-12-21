@@ -155,6 +155,7 @@ import PPrime.VVVCertification
 import PPrime.WWWCertification
 import PPrime.UnconditionalAttack
 import PPrime.GrowthKernel
+import PPrime.FinalKernel
 import PPrime.MMCertification
 
 /-! # PPrime.Checks —— 验收输出
@@ -2667,3 +2668,25 @@ Mathlib 标准公理则各定理无自定义公理。零占位证明 / 零自定
 #print axioms PPrime.GrowthKernel.yyy_ledger_ids
 #print axioms PPrime.GrowthKernel.yyy_chain
 #print axioms PPrime.GrowthKernel.pntData_realizer
+#print axioms PPrime.FinalKernel.abs_bound_two_sided
+#print axioms PPrime.FinalKernel.interval_lower_of_psi_cert
+#print axioms PPrime.FinalKernel.sqrt_sum_le_two_sqrt
+#print axioms PPrime.FinalKernel.psi_cert_interval_lower_of_large
+#print axioms PPrime.FinalKernel.alphaHat_eq_single
+#print axioms PPrime.FinalKernel.log_four_eq_two_log_two
+#print axioms PPrime.FinalKernel.chebyshev_interval_const_neg_four_thirds
+#print axioms PPrime.FinalKernel.chebyshev_ratio_two
+#print axioms PPrime.FinalKernel.certificate_constants
+#print axioms PPrime.FinalKernel.sqrt_threshold_361
+#print axioms PPrime.FinalKernel.PNTData_of_cert_and_bridge
+#print axioms PPrime.FinalKernel.not_PropPPhi_of_certificate
+#print axioms PPrime.FinalKernel.not_DMin_of_certificate
+#print axioms PPrime.FinalKernel.certificate_chain
+#print axioms PPrime.FinalKernel.certificate_realizer
+#print axioms PPrime.FinalKernel.zzz_gaps_12
+#print axioms PPrime.FinalKernel.zzz_exclusions_11
+#print axioms PPrime.FinalKernel.zzz_total_exclusions
+#print axioms PPrime.FinalKernel.zzz_ledger_ids
+#print axioms PPrime.FinalKernel.zzz_cA
+#print axioms PPrime.FinalKernel.zzz_interval_const
+#print axioms PPrime.FinalKernel.zzz_chain
