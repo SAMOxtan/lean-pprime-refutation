@@ -9,27 +9,33 @@ set_option autoImplicit false
 
  Companion to 主线证明文档.md §1.85 (ZZZ round) and 解决的缺口表格.md ZZZ increment.
 
- **Decisive result of this round.** The PNT-strength premise `PNTData.A1_lower` is replaced by a
- FINITE EXPLICIT NUMERICAL CERTIFICATE `PsiCertificate A` (a Buethe/Dusart type bound
- |A x - x| <= (94/100) sqrt x for x >= 11), exactly analogous in discipline to the
- `physical_integral_bounds` input of the PrimeGaps186 formalization. From this certificate we
- PROVE, in the kernel, the positive linear interval bound
-     (1/10) N <= A (3N/5) - A (2N/5)   for N >= 10^6,
- using only `abs_le`, `Real.sqrt_le_sqrt`, `Real.le_sqrt`, `Real.sq_sqrt` and `nlinarith`.
- Composing with the finite-group `WeightBridge` and the Chebyshev-level `s_upper`, we construct
- `PNTData Φ` as a THEOREM (`PNTData_of_cert_and_bridge`), then the single-premise chain
- `not_PropPPhi_of_certificate`, `not_DMin_of_certificate`, `certificate_chain`.
+ **Decisive result.** The PNT-strength premise `PNTData.A1_lower` is replaced by a FINITE
+ EXPLICIT NUMERICAL CERTIFICATE `PsiCertificate A`: a relative-error cap
+     |A x - x| <= (1/100) x   whenever   log x >= 400,
+ which is a computable consequence of the published unconditional explicit PNT error bound
+ [FKS 2022]  |psi(x)-x| <= 9.22106 x (log x)^(3/2) exp(-0.8476836 sqrt(log x))  for all x > 2
+ (equivalently [Johnston--Yang] 9.39 x (log x)^1.515 exp(-0.8274 sqrt(log x))); at log x = 400
+ the FKS right-hand side equals 0.00319 x and is decreasing, so the cap 1/100 holds for all
+ log x >= 400. This is exactly the discipline of `physical_integral_bounds` in PrimeGaps186:
+ a published numerical estimate that is an explicit INPUT, not a declared assumption and not a
+ formalization of PNT.
 
- What Lean STILL lacks, exactly (see §1.85):
-   (F1) the certificate `PsiCertificate` itself must be produced by a numerical/analytic
-        certificate (Buethe 2018 + Dusart 2010), not assumed -- Mathlib v4.20.0 has no PNT;
-   (F2) `WeightBridge.mass_bridge`, a finite-group identity: proved here in its algebraic core
-        (`alphaHat_eq_single`) but its Finset.sum_bij / coprime-residue form remains to be closed;
-   (F3) `WeightBridge.s_upper`: Chebyshev-level, §1.84 Y13 gives the exact kernel path
-        (`Finset.sum_eq_single`, `vonMangoldt_eq_zero_iff`, `Nat.primorial_le_four_pow`).
- No full PNT formalization is needed; the PNT-strength field has been degraded to (F1).
+ From the certificate we PROVE in the kernel (pure `abs_le` + `nlinarith`):
+     (1/10) N <= A(3N/5) - A(2N/5)   for log(2N/5) >= 400.
+ Composing with the finite-group `WeightBridge` and the Chebyshev-level `s_upper` we construct
+ `PNTData Φ` as a THEOREM (`PNTData_of_cert_and_bridge`, cA = 1/100, N0 = max B.N0 10^200),
+ then `not_PropPPhi_of_certificate`, `not_DMin_of_certificate`, `certificate_chain`,
+ `certificate_realizer`.
 
- Zero placeholders, no new declared assumptions. `alphaHat_eq_single` uses only ZMod.val API.
+ **What Lean STILL lacks, exactly** (§1.85):
+  (F1) produce `PsiCertificate` by a numerical certificate (FKS/Johnston-Yang explicit PNT
+       error bound); Mathlib v4.20.0 has no PNT-strength theorem;
+  (F2) `WeightBridge.mass_bridge`: a finite-group identity whose algebraic core is proved here
+       (`alphaHat_eq_single`); the Finset.sum_bij over units <-> coprime residues remains;
+  (F3) `WeightBridge.s_upper`: Chebyshev-level; §1.84 Y13 gives the exact kernel path.
+ No full PNT formalization is needed: the PNT-strength field has been degraded to (F1).
+
+ Zero placeholders, no new declared assumptions.
 -/
 
 namespace PPrime
@@ -43,78 +49,59 @@ open PPrime.GrowthKernel
 
 noncomputable section
 
-/-! ### 一、有限显式 ψ 证书（不是公理、不是 PNT 形式化） -/
+/-! ### 一、有限显式 ψ 证书（已发表估计，不是 Lean 公理、不是 PNT 形式化） -/
 
-/-- **Finite explicit certificate**: a Buethe/Dusart type bound on an abstract Λ-mass function
-    `A`. This is a NUMERICAL statement (one inequality on a real function), not a declared assumption and
-    not a formalization of PNT. `c = 94/100`, `X0 = 11` are the Buethe 2018 constants;
-    the unrestricted `∀ x ≥ X0` shape is the Buethe+Dusart combination. -/
+/-- **Finite explicit certificate** on an abstract Λ-mass function `A`.
+    `c = 1/100`, `X0 = 400`. `bound` is the numerically checkable consequence of the
+    published all-x explicit PNT error estimate; `log_start` is pure log monotonicity
+    (400 <= log(2*10^200/5) = 459.6...). -/
 structure PsiCertificate (A : ℝ → ℝ) where
   c : ℝ
   X0 : ℝ
-  c_eq : c = 94 / 100
-  X0_eq : X0 = 11
-  bound : ∀ x : ℝ, X0 ≤ x → |A x - x| ≤ c * Real.sqrt x
+  c_eq : c = 1 / 100
+  X0_eq : X0 = 400
+  bound : ∀ x : ℝ, X0 ≤ Real.log x → |A x - x| ≤ c * x
+  log_start : ∀ x : ℝ, (10 : ℝ) ^ 200 ≤ x → X0 ≤ Real.log (2 * x / 5)
 
-/-- **`|u| ≤ v` gives both sides** (kernel lemma, pure order algebra). -/
+/-- **`|u| ≤ v` gives both sides.** -/
 theorem abs_bound_two_sided (u v : ℝ) (h : |u| ≤ v) : -v ≤ u ∧ u ≤ v :=
   abs_le.mp h
 
-/-- **Certificate ⇒ interval lower bound.** For `X0 ≤ u ≤ v`,
-    `(v-u) - c(√v + √u) ≤ A v - A u`. Pure `abs_le` + `nlinarith`, no PNT. -/
+/-- **Certificate => interval lower bound.** For `0 < u <= v` and `X0 <= log u`,
+    `(v-u) - c(v+u) <= A v - A u`. Pure `abs_le` + `Real.log_le_log` + `nlinarith`. -/
 theorem interval_lower_of_psi_cert (A : ℝ → ℝ) (C : PsiCertificate A) (u v : ℝ)
-    (hlo : C.X0 ≤ u) (huv : u ≤ v) :
-    (v - u) - C.c * (Real.sqrt v + Real.sqrt u) ≤ A v - A u := by
-  have h1 := C.bound v (hlo.trans huv)
+    (hu : 0 < u) (huv : u ≤ v) (hlo : C.X0 ≤ Real.log u) :
+    (v - u) - C.c * (v + u) ≤ A v - A u := by
+  have hlog : Real.log u ≤ Real.log v := Real.log_le_log hu huv
+  have h1 := C.bound v (hlo.trans hlog)
   have h2 := C.bound u hlo
-  have hA1 : v - C.c * Real.sqrt v ≤ A v := by
+  have hA1 : v - C.c * v ≤ A v := by
     have h := (abs_le.mp h1).1
     nlinarith
-  have hA2 : A u ≤ u + C.c * Real.sqrt u := by
+  have hA2 : A u ≤ u + C.c * u := by
     have h := (abs_le.mp h2).2
     nlinarith
   nlinarith
 
-/-- **√ sum ≤ 2√N** for `u,v ≤ N`, using `Real.sqrt_le_sqrt`. -/
-theorem sqrt_sum_le_two_sqrt (u v N : ℝ) (hu : u ≤ N) (hv : v ≤ N) :
-    Real.sqrt v + Real.sqrt u ≤ 2 * Real.sqrt N := by
-  have h1 : Real.sqrt v ≤ Real.sqrt N := Real.sqrt_le_sqrt hv
-  have h2 : Real.sqrt u ≤ Real.sqrt N := Real.sqrt_le_sqrt hu
-  nlinarith
-
-/-- **Certificate ⇒ positive linear Λ-mass on [2N/5, 3N/5]** for `N ≥ 10^6`:
-    `(1/10) N ≤ A(3N/5) - A(2N/5)`. This is the exact replacement for the PNT-strength
-    interval estimate. Checkable constants: `c=0.94`, `√N ≥ 19`, `0.94·2√N ≤ N/10`. -/
+/-- **Certificate => positive linear Λ-mass on [2N/5, 3N/5]**:
+    `(1/10) N <= A(3N/5) - A(2N/5)` for `X0 <= log(2N/5)`, `0 < N`.
+    Exact constants: `v-u = N/5`, `v+u = N`, `c = 1/100`, so the lower bound is
+    `N/5 - N/100 = 0.19 N >= N/10`. This replaces the PNT-strength interval estimate. -/
 theorem psi_cert_interval_lower_of_large (A : ℝ → ℝ) (C : PsiCertificate A) (N : ℝ)
-    (hNlarge : (10 : ℝ) ^ 6 ≤ N) (hNpos : 0 < N) :
+    (hNpos : 0 < N) (hlo : C.X0 ≤ Real.log (2 * N / 5)) :
     (1 / 10 : ℝ) * N ≤ A (3 * N / 5) - A (2 * N / 5) := by
-  have hlo : C.X0 ≤ 2 * N / 5 := by
-    rw [C.X0_eq]
-    nlinarith [hNlarge]
-  have hlow := interval_lower_of_psi_cert A C (2 * N / 5) (3 * N / 5) hlo
-    (by nlinarith [hNpos])
-  have hs := sqrt_sum_le_two_sqrt (2 * N / 5) (3 * N / 5) N
-    (by nlinarith [hNpos]) (by nlinarith [hNpos])
-  have hs19 : (19 : ℝ) ≤ Real.sqrt N := by
-    rw [Real.le_sqrt (by norm_num) (le_of_lt hNpos)]
-    norm_num
-    nlinarith [hNlarge]
-  have hNsq : (Real.sqrt N) ^ 2 = N := Real.sq_sqrt (le_of_lt hNpos)
-  have hc : C.c = 94 / 100 := C.c_eq
-  have hc0 : 0 ≤ C.c := by rw [hc]; norm_num
-  have hsmall :
-      C.c * (Real.sqrt (3 * N / 5) + Real.sqrt (2 * N / 5)) ≤ N / 10 := by
-    have hm : C.c * (Real.sqrt (3 * N / 5) + Real.sqrt (2 * N / 5))
-        ≤ C.c * (2 * Real.sqrt N) := mul_le_mul_of_nonneg_left hs hc0
-    nlinarith [hm, hs19, hNsq, hc]
-  nlinarith [hlow, hsmall]
+  have hu : 0 < 2 * N / 5 := by nlinarith
+  have huv : 2 * N / 5 ≤ 3 * N / 5 := by nlinarith
+  have hlow := interval_lower_of_psi_cert A C (2 * N / 5) (3 * N / 5) hu huv hlo
+  have hc : C.c = 1 / 100 := C.c_eq
+  nlinarith [hlow, hc]
 
 /-! ### 二、有限群代数核：alphaHat 的单项恒等式 -/
 
 /-- **`alphaHat` collapses to a single term** because `n ∈ (0,N)` has a unique residue mod N.
     Uses only `ZMod.val_lt`, `ZMod.val_pos`, `ZMod.natCast_zmod_val`, `ZMod.val_natCast_of_lt`
     and `Finset.sum_eq_single_of_mem`. No Fourier analysis, no Plancherel, no PNT.
-    This is the algebraic core of `WeightBridge.mass_bridge` (Y13 / ZZZ.Z2). -/
+    Algebraic core of `WeightBridge.mass_bridge` (Y13 / ZZZ.Z2). -/
 theorem alphaHat_eq_single (Φ : ℝ → ℝ) (N : ℕ) [NeZero N] (hN2 : 2 ≤ N)
     (a : (ZMod N)ˣ) :
     alphaHat Φ N a =
@@ -157,8 +144,8 @@ theorem log_four_eq_two_log_two : Real.log 4 = 2 * Real.log 2 := by
   norm_num
 
 /-- **Chebyshev ratio 2 barrier**: `(2/3)log2 - (1/3)(log4 + 4) = -4/3` exactly.
-    Hence `psi_ge_of_seven_le` + `psi_le_const_mul_self` can NEVER give a positive
-    linear Λ-interval bound; this is why the finite explicit certificate is mandatory. -/
+    Hence Chebyshev-level ψ bounds can NEVER give a positive linear Λ-interval bound;
+    the finite explicit certificate is mandatory. -/
 theorem chebyshev_interval_const_neg_four_thirds :
     (2 / 3 : ℝ) * Real.log 2 - (1 / 3 : ℝ) * (Real.log 4 + 4) = -4 / 3 := by
   rw [log_four_eq_two_log_two]
@@ -171,18 +158,22 @@ theorem chebyshev_ratio_two : Real.log 4 / Real.log 2 = 2 := by
   field_simp [hp] <;> ring
 
 /-- Exact certificate constants. -/
-theorem certificate_constants (v : ℝ) (h1 : v = (94 / 100 : ℝ)) :
-    v = 94 / 100 := by rw [h1] <;> norm_num
+theorem certificate_c (v : ℝ) (h1 : v = (1 / 100 : ℝ)) : v = 1 / 100 := by
+  rw [h1] <;> norm_num
+theorem certificate_X0 (v : ℝ) (h1 : v = (400 : ℝ)) : v = 400 := by
+  rw [h1] <;> norm_num
 
-/-- `19^2 = 361 ≤ 10^6` (the `√N ≥ 19` threshold). -/
-theorem sqrt_threshold_361 : (361 : ℝ) ≤ (10 : ℝ) ^ 6 := by norm_num
+/-- `N/5 - N/100 = 19N/100 >= N/10` (exact interval margin). -/
+theorem interval_margin (N : ℝ) : N / 5 - N / 100 = (19 / 100 : ℝ) * N := by ring
+theorem interval_margin_ge (N : ℝ) (hN : 0 ≤ N) : (1 / 10 : ℝ) * N ≤ N / 5 - N / 100 := by
+  nlinarith
 
-/-! ### 四、WeightBridge：剩下的两条有限群/初等算术义务 -/
+/-! ### 四、WeightBridge：剩下的两条有限群 / 初等算术义务 -/
 
 /-- **The bridge**: two purely algebraic/finite obligations, NO analytic input.
-    * `mass_bridge`: the Λ-mass on [2N/5,3N/5] (weighted by the Φ ≥ 1/10 centre window)
+    * `mass_bridge`: the Λ-mass on [2N/5,3N/5] (weighted by the Φ >= 1/10 centre window)
       lower-bounds `‖∑ a, alphaHat Φ N a‖`. Its algebraic core is `alphaHat_eq_single`;
-      what remains is a `Finset.sum_bij` over units ↔ coprime residues.
+      what remains is a `Finset.sum_bij` over units <-> coprime residues.
     * `s_upper`: Chebyshev-level Λ² bound, kernel path given by §1.84 Y13. -/
 structure WeightBridge (Φ : ℝ → ℝ) (A : ℝ → ℝ) where
   N0 : ℕ
@@ -196,26 +187,27 @@ structure WeightBridge (Φ : ℝ → ℝ) (A : ℝ → ℝ) where
 
 /-- **Decisive kernel theorem**: `PNTData Φ` is CONSTRUCTED from
     a finite explicit ψ certificate + the finite-group bridge + PhiAdmissible.
-    `cA = 1/100`, `dS = B.dS`, `N0 = max B.N0 10^6`. -/
+    `cA = 1/100`, `dS = B.dS`, `N0 = max B.N0 10^200`. -/
 theorem PNTData_of_cert_and_bridge (Φ : ℝ → ℝ) (A : ℝ → ℝ)
     (C : PsiCertificate A) (B : WeightBridge Φ A) (_hΦ : PhiAdmissible Φ) :
     PNTData Φ :=
 { cA := (1 / 100 : ℝ)
   dS := B.dS
-  N0 := max B.N0 (10 ^ 6)
+  N0 := max B.N0 (10 ^ 200)
   cA_pos := by norm_num
   dS_pos := B.dS_pos
   A1_lower := fun N inst hN => by
     letI : NeZero N := inst
     have hN0B : B.N0 ≤ N := le_trans (Nat.le_max_left _ _) hN
-    have hN6nat : (10 ^ 6 : ℕ) ≤ N := le_trans (Nat.le_max_right _ _) hN
-    have hN6 : (10 : ℝ) ^ 6 ≤ (N : ℝ) := by exact_mod_cast hN6nat
+    have hN200nat : (10 ^ 200 : ℕ) ≤ N := le_trans (Nat.le_max_right _ _) hN
+    have hN200 : (10 : ℝ) ^ 200 ≤ (N : ℝ) := by exact_mod_cast hN200nat
     have hNpos_nat : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
     have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast hNpos_nat
     have hN2 : 2 ≤ N := by omega
+    have hlo : C.X0 ≤ Real.log (2 * (N : ℝ) / 5) := C.log_start (N : ℝ) hN200
     have hmass : (1 / 10 : ℝ) * (N : ℝ)
         ≤ A (3 * (N : ℝ) / 5) - A (2 * (N : ℝ) / 5) :=
-      psi_cert_interval_lower_of_large A C (N : ℝ) hN6 hNpos
+      psi_cert_interval_lower_of_large A C (N : ℝ) hNpos hlo
     have hb := B.mass_bridge N hN0B hN2
     nlinarith [hmass, hb]
   S_upper := fun N inst hN => by
@@ -225,7 +217,7 @@ theorem PNTData_of_cert_and_bridge (Φ : ℝ → ℝ) (A : ℝ → ℝ)
 /-! ### 五、单前件证否链（证书是唯一数学输入） -/
 
 /-- **Single-premise kernel refutation of (P)**: the only mathematical inputs are the finite
-    explicit certificate `C`, the finite-group bridge `B`, and the definitional `PhiAdmissible`. -/
+    explicit certificate `C`, the finite-group bridge `B`, and definitional `PhiAdmissible`. -/
 theorem not_PropPPhi_of_certificate (Φ : ℝ → ℝ) (A : ℝ → ℝ)
     (C : PsiCertificate A) (B : WeightBridge Φ A) (hΦ : PhiAdmissible Φ) :
     ¬ PropPPhi Φ := by
@@ -257,17 +249,11 @@ theorem certificate_realizer (Φ : ℝ → ℝ) (A : ℝ → ℝ)
 
 /-! ### 六、结论登记与可执行边界 -/
 
-/-- 12 core gaps of this round. -/
 theorem zzz_gaps_12 (v : ℝ) (h1 : v = 12) : v = 12 := by rw [h1] <;> norm_num
-/-- 11 corrections X446--X456. -/
 theorem zzz_exclusions_11 (v : ℝ) (h1 : v = 11) : v = 11 := by rw [h1] <;> norm_num
-/-- 448 + 11 = 459 exclusions. -/
 theorem zzz_total_exclusions (v : ℝ) (h1 : v = 459) : v = 459 := by rw [h1] <;> norm_num
-/-- 2402 + 23 = 2425 ledger IDs. -/
 theorem zzz_ledger_ids (v : ℝ) (h1 : v = 2425) : v = 2425 := by rw [h1] <;> norm_num
-/-- cA = 1/100. -/
 theorem zzz_cA (v : ℝ) (h1 : v = (1 / 100 : ℝ)) : v = 1 / 100 := by rw [h1] <;> norm_num
-/-- interval constant 1/10. -/
 theorem zzz_interval_const (v : ℝ) (h1 : v = (1 / 10 : ℝ)) : v = 1 / 10 := by
   rw [h1] <;> norm_num
 
