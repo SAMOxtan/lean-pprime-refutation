@@ -24,7 +24,8 @@ set_option autoImplicit false
 namespace PPrime
 namespace GrowthKernel
 
-open scoped BigOperators
+open scoped BigOperators Topology
+open Filter Topology
 open PPrime.InstanceRefutation
 open PPrime.UnconditionalAttack
 
@@ -53,12 +54,13 @@ theorem growth_algebra_kernel (C0 dS cA n l : ℝ)
   have hdiv : l ^ 3 < (cA ^ 4 / (C0 ^ 2 * dS ^ 2)) * n :=
     (div_lt_iff₀ hn).mp hsmall
   have hmul := mul_lt_mul_of_pos_left hdiv hpos
-  have heps : (C0 ^ 2 * dS ^ 2) * (cA ^ 4 / (C0 ^ 2 * dS ^ 2)) = cA ^ 4 := by
-    field_simp
-  rw [mul_assoc, heps] at hmul
-  -- hmul : (C0^2*dS^2) * l^3 < cA^4 * n
+  have hmul' : (C0 ^ 2 * dS ^ 2) * l ^ 3 < cA ^ 4 * n := by
+    calc
+      (C0 ^ 2 * dS ^ 2) * l ^ 3 = C0 ^ 2 * (dS ^ 2 * l ^ 3) := by ring
+      _ < C0 ^ 2 * dS ^ 2 * (cA ^ 4 / (C0 ^ 2 * dS ^ 2) * n) := hmul
+      _ = cA ^ 4 * n := by field_simp [hpos.ne']; ring
   have hn3 : 0 < n ^ 3 := pow_pos hn 3
-  have hmul3 := mul_lt_mul_of_pos_left hmul hn3
+  have hmul3 := mul_lt_mul_of_pos_left hmul' hn3
   -- hmul3 : n^3*((C0^2*dS^2)*l^3) < n^3*(cA^4*n)
   have hnl : 0 ≤ n * l := mul_nonneg hn.le hl
   let L : ℝ := C0 * dS * n * l * Real.sqrt (n * l)
@@ -104,10 +106,11 @@ theorem totient_times_hN_le (N : ℕ) [NeZero N] (hN2 : 2 ≤ N) :
     mul_le_mul hgle hlogle hlg (by positivity)
   have hz : 0 ≤ Real.log g / g := div_nonneg hlg hgpos.le
   have hsq_hN : (hN N) ^ 2 = Real.log g / g := by
-    simp [hN, g, Real.sq_sqrt hz]
+    simpa only [hN, g] using Real.sq_sqrt hz
   have hsquare : (g * hN N) ^ 2 = g * Real.log g := by
     rw [mul_pow, hsq_hN]
     field_simp [ne_of_gt hgpos]
+    ring
   have hx_nonneg : 0 ≤ g * hN N := by
     refine mul_nonneg hgpos.le ?_
     unfold hN
@@ -158,7 +161,7 @@ theorem growthData_kernel (Φ : ℝ → ℝ) (D : PNTData Φ) : GrowthData Φ D 
   let eps : ℝ := D.cA ^ 4 / (C0 ^ 2 * D.dS ^ 2)
   have heps : 0 < eps := by
     dsimp [eps]
-    positivity
+    exact div_pos (pow_pos D.cA_pos 4) (mul_pos (sq_pos_of_pos hC0) (sq_pos_of_pos D.dS_pos))
   rcases eventually_atTop.1 (eventually_log_cube_div_lt eps heps) with ⟨X, hX⟩
   rcases exists_even_nat_above X N1 D.N0 with
     ⟨N, hNpos, hN1, hEvenN, hN0, hN2, hNX⟩
