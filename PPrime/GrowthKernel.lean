@@ -174,7 +174,7 @@ theorem growthData_kernel (Φ : ℝ → ℝ) (D : PNTData Φ) : GrowthData Φ D 
   have hL : C0 * D.dS * (N : ℝ) * Real.log (N : ℝ) *
         ((Nat.totient N : ℝ) * hN N)
       ≤ C0 * D.dS * (N : ℝ) * Real.log (N : ℝ) *
-          Real.sqrt ((N : ℝ) * Real.log (N : ℝ)) :=
+          Real.sqrt ((N : ℝ) * Real.log (N : ℝ)) := by
     have hcoef : 0 ≤ C0 * D.dS * (N : ℝ) * Real.log (N : ℝ) := by
       have hlgN : 0 ≤ Real.log (N : ℝ) :=
         Real.log_nonneg (by exact_mod_cast (show 1 ≤ N by omega))
